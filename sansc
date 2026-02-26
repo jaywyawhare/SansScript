@@ -1,0 +1,191 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage: ./sansc <input.san> [-o output]
+
+Examples:
+  ./sansc native/program.san
+  ./sansc native/program.san -o myprog
+EOF
+}
+
+if [[ $# -lt 1 ]]; then
+  usage
+  exit 1
+fi
+
+input=""
+output="a.out"
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -o)
+      shift
+      if [[ $# -eq 0 ]]; then
+        echo "error: -o requires an output path" >&2
+        exit 1
+      fi
+      output="$1"
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    -*)
+      echo "error: unknown option: $1" >&2
+      usage
+      exit 1
+      ;;
+    *)
+      if [[ -n "$input" ]]; then
+        echo "error: multiple input files are not supported yet" >&2
+        exit 1
+      fi
+      input="$1"
+      ;;
+  esac
+  shift
+done
+
+if [[ -z "$input" ]]; then
+  echo "error: missing input file" >&2
+  usage
+  exit 1
+fi
+
+if [[ ! -f "$input" ]]; then
+  echo "error: input file not found: $input" >&2
+  exit 1
+fi
+
+input_abs="$(cd "$(dirname "$input")" && pwd)/$(basename "$input")"
+if [[ "$output" == /* ]]; then
+  output_abs="$output"
+else
+  output_abs="$(pwd)/$output"
+fi
+
+repo_root="$(cd "$(dirname "$0")" && pwd)"
+runtime="$repo_root/runtime/sans_runtime"
+runtime_source="$repo_root/runtime/source_path.txt"
+native_compiler="native/compiler.san"
+compiler_input="$repo_root/प्रवेश"
+
+if [[ ! -x "$runtime" ]]; then
+  echo "error: runtime not executable: $runtime" >&2
+  exit 1
+fi
+
+# Choose grep tool: prefer rg, fall back to grep -Pn
+if command -v rg >/dev/null 2>&1; then
+  _grep_cmd="rg"
+else
+  _grep_cmd="grep"
+fi
+
+# Enforce Devanagari-only user programs (no ASCII letters).
+ascii_check="$(mktemp /tmp/sansc.ascii.XXXXXX)"
+
+# Set up early cleanup for temp files created before the main trap
+_early_cleanup() { rm -f "$ascii_check"; }
+trap _early_cleanup EXIT
+
+if [[ "$(basename "$input_abs")" != "compiler.san" ]]; then
+  if "$_grep_cmd" -n "[A-Za-z]" "$input_abs" >"$ascii_check" 2>/dev/null; then
+    echo "error: only Devanagari content is allowed in user .san files" >&2
+    echo "ascii letters found at:" >&2
+    head -20 "$ascii_check" >&2
+    rm -f "$ascii_check"
+    exit 1
+  fi
+fi
+rm -f "$ascii_check"
+
+tmp_hex="$(mktemp /tmp/sansc.XXXXXX.hex)"
+lock_dir="/tmp/sansc.lock"
+acquired_lock=0
+tmp_prev_source=""
+tmp_prev_input=""
+had_runtime_source=0
+had_compiler_input=0
+
+if [[ -f "$runtime_source" ]]; then
+  had_runtime_source=1
+  tmp_prev_source="$(mktemp /tmp/sansc.prevsrc.XXXXXX)"
+  cp "$runtime_source" "$tmp_prev_source"
+fi
+
+if [[ -f "$compiler_input" ]]; then
+  had_compiler_input=1
+  tmp_prev_input="$(mktemp /tmp/sansc.previnput.XXXXXX)"
+  cp "$compiler_input" "$tmp_prev_input"
+fi
+
+cleanup() {
+  rm -f "$tmp_hex" "$ascii_check"
+  if [[ $acquired_lock -eq 1 ]]; then
+    rm -f "$lock_dir/pid"
+    rmdir "$lock_dir" 2>/dev/null || true
+  fi
+  if [[ $had_runtime_source -eq 1 ]]; then
+    cp "$tmp_prev_source" "$runtime_source"
+  else
+    rm -f "$runtime_source"
+  fi
+  if [[ $had_compiler_input -eq 1 ]]; then
+    cp "$tmp_prev_input" "$compiler_input"
+  else
+    rm -f "$compiler_input"
+  fi
+  rm -f "$tmp_prev_source" "$tmp_prev_input"
+}
+trap cleanup EXIT
+
+# Acquire lock with timeout and stale lock detection
+lock_timeout=30
+lock_waited=0
+while ! mkdir "$lock_dir" 2>/dev/null; do
+  # Check for stale lock (owner process no longer running)
+  if [[ -f "$lock_dir/pid" ]]; then
+    lock_owner="$(cat "$lock_dir/pid" 2>/dev/null || echo "")"
+    if [[ -n "$lock_owner" ]] && ! kill -0 "$lock_owner" 2>/dev/null; then
+      echo "warning: removing stale lock from dead process $lock_owner" >&2
+      rm -f "$lock_dir/pid"
+      rmdir "$lock_dir" 2>/dev/null || true
+      continue
+    fi
+  fi
+  sleep 0.1
+  lock_waited=$((lock_waited + 1))
+  if [[ $lock_waited -ge $((lock_timeout * 10)) ]]; then
+    echo "error: timed out waiting for compiler lock ($lock_dir)" >&2
+    echo "hint: if no other sansc is running, remove $lock_dir manually" >&2
+    exit 1
+  fi
+done
+acquired_lock=1
+echo $$ > "$lock_dir/pid"
+
+printf '%s\n' "$native_compiler" > "$runtime_source"
+cp "$input_abs" "$compiler_input"
+
+if ! (cd "$repo_root" && ./runtime/sans_runtime > "$tmp_hex"); then
+  echo "error: compilation failed" >&2
+  if [[ -s "$tmp_hex" ]]; then
+    head -20 "$tmp_hex" >&2
+  fi
+  exit 1
+fi
+
+if ! "$_grep_cmd" -q "^[0-9a-f]+$" "$tmp_hex" 2>/dev/null; then
+  echo "error: compilation failed" >&2
+  head -20 "$tmp_hex" >&2
+  exit 1
+fi
+
+xxd -r -p "$tmp_hex" "$output_abs"
+chmod +x "$output_abs"
+
+echo "built: $output_abs"
