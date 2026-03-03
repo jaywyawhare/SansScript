@@ -1,0 +1,402 @@
+"""SansScript v2 Parser — recursive descent, SOV word order."""
+
+from typing import List, Optional, Tuple
+from lexer import Token, TT, LexerError
+from ast_nodes import *
+
+
+class ParseError(Exception):
+    def __init__(self, msg, token=None):
+        loc = f"L{token.line}:{token.col}" if token else "?"
+        super().__init__(f"{loc}: {msg}")
+        self.token = token
+
+
+class Parser:
+    def __init__(self, tokens: List[Token]):
+        self.tokens = tokens
+        self.pos = 0
+
+    def peek(self) -> Token:
+        return self.tokens[self.pos]
+
+    def at(self, *types) -> bool:
+        return self.peek().type in types
+
+    def advance(self) -> Token:
+        tok = self.tokens[self.pos]
+        self.pos += 1
+        return tok
+
+    def expect(self, tt: TT, msg: str = '') -> Token:
+        tok = self.peek()
+        if tok.type != tt:
+            raise ParseError(msg or f"Expected {tt.name}, got {tok.type.name} ({tok.value!r})", tok)
+        return self.advance()
+
+    def match(self, *types) -> Optional[Token]:
+        if self.peek().type in types:
+            return self.advance()
+        return None
+
+    # ── Program ──
+
+    def parse(self) -> Program:
+        stmts = []
+        while not self.at(TT.EOF):
+            stmts.append(self.parse_stmt())
+        return Program(stmts=stmts, line=1)
+
+    # ── Statements ──
+
+    def parse_stmt(self):
+        tok = self.peek()
+
+        if tok.type == TT.MAAN:
+            return self.parse_decl()
+        if tok.type == TT.YADI:
+            return self.parse_if()
+        if tok.type == TT.YAAVAT:
+            return self.parse_while()
+        if tok.type == TT.PRATYEKAM:
+            return self.parse_foreach()
+        if tok.type == TT.KRIYA:
+            return self.parse_funcdef()
+        if tok.type == TT.VIRAMYATAAM:
+            self.advance()
+            self.expect(TT.DANDA)
+            return BreakStmt(line=tok.line)
+        if tok.type == TT.ANUVARTYATAAM:
+            self.advance()
+            self.expect(TT.DANDA)
+            return ContinueStmt(line=tok.line)
+
+        # Everything else: parse an expression-led statement
+        return self.parse_expr_stmt()
+
+    def parse_decl(self):
+        tok = self.expect(TT.MAAN)
+        name_tok = self.expect(TT.IDENT, "Expected variable name after मान")
+        expr = self.parse_expr()
+        self.expect(TT.BHAVATU, "Expected भवतु")
+        self.expect(TT.DANDA)
+        return DeclStmt(name=name_tok.value, value=expr, line=tok.line)
+
+    def parse_if(self):
+        tok = self.expect(TT.YADI)
+        cond = self.parse_expr()
+        self.expect(TT.TARHI, "Expected तर्हि after condition")
+        self.expect(TT.DOUBLE_DANDA)
+        body = self.parse_block()
+        self.expect(TT.ITI)
+        self.expect(TT.DANDA)
+
+        elif_clauses = []
+        else_body = None
+
+        while self.at(TT.ATHAVA):
+            self.advance()
+            if self.at(TT.YADI):
+                self.advance()
+                econd = self.parse_expr()
+                self.expect(TT.TARHI)
+                self.expect(TT.DOUBLE_DANDA)
+                ebody = self.parse_block()
+                self.expect(TT.ITI)
+                self.expect(TT.DANDA)
+                elif_clauses.append((econd, ebody))
+            else:
+                raise ParseError("Expected यदि after अथवा", self.peek())
+
+        if self.at(TT.ANYATHA):
+            self.advance()
+            self.expect(TT.DOUBLE_DANDA)
+            else_body = self.parse_block()
+            self.expect(TT.ITI)
+            self.expect(TT.DANDA)
+
+        return IfStmt(condition=cond, body=body, elif_clauses=elif_clauses,
+                       else_body=else_body, line=tok.line)
+
+    def parse_while(self):
+        tok = self.expect(TT.YAAVAT)
+        cond = self.parse_expr()
+        self.expect(TT.DOUBLE_DANDA)
+        body = self.parse_block()
+        self.expect(TT.ITI)
+        self.expect(TT.DANDA)
+        return WhileStmt(condition=cond, body=body, line=tok.line)
+
+    def parse_foreach(self):
+        tok = self.expect(TT.PRATYEKAM)
+        iterable = self.parse_expr()
+        self.expect(TT.E, "Expected ए after iterable")
+        var_tok = self.expect(TT.IDENT, "Expected variable name after ए")
+        self.expect(TT.DOUBLE_DANDA)
+        body = self.parse_block()
+        self.expect(TT.ITI)
+        self.expect(TT.DANDA)
+        return ForEachStmt(iterable=iterable, var_name=var_tok.value,
+                           body=body, line=tok.line)
+
+    def parse_funcdef(self):
+        tok = self.expect(TT.KRIYA)
+        name_tok = self.expect(TT.IDENT, "Expected function name")
+        self.expect(TT.LPAREN)
+        params = []
+        if not self.at(TT.RPAREN):
+            params.append(self.expect(TT.IDENT).value)
+            while self.match(TT.COMMA):
+                params.append(self.expect(TT.IDENT).value)
+        self.expect(TT.RPAREN)
+        self.expect(TT.DOUBLE_DANDA)
+        body = self.parse_block()
+        self.expect(TT.ITI)
+        self.expect(TT.DANDA)
+        return FuncDef(name=name_tok.value, params=params, body=body, line=tok.line)
+
+    def parse_block(self) -> Block:
+        stmts = []
+        while not self.at(TT.ITI, TT.EOF):
+            stmts.append(self.parse_stmt())
+        return Block(stmts=stmts, line=self.peek().line)
+
+    def parse_expr_stmt(self):
+        """Parse expression-led statements: assignment, print, exit, return, append, etc.
+
+        The tricky part is two-argument verbs like:
+            <list> <val> योजयतु ।     (append)
+            <str> <delim> विभज्यताम् ।  (split)
+
+        Strategy: parse first expr, then check what follows. For two-arg verbs,
+        the first expr is the first argument; parse the second expr before the verb.
+        """
+        line = self.peek().line
+        expr = self.parse_expr()
+
+        # <expr> ← <expr> ।  (assignment)
+        if self.at(TT.LARROW):
+            self.advance()
+            val = self.parse_expr()
+            self.expect(TT.DANDA)
+            return AssignStmt(target=expr, value=val, line=line)
+
+        # <expr> इति मुद्र्यताम् ।
+        if self.at(TT.ITI) and self.pos + 1 < len(self.tokens) and self.tokens[self.pos + 1].type == TT.MUDRYATAAM:
+            self.advance()  # इति
+            self.advance()  # मुद्र्यताम्
+            self.expect(TT.DANDA)
+            return PrintStmt(value=expr, line=line)
+
+        # <expr> मुद्र्यताम् ।
+        if self.at(TT.MUDRYATAAM):
+            self.advance()
+            self.expect(TT.DANDA)
+            return PrintStmt(value=expr, line=line)
+
+        # <expr> निर्गम्यताम् ।
+        if self.at(TT.NIRGAMYATAAM):
+            self.advance()
+            self.expect(TT.DANDA)
+            return ExitStmt(value=expr, line=line)
+
+        # <expr> प्रतिददातु ।
+        if self.at(TT.PRATIDADAATU):
+            self.advance()
+            self.expect(TT.DANDA)
+            return ReturnStmt(value=expr, line=line)
+
+        # Two-arg verbs: first expr parsed, now check if next token starts another
+        # expression before a verb keyword.
+        # <list> <val> योजयतु ।
+        # <str> <delim> विभज्यताम् ।
+        if self._is_expr_start():
+            val2 = self.parse_expr()
+            if self.at(TT.YOJAYATU):
+                self.advance()
+                self.expect(TT.DANDA)
+                return AppendStmt(lst=expr, value=val2, line=line)
+            if self.at(TT.VIBHAJYATAAM):
+                self.advance()
+                self.expect(TT.DANDA)
+                return ExprStmt(expr=CallExpr(
+                    func=Ident(name='__split__', line=line),
+                    args=[expr, val2], line=line), line=line)
+            raise ParseError(f"Expected verb after two expressions", self.peek())
+
+        # <path> सञ्चिका पठ्यताम् ।
+        if self.at(TT.SANCHIKA):
+            self.advance()
+            self.expect(TT.PATHYATAAM)
+            self.expect(TT.DANDA)
+            return ExprStmt(expr=FileReadExpr(path=expr, line=line), line=line)
+
+        # Plain expression statement (e.g. function call)
+        self.expect(TT.DANDA)
+        return ExprStmt(expr=expr, line=line)
+
+    def _is_expr_start(self) -> bool:
+        """Check if the current token could start an expression (but is NOT a verb keyword)."""
+        t = self.peek().type
+        return t in (TT.INT, TT.STRING, TT.TRUE, TT.FALSE, TT.IDENT,
+                     TT.LPAREN, TT.LBRACKET, TT.MINUS, TT.NA)
+
+    # ── Expressions ──
+
+    def parse_expr(self):
+        return self.parse_or()
+
+    def parse_or(self):
+        left = self.parse_and()
+        while self.at(TT.VA):
+            self.advance()
+            right = self.parse_and()
+            left = BinOp(op='वा', left=left, right=right, line=left.line)
+        return left
+
+    def parse_and(self):
+        left = self.parse_not()
+        while self.at(TT.CHA):
+            self.advance()
+            right = self.parse_not()
+            left = BinOp(op='च', left=left, right=right, line=left.line)
+        return left
+
+    def parse_not(self):
+        if self.at(TT.NA):
+            tok = self.advance()
+            operand = self.parse_not()
+            return UnaryOp(op='न', operand=operand, line=tok.line)
+        return self.parse_comparison()
+
+    def parse_comparison(self):
+        left = self.parse_addition()
+        comp_ops = {
+            TT.EQ: '==', TT.NEQ: '!=', TT.LT: '<', TT.GT: '>',
+            TT.LTE: '<=', TT.GTE: '>=',
+            TT.SAMAM: '==', TT.VISHAMAM: '!=',
+            TT.NYUNAM: '<', TT.ADHIKAM: '>',
+            TT.NYUNASAMAM: '<=', TT.ADHIKASAMAM: '>=',
+        }
+        while self.peek().type in comp_ops:
+            op = comp_ops[self.advance().type]
+            right = self.parse_addition()
+            left = BinOp(op=op, left=left, right=right, line=left.line)
+        return left
+
+    def parse_addition(self):
+        left = self.parse_multiplication()
+        add_ops = {
+            TT.PLUS: '+', TT.MINUS: '-',
+            TT.YOJITAM: '+', TT.UNITAM: '-',
+        }
+        while self.peek().type in add_ops:
+            op = add_ops[self.advance().type]
+            right = self.parse_multiplication()
+            left = BinOp(op=op, left=left, right=right, line=left.line)
+        return left
+
+    def parse_multiplication(self):
+        left = self.parse_unary()
+        mul_ops = {
+            TT.STAR: '*', TT.SLASH: '/', TT.PERCENT: '%',
+            TT.GUNITAM: '*', TT.BHAKTAM: '/', TT.SHESHAM: '%',
+        }
+        while self.peek().type in mul_ops:
+            op = mul_ops[self.advance().type]
+            right = self.parse_unary()
+            left = BinOp(op=op, left=left, right=right, line=left.line)
+        return left
+
+    def parse_unary(self):
+        if self.at(TT.MINUS):
+            tok = self.advance()
+            operand = self.parse_unary()
+            return UnaryOp(op='-', operand=operand, line=tok.line)
+        return self.parse_postfix()
+
+    def parse_postfix(self):
+        expr = self.parse_primary()
+        while True:
+            if self.at(TT.LPAREN):
+                # Function call
+                self.advance()
+                args = []
+                if not self.at(TT.RPAREN):
+                    args.append(self.parse_expr())
+                    while self.match(TT.COMMA):
+                        args.append(self.parse_expr())
+                self.expect(TT.RPAREN)
+                expr = CallExpr(func=expr, args=args, line=expr.line)
+            elif self.at(TT.LBRACKET):
+                # Index access
+                self.advance()
+                idx = self.parse_expr()
+                self.expect(TT.RBRACKET)
+                expr = IndexExpr(obj=expr, index=idx, line=expr.line)
+            elif self.at(TT.SYA):
+                # Genitive property access: expr स्य prop
+                self.advance()
+                prop_tok = self.expect(TT.IDENT, "Expected property name after स्य")
+                prop_args = None
+                if self.at(TT.LPAREN):
+                    self.advance()
+                    prop_args = []
+                    if not self.at(TT.RPAREN):
+                        prop_args.append(self.parse_expr())
+                        while self.match(TT.COMMA):
+                            prop_args.append(self.parse_expr())
+                    self.expect(TT.RPAREN)
+                expr = PropExpr(obj=expr, prop=prop_tok.value, args=prop_args, line=expr.line)
+            else:
+                break
+        return expr
+
+    def parse_primary(self):
+        tok = self.peek()
+
+        if tok.type == TT.INT:
+            self.advance()
+            return IntLit(value=int(tok.value), line=tok.line)
+
+        if tok.type == TT.STRING:
+            self.advance()
+            return StrLit(value=tok.value, line=tok.line)
+
+        if tok.type == TT.TRUE:
+            self.advance()
+            return BoolLit(value=True, line=tok.line)
+
+        if tok.type == TT.FALSE:
+            self.advance()
+            return BoolLit(value=False, line=tok.line)
+
+        if tok.type == TT.IDENT:
+            self.advance()
+            return Ident(name=tok.value, line=tok.line)
+
+        if tok.type == TT.LPAREN:
+            self.advance()
+            expr = self.parse_expr()
+            self.expect(TT.RPAREN)
+            return expr
+
+        if tok.type == TT.LBRACKET:
+            return self.parse_list_literal()
+
+        raise ParseError(f"Unexpected token: {tok.type.name} ({tok.value!r})", tok)
+
+    def parse_list_literal(self):
+        tok = self.expect(TT.LBRACKET)
+        elements = []
+        if not self.at(TT.RBRACKET):
+            elements.append(self.parse_expr())
+            while self.match(TT.COMMA):
+                elements.append(self.parse_expr())
+        self.expect(TT.RBRACKET)
+        return ListExpr(elements=elements, line=tok.line)
+
+
+def parse(tokens: List[Token]) -> Program:
+    p = Parser(tokens)
+    return p.parse()
