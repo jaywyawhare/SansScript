@@ -1,134 +1,89 @@
-# SansScript
+# SansScript (v2)
 
-A Devanagari-based programming language with a self-hosted native compiler.
+SansScript v2 is a Devanagari-first programming language with:
 
-## Architecture
+- A Python bootstrap toolchain (`bootstrap/`)
+- A bytecode VM in C (`vm/`)
+- A self-hosted compiler written in SansScript (`compiler/compiler.sans`)
 
-```
-                     +-----------------------+
-                     |  .san source file      |
-                     +-----------+-----------+
-                                 |
-                  +--------------+--------------+
-                  |                             |
-          ./sansc (compile)            ./runtime/sans_runtime (interpret)
-                  |                             |
-    +-------------+-------------+               |
-    |             |             |          runs directly
-  compiler.san   sans_runtime   xxd
-  (SansScript)   (C interpreter)
-    |
-    v
-  x86-64 ELF binary
-  (linked with sans_rt.bin)
-```
+This repository now treats **`.sans` + v2 grammar** as the active syntax.
 
-**Three layers:**
+## Repo Layout
 
-1. **Interpreter** (`runtime/sans_runtime`) — C program that executes `.san` files directly. Built from `runtime/sans_runtime.c`.
-2. **Self-hosted compiler** (`native/compiler.san`) — a SansScript program that compiles `.san` files to x86-64 machine code. Runs inside the interpreter.
-3. **Native runtime** (`native/sans_rt.bin`) — minimal C runtime with direct Linux syscalls (no libc). Linked into compiled binaries.
+- `bootstrap/`: lexer, parser, interpreter, and bootstrap compiler (`.sans -> .sanb`)
+- `vm/`: `sansvm` runtime for `.sanb` bytecode
+- `compiler/compiler.sans`: self-hosted compiler source (v2 syntax)
+- `examples/*.sans`: runnable v2 examples
+- `grammar/spec.md`: v2 grammar and language reference
 
 ## Quick Start
 
-### Compile and run
+### 1) Run with interpreter
 
 ```bash
-./sansc your_program.san -o your_program
-./your_program
+python3 bootstrap/sans.py examples/namaste.sans
 ```
 
-### Interpret directly
+### 2) Compile to bytecode (bootstrap compiler)
 
 ```bash
-./runtime/sans_runtime examples/fizzbuzz.san
+./sansc examples/fizzbuzz.sans -o /tmp/fizzbuzz.sanb
+./vm/sansvm /tmp/fizzbuzz.sanb
 ```
 
-## Language Reference
-
-### Keywords
-
-| Keyword | Meaning |
-|---------|---------|
-| `यदि <शर्त>:` | if |
-| `अथवा_यदि <शर्त>:` | else-if |
-| `अन्यथा:` | else |
-| `यावत् <शर्त>:` | while |
-| `कार्यम् नाम(पर१, पर२):` | function definition |
-| `प्रतिददाति अभिव्यक्ति` | return |
-| `विरम` | break |
-| `अनुवर्तय` | continue |
-
-### Built-in Functions
-
-| Function | Description |
-|----------|-------------|
-| `मुद्रय(x)` | print value + newline |
-| `निर्गम(n)` | exit with code n |
-| `दीर्घता(x)` | string character count or list length |
-| `योजय(list, val)` | append to list |
-| `उपपाठ(s, start, end)` | substring by character index |
-| `अन्वेषय(s, needle)` | find substring, returns character offset or -1 |
-| `वर्णाङ्क(s)` | Unicode codepoint of first character |
-| `अंकवर्ण(n)` | character from Unicode codepoint |
-| `पाठ्य(n)` | integer to string |
-| `पूर्णाङ्क(x)` | to integer |
-| `पूर्णाङ्क_पाठ_से(s)` | parse string to integer |
-| `विभज(s, delim)` | split string into list |
-| `सञ्चिका_पठ(path)` | read file contents |
-
-### Operators
-
-- Arithmetic: `+`, `-`, `*`, `/`, `%`
-- Comparison: `==`, `!=`, `<`, `>`, `<=`, `>=`
-- Logical: `च` (and), `वा` (or), `न` (not)
-- Assignment: `नाम = अभिव्यक्ति`
-
-### Data Types
-
-- Integers (Devanagari digits `०-९` or ASCII `0-9`)
-- Strings (`"..."`)
-- Lists (`[a, b, c]`, indexing with `list[i]`, assignment with `list[i] = val`)
-- Booleans (`सत्यम्` / `असत्यम्`)
-
-### Other Rules
-
-- Comments start with `#`
-- Blocks use indentation (spaces or tabs)
-- `sansc` rejects ASCII letters in user `.san` files (compiler.san is exempt)
-
-## Examples
+### 3) Compile with self-hosted compiler
 
 ```bash
-./sansc examples/fizzbuzz.san -o fizzbuzz && ./fizzbuzz
-./sansc examples/factorial.san -o factorial && ./factorial
-./sansc examples/fibonacci.san -o fibonacci && ./fibonacci
+./sansc examples/fizzbuzz.sans -o /tmp/fizzbuzz.sanb --selfhost
+./vm/sansvm /tmp/fizzbuzz.sanb
 ```
 
-## Building the Interpreter
-
-The interpreter is built from C source:
+## Build VM
 
 ```bash
-gcc -O2 -D_GNU_SOURCE -o runtime/sans_runtime runtime/sans_runtime.c
-```
-
-## Building the Native Runtime
-
-Only needed if you modify `native/sans_rt.c`:
-
-```bash
-cd native && make
+make -C vm
 ```
 
 ## Regression Tests
 
 ```bash
-bash tools/regression.sh
+./tools/regression.sh
 ```
 
-Runs 21 tests covering arithmetic, functions, strings, lists, conditionals, loops, and compilation.
+Covers:
+
+- Interpreter correctness on examples
+- Bootstrap -> self-host compiler chain
+- Gen2 -> Gen3 fixed-point bytecode equality
+
+## Active Syntax
+
+SansScript v2 uses:
+
+- `।` and `॥` delimiters
+- block closure with `इति ।`
+- keywords such as `मान`, `यदि`, `यावत्`, `क्रिया`, `प्रतिददातु`
+- logical operators `च`, `वा`, `न`
+
+See full grammar: [grammar/spec.md](grammar/spec.md).
+
+## Fibonacci Example (v2)
+
+```sans
+मान n 20 भवतु ।
+मान अ 0 भवतु ।
+मान ब 1 भवतु ।
+मान i 0 भवतु ।
+
+यावत् i < n ॥
+    अ इति मुद्र्यताम् ।
+    मान अगला अ + ब भवतु ।
+    अ ← ब ।
+    ब ← अगला ।
+    i ← i + 1 ।
+इति ।
+```
 
 ## License
 
-MIT
+DBaJ-GPL
