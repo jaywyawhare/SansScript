@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""SansScript v2 Bytecode Disassembler."""
+
+import sys
+import os
+import struct
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'bootstrap'))
+
+from bytecode import SanbFile, Op
+
+
+def disasm(path):
+    sf = SanbFile.read(path)
+
+    print(f"=== {path} ===")
+    print(f"Strings ({len(sf.strings)}):")
+    for i, s in enumerate(sf.strings):
+        print(f"  [{i}] {s!r}")
+
+    print(f"\nFunctions ({len(sf.functions)}):")
+    for i, fn in enumerate(sf.functions):
+        name = sf.strings[fn.name_idx] if fn.name_idx < len(sf.strings) else '?'
+        print(f"  [{i}] {name}: arity={fn.arity}, locals={fn.locals_count}, "
+              f"offset={fn.code_offset}, length={fn.code_length}")
+
+    print(f"\nGlobals ({len(sf.global_names)}):")
+    for i, gn in enumerate(sf.global_names):
+        name = sf.strings[gn] if gn < len(sf.strings) else '?'
+        print(f"  [{i}] {name}")
+
+    print(f"\nCode ({len(sf.code)} bytes):")
+    print(f"Entry point: function #{sf.entry_point}")
+    print()
+
+    for fn in sf.functions:
+        name = sf.strings[fn.name_idx] if fn.name_idx < len(sf.strings) else '?'
+        print(f"--- {name} ---")
+        disasm_code(sf.code, fn.code_offset, fn.code_offset + fn.code_length, sf.strings)
+        print()
+
+
+def disasm_code(code, start, end, strings):
+    i = start
+    while i < end:
+        offset = i
+        op_byte = code[i]
+        i += 1
+        try:
+            op = Op(op_byte)
+        except ValueError:
+            print(f"  {offset:04x}: ??? (0x{op_byte:02x})")
+            continue
+
+        # Decode operands
+        if op in (Op.PUSH_INT,):
+            val = struct.unpack_from('<q', code, i)[0]
+            i += 8
+            print(f"  {offset:04x}: {op.name} {val}")
+        elif op in (Op.PUSH_STR,):
+            idx = struct.unpack_from('<H', code, i)[0]
+            i += 2
+            s = strings[idx] if idx < len(strings) else '?'
+            print(f"  {offset:04x}: {op.name} [{idx}] {s!r}")
+        elif op in (Op.PUSH_SMALL,):
+            val = struct.unpack_from('<b', code, i)[0]
+            i += 1
+            print(f"  {offset:04x}: {op.name} {val}")
+        elif op in (Op.LOAD_LOCAL, Op.STORE_LOCAL, Op.LOAD_GLOBAL, Op.STORE_GLOBAL):
+            slot = struct.unpack_from('<H', code, i)[0]
+            i += 2
+            print(f"  {offset:04x}: {op.name} slot={slot}")
+        elif op in (Op.JMP, Op.JMP_IF_FALSE, Op.JMP_IF_TRUE, Op.LOOP):
+            off = struct.unpack_from('<i', code, i)[0]
+            i += 4
+            target = i + off
+            print(f"  {offset:04x}: {op.name} -> {target:04x} (offset={off})")
+        elif op == Op.CALL:
+            argc = code[i]
+            i += 1
+            print(f"  {offset:04x}: {op.name} argc={argc}")
+        elif op == Op.LIST_NEW:
+            count = struct.unpack_from('<H', code, i)[0]
+            i += 2
+            print(f"  {offset:04x}: {op.name} count={count}")
+        elif op == Op.PROP_GET:
+            name_idx = struct.unpack_from('<H', code, i)[0]
+            i += 2
+            argc = code[i]
+            i += 1
+            name = strings[name_idx] if name_idx < len(strings) else '?'
+            print(f"  {offset:04x}: {op.name} .{name} argc={argc}")
+        else:
+            print(f"  {offset:04x}: {op.name}")
+
+
+if __name__ == '__main__':
+    if len(sys.argv) < 2:
+        print("Usage: disasm.py <file.sanb>")
+        sys.exit(1)
+    disasm(sys.argv[1])
