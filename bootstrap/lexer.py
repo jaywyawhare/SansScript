@@ -1,0 +1,342 @@
+"""SansScript v2 Lexer — UTF-8 tokenizer with Devanagari keyword/operator recognition."""
+
+from enum import Enum, auto
+from dataclasses import dataclass
+from typing import List
+
+
+class TT(Enum):
+    # Literals
+    INT = auto()
+    STRING = auto()
+    TRUE = auto()
+    FALSE = auto()
+
+    # Identifiers
+    IDENT = auto()
+
+    # Keywords
+    MAAN = auto()          # मान (let)
+    BHAVATU = auto()       # भवतु (be)
+    YADI = auto()          # यदि (if)
+    TARHI = auto()         # तर्हि (then)
+    ATHAVA = auto()        # अथवा (else-if prefix)
+    ANYATHA = auto()       # अन्यथा (else)
+    YAAVAT = auto()        # यावत् (while)
+    PRATYEKAM = auto()     # प्रत्येकम् (for-each)
+    E = auto()             # ए (in, for for-each)
+    KRIYA = auto()         # क्रिया (function)
+    PRATIDADAATU = auto()  # प्रतिददातु (return)
+    VIRAMYATAAM = auto()   # विरम्यताम् (break)
+    ANUVARTYATAAM = auto() # अनुवर्त्यताम् (continue)
+    ITI = auto()           # इति (end block / quotative)
+    MUDRYATAAM = auto()    # मुद्र्यताम् (print)
+    NIRGAMYATAAM = auto()  # निर्गम्यताम् (exit)
+    YOJAYATU = auto()      # योजयतु (append)
+    VIBHAJYATAAM = auto()  # विभज्यताम् (split)
+    SANCHIKA = auto()      # सञ्चिका (file)
+    PATHYATAAM = auto()    # पठ्यताम् (read)
+    SYA = auto()           # स्य (genitive, "of")
+
+    # Sanskrit operator words
+    YOJITAM = auto()       # योजितम् (+)
+    UNITAM = auto()        # ऊनितम् (-)
+    GUNITAM = auto()       # गुणितम् (*)
+    BHAKTAM = auto()       # भक्तम् (/)
+    SHESHAM = auto()       # शेषम् (%)
+    SAMAM = auto()         # समम् (==)
+    VISHAMAM = auto()      # विषमम् (!=)
+    NYUNAM = auto()        # न्यूनम् (<)
+    ADHIKAM = auto()       # अधिकम् (>)
+    NYUNASAMAM = auto()    # न्यूनसमम् (<=)
+    ADHIKASAMAM = auto()   # अधिकसमम् (>=)
+    CHA = auto()           # च (and)
+    VA = auto()            # वा (or)
+    NA = auto()            # न (not)
+
+    # Symbols
+    DANDA = auto()         # ।
+    DOUBLE_DANDA = auto()  # ॥
+    LARROW = auto()        # ←
+    LPAREN = auto()
+    RPAREN = auto()
+    LBRACKET = auto()
+    RBRACKET = auto()
+    COMMA = auto()
+    PLUS = auto()
+    MINUS = auto()
+    STAR = auto()
+    SLASH = auto()
+    PERCENT = auto()
+    EQ = auto()            # ==
+    NEQ = auto()           # !=
+    LT = auto()
+    GT = auto()
+    LTE = auto()
+    GTE = auto()
+
+    # Special
+    EOF = auto()
+    NEWLINE = auto()
+
+
+@dataclass
+class Token:
+    type: TT
+    value: str
+    line: int
+    col: int
+
+    def __repr__(self):
+        return f"Token({self.type.name}, {self.value!r}, L{self.line})"
+
+
+KEYWORDS = {
+    'मान': TT.MAAN,
+    'भवतु': TT.BHAVATU,
+    'यदि': TT.YADI,
+    'तर्हि': TT.TARHI,
+    'अथवा': TT.ATHAVA,
+    'अन्यथा': TT.ANYATHA,
+    'यावत्': TT.YAAVAT,
+    'प्रत्येकम्': TT.PRATYEKAM,
+    'ए': TT.E,
+    'क्रिया': TT.KRIYA,
+    'प्रतिददातु': TT.PRATIDADAATU,
+    'विरम्यताम्': TT.VIRAMYATAAM,
+    'अनुवर्त्यताम्': TT.ANUVARTYATAAM,
+    'इति': TT.ITI,
+    'मुद्र्यताम्': TT.MUDRYATAAM,
+    'निर्गम्यताम्': TT.NIRGAMYATAAM,
+    'योजयतु': TT.YOJAYATU,
+    'विभज्यताम्': TT.VIBHAJYATAAM,
+    'सञ्चिका': TT.SANCHIKA,
+    'पठ्यताम्': TT.PATHYATAAM,
+    'स्य': TT.SYA,
+    # Sanskrit operator words
+    'योजितम्': TT.YOJITAM,
+    'ऊनितम्': TT.UNITAM,
+    'गुणितम्': TT.GUNITAM,
+    'भक्तम्': TT.BHAKTAM,
+    'शेषम्': TT.SHESHAM,
+    'समम्': TT.SAMAM,
+    'विषमम्': TT.VISHAMAM,
+    'न्यूनम्': TT.NYUNAM,
+    'अधिकम्': TT.ADHIKAM,
+    'न्यूनसमम्': TT.NYUNASAMAM,
+    'अधिकसमम्': TT.ADHIKASAMAM,
+    'च': TT.CHA,
+    'वा': TT.VA,
+    'न': TT.NA,
+    # Boolean literals
+    'सत्य': TT.TRUE,
+    'असत्य': TT.FALSE,
+}
+
+
+def _is_devanagari(ch: str) -> bool:
+    cp = ord(ch)
+    return 0x0900 <= cp <= 0x097F or cp == 0x200D  # Devanagari block + ZWJ
+
+
+def _is_ident_start(ch: str) -> bool:
+    return _is_devanagari(ch) or ch == '_' or ch.isalpha()
+
+
+def _is_ident_char(ch: str) -> bool:
+    return _is_devanagari(ch) or ch == '_' or ch.isalnum()
+
+
+class LexerError(Exception):
+    def __init__(self, msg, line, col):
+        super().__init__(f"L{line}:{col}: {msg}")
+        self.line = line
+        self.col = col
+
+
+def tokenize(source: str) -> List[Token]:
+    tokens: List[Token] = []
+    i = 0
+    line = 1
+    col = 1
+
+    while i < len(source):
+        ch = source[i]
+
+        # Newlines
+        if ch == '\n':
+            line += 1
+            col = 1
+            i += 1
+            continue
+
+        # Whitespace
+        if ch in ' \t\r':
+            i += 1
+            col += 1
+            continue
+
+        # Single-line comment
+        if ch == '#':
+            while i < len(source) and source[i] != '\n':
+                i += 1
+            continue
+
+        # Multi-line comment {- ... -}
+        if ch == '{' and i + 1 < len(source) and source[i + 1] == '-':
+            start_line = line
+            i += 2
+            col += 2
+            depth = 1
+            while i < len(source) and depth > 0:
+                if source[i] == '{' and i + 1 < len(source) and source[i + 1] == '-':
+                    depth += 1
+                    i += 2
+                    col += 2
+                elif source[i] == '-' and i + 1 < len(source) and source[i + 1] == '}':
+                    depth -= 1
+                    i += 2
+                    col += 2
+                elif source[i] == '\n':
+                    line += 1
+                    col = 1
+                    i += 1
+                else:
+                    i += 1
+                    col += 1
+            if depth > 0:
+                raise LexerError("Unterminated multi-line comment", start_line, 1)
+            continue
+
+        # Double danda ॥
+        if ch == '॥':
+            tokens.append(Token(TT.DOUBLE_DANDA, '॥', line, col))
+            i += 1
+            col += 1
+            continue
+
+        # Single danda ।
+        if ch == '।':
+            tokens.append(Token(TT.DANDA, '।', line, col))
+            i += 1
+            col += 1
+            continue
+
+        # Left arrow ←
+        if ch == '←':
+            tokens.append(Token(TT.LARROW, '←', line, col))
+            i += 1
+            col += 1
+            continue
+
+        # String literals
+        if ch == '"':
+            start_col = col
+            i += 1
+            col += 1
+            s = []
+            while i < len(source) and source[i] != '"':
+                if source[i] == '\\' and i + 1 < len(source):
+                    nxt = source[i + 1]
+                    if nxt == 'n':
+                        s.append('\n')
+                    elif nxt == 't':
+                        s.append('\t')
+                    elif nxt == '\\':
+                        s.append('\\')
+                    elif nxt == '"':
+                        s.append('"')
+                    else:
+                        s.append('\\')
+                        s.append(nxt)
+                    i += 2
+                    col += 2
+                elif source[i] == '\n':
+                    raise LexerError("Unterminated string", line, start_col)
+                else:
+                    s.append(source[i])
+                    i += 1
+                    col += 1
+            if i >= len(source):
+                raise LexerError("Unterminated string", line, start_col)
+            i += 1  # closing quote
+            col += 1
+            tokens.append(Token(TT.STRING, ''.join(s), line, start_col))
+            continue
+
+        # Numbers
+        if ch.isdigit():
+            start_col = col
+            num = []
+            while i < len(source) and source[i].isdigit():
+                num.append(source[i])
+                i += 1
+                col += 1
+            tokens.append(Token(TT.INT, ''.join(num), line, start_col))
+            continue
+
+        # Devanagari digit literals (०-९)
+        if '\u0966' <= ch <= '\u096F':
+            start_col = col
+            num = []
+            while i < len(source) and '\u0966' <= source[i] <= '\u096F':
+                num.append(str(ord(source[i]) - 0x0966))
+                i += 1
+                col += 1
+            tokens.append(Token(TT.INT, ''.join(num), line, start_col))
+            continue
+
+        # Identifiers and keywords
+        if _is_ident_start(ch):
+            start_col = col
+            ident = []
+            while i < len(source) and _is_ident_char(source[i]):
+                ident.append(source[i])
+                i += 1
+                col += 1
+            word = ''.join(ident)
+            tt = KEYWORDS.get(word, TT.IDENT)
+            tokens.append(Token(tt, word, line, start_col))
+            continue
+
+        # Two-character operators
+        if ch == '=' and i + 1 < len(source) and source[i + 1] == '=':
+            tokens.append(Token(TT.EQ, '==', line, col))
+            i += 2
+            col += 2
+            continue
+        if ch == '!' and i + 1 < len(source) and source[i + 1] == '=':
+            tokens.append(Token(TT.NEQ, '!=', line, col))
+            i += 2
+            col += 2
+            continue
+        if ch == '<' and i + 1 < len(source) and source[i + 1] == '=':
+            tokens.append(Token(TT.LTE, '<=', line, col))
+            i += 2
+            col += 2
+            continue
+        if ch == '>' and i + 1 < len(source) and source[i + 1] == '=':
+            tokens.append(Token(TT.GTE, '>=', line, col))
+            i += 2
+            col += 2
+            continue
+
+        # Single-character operators/symbols
+        simple = {
+            '(': TT.LPAREN, ')': TT.RPAREN,
+            '[': TT.LBRACKET, ']': TT.RBRACKET,
+            ',': TT.COMMA,
+            '+': TT.PLUS, '-': TT.MINUS,
+            '*': TT.STAR, '/': TT.SLASH, '%': TT.PERCENT,
+            '<': TT.LT, '>': TT.GT,
+        }
+        if ch in simple:
+            tokens.append(Token(simple[ch], ch, line, col))
+            i += 1
+            col += 1
+            continue
+
+        raise LexerError(f"Unexpected character: {ch!r} (U+{ord(ch):04X})", line, col)
+
+    tokens.append(Token(TT.EOF, '', line, col))
+    return tokens
