@@ -1,0 +1,9 @@
+*.o
+*.swp
+*.swo
+*.sanb
+*.pyc
+__pycache__/
+.DS_Store
+.claude/
+vm/sansvm
