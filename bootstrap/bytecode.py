@@ -1,0 +1,185 @@
+"""SansScript v2 Bytecode definitions, reader, and writer."""
+
+import struct
+from enum import IntEnum
+from dataclasses import dataclass, field
+from typing import List, Optional
+
+# Magic: "सं" in UTF-8 = E0 A4 B8 E0 A4 82 (6 bytes)
+MAGIC = 'सं'.encode('utf-8')
+VERSION = 1
+
+
+class Op(IntEnum):
+    PUSH_INT = 0x01
+    PUSH_STR = 0x02
+    PUSH_SMALL = 0x03
+    PUSH_TRUE = 0x04
+    PUSH_FALSE = 0x05
+    PUSH_NONE = 0x06
+    POP = 0x07
+    DUP = 0x08
+
+    ADD = 0x10
+    SUB = 0x11
+    MUL = 0x12
+    DIV = 0x13
+    MOD = 0x14
+    NEG = 0x15
+
+    EQ = 0x20
+    NEQ = 0x21
+    LT = 0x22
+    GT = 0x23
+    LTE = 0x24
+    GTE = 0x25
+    AND = 0x26
+    OR = 0x27
+    NOT = 0x28
+
+    LOAD_LOCAL = 0x30
+    STORE_LOCAL = 0x31
+    LOAD_GLOBAL = 0x32
+    STORE_GLOBAL = 0x33
+
+    JMP = 0x40
+    JMP_IF_FALSE = 0x41
+    JMP_IF_TRUE = 0x42
+    LOOP = 0x43
+
+    CALL = 0x50
+    RETURN = 0x51
+
+    PRINT = 0x60
+    EXIT = 0x61
+    LEN = 0x62
+    APPEND = 0x63
+    SUBSTR = 0x64
+    FIND = 0x65
+    CHARCODE = 0x66
+    FROMCHARCODE = 0x67
+    TO_STR = 0x68
+    TO_INT = 0x69
+    SPLIT = 0x6A
+    FILE_READ = 0x6B
+    STR_CONCAT = 0x6C
+
+    INDEX_GET = 0x70
+    INDEX_SET = 0x71
+    LIST_NEW = 0x72
+    PROP_GET = 0x73
+
+    FILE_WRITE = 0x80
+    TYPE_OF = 0x81
+    STR_BYTE = 0x82
+    STR_BYTE_LEN = 0x83
+    BYTES_TO_STR = 0x84
+    ARGV = 0x85
+    ERROR = 0x86
+    STR_CHAR = 0x87
+
+    HALT = 0xFF
+
+
+@dataclass
+class FuncInfo:
+    name_idx: int = 0
+    arity: int = 0
+    locals_count: int = 0
+    code_offset: int = 0
+    code_length: int = 0
+
+
+@dataclass
+class SanbFile:
+    strings: List[str] = field(default_factory=list)
+    functions: List[FuncInfo] = field(default_factory=list)
+    global_names: List[int] = field(default_factory=list)  # indices into strings
+    code: bytearray = field(default_factory=bytearray)
+    entry_point: int = 0
+
+    def add_string(self, s: str) -> int:
+        """Add string to pool, return its index (deduplicates)."""
+        for i, existing in enumerate(self.strings):
+            if existing == s:
+                return i
+        idx = len(self.strings)
+        self.strings.append(s)
+        return idx
+
+    def add_global(self, name: str) -> int:
+        """Add global variable name, return its slot index."""
+        name_idx = self.add_string(name)
+        for i, gn in enumerate(self.global_names):
+            if gn == name_idx:
+                return i
+        idx = len(self.global_names)
+        self.global_names.append(name_idx)
+        return idx
+
+    def write(self, path: str):
+        with open(path, 'wb') as f:
+            # Magic
+            f.write(MAGIC)
+            # Version
+            f.write(struct.pack('<H', VERSION))
+            # String pool
+            f.write(struct.pack('<I', len(self.strings)))
+            for s in self.strings:
+                data = s.encode('utf-8')
+                f.write(struct.pack('<I', len(data)))
+                f.write(data)
+            # Function table
+            f.write(struct.pack('<I', len(self.functions)))
+            for fn in self.functions:
+                f.write(struct.pack('<HHHII', fn.name_idx, fn.arity,
+                                    fn.locals_count, fn.code_offset, fn.code_length))
+            # Global names
+            f.write(struct.pack('<I', len(self.global_names)))
+            for gn in self.global_names:
+                f.write(struct.pack('<H', gn))
+            # Code section
+            f.write(struct.pack('<I', len(self.code)))
+            f.write(self.code)
+            # Entry point
+            f.write(struct.pack('<I', self.entry_point))
+
+    @classmethod
+    def read(cls, path: str) -> 'SanbFile':
+        with open(path, 'rb') as f:
+            magic = f.read(len(MAGIC))
+            if magic != MAGIC:
+                raise ValueError("Invalid .sanb file (bad magic)")
+            version = struct.unpack('<H', f.read(2))[0]
+            if version != VERSION:
+                raise ValueError(f"Unsupported version: {version}")
+
+            sf = cls()
+
+            # String pool
+            count = struct.unpack('<I', f.read(4))[0]
+            for _ in range(count):
+                slen = struct.unpack('<I', f.read(4))[0]
+                sf.strings.append(f.read(slen).decode('utf-8'))
+
+            # Function table
+            count = struct.unpack('<I', f.read(4))[0]
+            for _ in range(count):
+                name_idx, arity, locals_count, code_offset, code_length = \
+                    struct.unpack('<HHHII', f.read(14))
+                sf.functions.append(FuncInfo(name_idx, arity, locals_count,
+                                             code_offset, code_length))
+
+            # Global names
+            count = struct.unpack('<I', f.read(4))[0]
+            for _ in range(count):
+                sf.global_names.append(struct.unpack('<H', f.read(2))[0])
+
+            # Code section
+            code_len = struct.unpack('<I', f.read(4))[0]
+            sf.code = bytearray(f.read(code_len))
+
+            # Entry point
+            sf.entry_point = struct.unpack('<I', f.read(4))[0]
+
+            return sf
