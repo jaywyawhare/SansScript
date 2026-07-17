@@ -1,0 +1,9005 @@
+{
+  "version": "phase21-gold-conformance-v1",
+  "cases": [
+    {
+      "id": "gconf_0000",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0001",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0002",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0003",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0004",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0005",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0006",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0007",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0008",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0009",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0010",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0011",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0012",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0013",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0014",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0015",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0016",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0017",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0018",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0019",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0020",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0021",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0022",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0023",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0024",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0025",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0026",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0027",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0028",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0029",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0030",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0031",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0032",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0033",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0034",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0035",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0036",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0037",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0038",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0039",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0040",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0041",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0042",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0043",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0044",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0045",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0046",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0047",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0048",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0049",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0050",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0051",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0052",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0053",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0054",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0055",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0056",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0057",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0058",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0059",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0060",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0061",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0062",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0063",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0064",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0065",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0066",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0067",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0068",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0069",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0070",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0071",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0072",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0073",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0074",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0075",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0076",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0077",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0078",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0079",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0080",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0081",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0082",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0083",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0084",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0085",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0086",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0087",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0088",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0089",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0090",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0091",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0092",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0093",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0094",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0095",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0096",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0097",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0098",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0099",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0100",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0101",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0102",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0103",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0104",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0105",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0106",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0107",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0108",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0109",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0110",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0111",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0112",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0113",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0114",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0115",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0116",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0117",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0118",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0119",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0120",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0121",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0122",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0123",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0124",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0125",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0126",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0127",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0128",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0129",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0130",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0131",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0132",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0133",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0134",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0135",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0136",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0137",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0138",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0139",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0140",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0141",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0142",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0143",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0144",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0145",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0146",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0147",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0148",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0149",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0150",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0151",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0152",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0153",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0154",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0155",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0156",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0157",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0158",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0159",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0160",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0161",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0162",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0163",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0164",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0165",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0166",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0167",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0168",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0169",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0170",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0171",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0172",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0173",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0174",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0175",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0176",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0177",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0178",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0179",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0180",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0181",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0182",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0183",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0184",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0185",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0186",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0187",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0188",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0189",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0190",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0191",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0192",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0193",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0194",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0195",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0196",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0197",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0198",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0199",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0200",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0201",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0202",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0203",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0204",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0205",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0206",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0207",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0208",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0209",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0210",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0211",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0212",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0213",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0214",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0215",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0216",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0217",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0218",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0219",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0220",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0221",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0222",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0223",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0224",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0225",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0226",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0227",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0228",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0229",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0230",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0231",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0232",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0233",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0234",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0235",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0236",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0237",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0238",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0239",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0240",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0241",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0242",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0243",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0244",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0245",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0246",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0247",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0248",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0249",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0250",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0251",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0252",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0253",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0254",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0255",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0256",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0257",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0258",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0259",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0260",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0261",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0262",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0263",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0264",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0265",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0266",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0267",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0268",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0269",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0270",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0271",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0272",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0273",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0274",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0275",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0276",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0277",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0278",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0279",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0280",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0281",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0282",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0283",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0284",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0285",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0286",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0287",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0288",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0289",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0290",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0291",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0292",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0293",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0294",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0295",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0296",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0297",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0298",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0299",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0300",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0301",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0302",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0303",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0304",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0305",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0306",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0307",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0308",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0309",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0310",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0311",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0312",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0313",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0314",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0315",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0316",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0317",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0318",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0319",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0320",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0321",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0322",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0323",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0324",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0325",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0326",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0327",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0328",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0329",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0330",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0331",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0332",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0333",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0334",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0335",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0336",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0337",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0338",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0339",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0340",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0341",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0342",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0343",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0344",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0345",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0346",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0347",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0348",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0349",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0350",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0351",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0352",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0353",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0354",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0355",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0356",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0357",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0358",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0359",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0360",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0361",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0362",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0363",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0364",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0365",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0366",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0367",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0368",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0369",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0370",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0371",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0372",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0373",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0374",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0375",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0376",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0377",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0378",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0379",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0380",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0381",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0382",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0383",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0384",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0385",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0386",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0387",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0388",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0389",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0390",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0391",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0392",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0393",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0394",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0395",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0396",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0397",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0398",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0399",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0400",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0401",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0402",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0403",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0404",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0405",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0406",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0407",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0408",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0409",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0410",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0411",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0412",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0413",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0414",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0415",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0416",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0417",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0418",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0419",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0420",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0421",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0422",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0423",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0424",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0425",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0426",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0427",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0428",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0429",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0430",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0431",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0432",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0433",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0434",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0435",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0436",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0437",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0438",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0439",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0440",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0441",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0442",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0443",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0444",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0445",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0446",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0447",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0448",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0449",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0450",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0451",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0452",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0453",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0454",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0455",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0456",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0457",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0458",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0459",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0460",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0461",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0462",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0463",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0464",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0465",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0466",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0467",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0468",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0469",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0470",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0471",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0472",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0473",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0474",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0475",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0476",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0477",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0478",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0479",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0480",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0481",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0482",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0483",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0484",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0485",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0486",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0487",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0488",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0489",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0490",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0491",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0492",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0493",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0494",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0495",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0496",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0497",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0498",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0499",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0500",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0501",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0502",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0503",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0504",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0505",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0506",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0507",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0508",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0509",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0510",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0511",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0512",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0513",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0514",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0515",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0516",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0517",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0518",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0519",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0520",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0521",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0522",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0523",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0524",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0525",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0526",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0527",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0528",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0529",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0530",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0531",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0532",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0533",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0534",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0535",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0536",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0537",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0538",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0539",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0540",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0541",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0542",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0543",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0544",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0545",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0546",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0547",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0548",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0549",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0550",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0551",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0552",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0553",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0554",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0555",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0556",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0557",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0558",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0559",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0560",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0561",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0562",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0563",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0564",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0565",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0566",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0567",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0568",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0569",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0570",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0571",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0572",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0573",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0574",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0575",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0576",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0577",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0578",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0579",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0580",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0581",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0582",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0583",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0584",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0585",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0586",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0587",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0588",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0589",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0590",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0591",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0592",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0593",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0594",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0595",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0596",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0597",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0598",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0599",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0600",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0601",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0602",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0603",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0604",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0605",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0606",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0607",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0608",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0609",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0610",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0611",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0612",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0613",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0614",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0615",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0616",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0617",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0618",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0619",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0620",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0621",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0622",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0623",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0624",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0625",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0626",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0627",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0628",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0629",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0630",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0631",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0632",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0633",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0634",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0635",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0636",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0637",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0638",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0639",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0640",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0641",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0642",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0643",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0644",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0645",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0646",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0647",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0648",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0649",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0650",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0651",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0652",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0653",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0654",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0655",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0656",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0657",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0658",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0659",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0660",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0661",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0662",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0663",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0664",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0665",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0666",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0667",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0668",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0669",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0670",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0671",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0672",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0673",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0674",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0675",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0676",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0677",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0678",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0679",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0680",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0681",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0682",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0683",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0684",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0685",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0686",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0687",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0688",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0689",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0690",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0691",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0692",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0693",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0694",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0695",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0696",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0697",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0698",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0699",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0700",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0701",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0702",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0703",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0704",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0705",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0706",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0707",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0708",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0709",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0710",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0711",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0712",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0713",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0714",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0715",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0716",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0717",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0718",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0719",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0720",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0721",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0722",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0723",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0724",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0725",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0726",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0727",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0728",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0729",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0730",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0731",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0732",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0733",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0734",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0735",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0736",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0737",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0738",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0739",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0740",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0741",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0742",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0743",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0744",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0745",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0746",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0747",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0748",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0749",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0750",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0751",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0752",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0753",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0754",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0755",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0756",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0757",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0758",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0759",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0760",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0761",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0762",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0763",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0764",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0765",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0766",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0767",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0768",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0769",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0770",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0771",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0772",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0773",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0774",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0775",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0776",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0777",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0778",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0779",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0780",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0781",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0782",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0783",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0784",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0785",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0786",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0787",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0788",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0789",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0790",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0791",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0792",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0793",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0794",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0795",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0796",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0797",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0798",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0799",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0800",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0801",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0802",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0803",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0804",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0805",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0806",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0807",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0808",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0809",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0810",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0811",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0812",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0813",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0814",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0815",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0816",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0817",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0818",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0819",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0820",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0821",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0822",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0823",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0824",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0825",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0826",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0827",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0828",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0829",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0830",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0831",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0832",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0833",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0834",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0835",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0836",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0837",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0838",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0839",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0840",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0841",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0842",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0843",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0844",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0845",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0846",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0847",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0848",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0849",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0850",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0851",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0852",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0853",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0854",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0855",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0856",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0857",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0858",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0859",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0860",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0861",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0862",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0863",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0864",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0865",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0866",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0867",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0868",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0869",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0870",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0871",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0872",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0873",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0874",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0875",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0876",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0877",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0878",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0879",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0880",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0881",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0882",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0883",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0884",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0885",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0886",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0887",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0888",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0889",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0890",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0891",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0892",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0893",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0894",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0895",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0896",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0897",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0898",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0899",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0900",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0901",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0902",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0903",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0904",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0905",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0906",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0907",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0908",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0909",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0910",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0911",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0912",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0913",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0914",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0915",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0916",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0917",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0918",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0919",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0920",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0921",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0922",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0923",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0924",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0925",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0926",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0927",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0928",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0929",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0930",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0931",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0932",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0933",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0934",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0935",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0936",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0937",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0938",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0939",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0940",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0941",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0942",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0943",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0944",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0945",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0946",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0947",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0948",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0949",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0950",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0951",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0952",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0953",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0954",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0955",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0956",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0957",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0958",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0959",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0960",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0961",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0962",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0963",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0964",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0965",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0966",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0967",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0968",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0969",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0970",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0971",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0972",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0973",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0974",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0975",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0976",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0977",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0978",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0979",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0980",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0981",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0982",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0983",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0984",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0985",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0986",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0987",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0988",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0989",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0990",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0991",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0992",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0993",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0994",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0995",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0996",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0997",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0998",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    },
+    {
+      "id": "gconf_0999",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": [
+        "a+i -> e"
+      ]
+    }
+  ]
+}

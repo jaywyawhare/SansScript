@@ -1,0 +1,70 @@
+{
+  "version": "phase6-demo-v1",
+  "sutras": [
+    {
+      "code": "S6.001",
+      "title": "adhikara start",
+      "chapter": "6.1",
+      "domain": "meta",
+      "precedence": 10,
+      "tags": ["adhikara_start"],
+      "adhikara": ["सन्धिः"],
+      "anuvritti_emit": ["अचि"],
+      "rule": {
+        "name": "s6 no-op start",
+        "lhs": ["__never__"],
+        "rhs": ["__never__"]
+      }
+    },
+    {
+      "inherit": true,
+      "code": "S6.002",
+      "title": "inherits अचि",
+      "anuvritti_from": ["S6.001"],
+      "rule": {
+        "name": "s6 no-op mid1",
+        "lhs": ["__never2__"],
+        "rhs": ["__never2__"]
+      }
+    },
+    {
+      "inherit": true,
+      "code": "S6.003",
+      "title": "emits हलि",
+      "anuvritti_from": [],
+      "anuvritti_emit": ["हलि"],
+      "rule": {
+        "name": "s6 no-op mid2",
+        "lhs": ["__never3__"],
+        "rhs": ["__never3__"]
+      }
+    },
+    {
+      "inherit": true,
+      "code": "S6.004",
+      "title": "inherits both",
+      "anuvritti_from": ["S6.002", "S6.003"],
+      "rule": {
+        "name": "s6 no-op mid3",
+        "lhs": ["__never4__"],
+        "rhs": ["__never4__"]
+      }
+    },
+    {
+      "code": "S6.005",
+      "title": "reset adhikara",
+      "chapter": "6.1",
+      "domain": "meta",
+      "precedence": 10,
+      "tags": ["adhikara_reset"],
+      "adhikara": [],
+      "anuvritti_emit": [],
+      "anuvritti_from": [],
+      "rule": {
+        "name": "s6 no-op reset",
+        "lhs": ["__never5__"],
+        "rhs": ["__never5__"]
+      }
+    }
+  ]
+}

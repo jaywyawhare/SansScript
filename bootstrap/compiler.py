@@ -1,8 +1,20 @@
 """SansScript v2 Bytecode Compiler — AST to .sanb bytecode."""
 
+import sys
 import struct
 from ast_nodes import *
 from bytecode import Op, FuncInfo, SanbFile
+
+try:
+    from panini_bridge import (
+        validate_params_karaka, format_compound_suggestion,
+        validate_call_frame, PANINI_AVAILABLE
+    )
+except ImportError:
+    PANINI_AVAILABLE = False
+    validate_params_karaka = None
+    format_compound_suggestion = None
+    validate_call_frame = None
 
 
 class CompileError(Exception):
@@ -26,8 +38,10 @@ class Compiler:
         self.scope_depth = 0
         self.func_stack = []  # stack of (code, locals_stack, local_count, max_local_count, scope_depth)
         self.loop_stack = []  # stack of (break_patches, continue_target)
+        self.pragmas: list[str] = []  # active pragmas from program
 
     def compile(self, program: Program) -> SanbFile:
+        self.pragmas = getattr(program, 'pragmas', [])
         # Compile top-level as implicit function (entry point)
         entry_start = len(self.code)
         for stmt in program.stmts:
@@ -357,9 +371,31 @@ class Compiler:
         skip_jump = self.emit_jump(Op.JMP)
         func_offset = self.current_offset()
 
+        # Validate kāraka-vibhakti consistency
+        if validate_params_karaka and PANINI_AVAILABLE:
+            param_nodes = [p for p in stmt.params if isinstance(p, Param)]
+            if param_nodes:
+                warnings = validate_params_karaka(param_nodes)
+                is_strict = 'strict' in self.pragmas
+                for w in warnings:
+                    if is_strict:
+                        raise CompileError(w)
+                    else:
+                        print(f"चेतावनी: {w}", file=sys.stderr)
+
+        # Valency frame validation (Phase 5)
+        if validate_call_frame and PANINI_AVAILABLE and 'strict' in self.pragmas:
+            param_nodes = [p for p in stmt.params if isinstance(p, Param)]
+            if param_nodes:
+                valency_warnings = validate_call_frame(stmt.name, param_nodes)
+                for w in valency_warnings:
+                    print(f"वैधता चेतावनी: {w}", file=sys.stderr)
+
         # Parameters become locals
         for p in stmt.params:
-            self.add_local(p)
+            # Support both str params (backward compat) and Param nodes
+            param_name = p.stem if isinstance(p, Param) else p
+            self.add_local(param_name)
 
         # Body
         for s in stmt.body.stmts:
@@ -423,6 +459,13 @@ class Compiler:
                 self.emit(Op.LOAD_LOCAL)
                 self.emit_u16(slot)
             else:
+                # In strict mode, emit samasa diagnostic if name looks like a compound
+                if 'strict' in self.pragmas and format_compound_suggestion:
+                    suggestion = format_compound_suggestion(expr.name)
+                    if suggestion:
+                        print(f"चेतावनी: L{getattr(expr, 'line', '?')}: "
+                              f"'{expr.name}' resolved as global. {suggestion}",
+                              file=sys.stderr)
                 gslot = self.sanb.add_global(expr.name)
                 self.emit(Op.LOAD_GLOBAL)
                 self.emit_u16(gslot)
@@ -465,6 +508,10 @@ class Compiler:
                     'वर्णाङ्क': (Op.CHARCODE, 1),
                     'पाठ_अभि': (Op.TO_STR, 1),
                     'अभि_पाठ': (Op.TO_INT, 1),
+                    'विभक्ति': (Op.VIBHAKTI, 1),
+                    'सन्धि': (Op.SANDHI, 2),
+                    'क्रियारूप': (Op.VERB_FORM, 1),
+                    'समास': (Op.SAMASA, 1),
                 }.get(expr.func.name)
                 if builtin_op:
                     op, expected_argc = builtin_op

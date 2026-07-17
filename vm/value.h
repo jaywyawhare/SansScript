@@ -61,6 +61,7 @@ size_t sans_str_charlen(const char *data, size_t byte_len);
 /* List operations */
 SansList *sans_list_new(void);
 void sans_list_append(SansList *list, Value v);
+void sans_list_append_owned(SansList *list, Value v);
 Value sans_list_get(SansList *list, size_t idx);
 void sans_list_set(SansList *list, size_t idx, Value v);
 

@@ -75,6 +75,10 @@ class TT(Enum):
     LTE = auto()
     GTE = auto()
 
+    # Panini grammar tokens
+    AT = auto()            # @ (kāraka annotation)
+    PRAGMA = auto()        # #!directive
+
     # Special
     EOF = auto()
     NEWLINE = auto()
@@ -133,6 +137,22 @@ KEYWORDS = {
     'असत्य': TT.FALSE,
 }
 
+# Conjugated verb forms mapping to their imperative equivalents.
+# These allow using present indicative forms interchangeably with
+# the imperative forms already in the language.
+VERB_FORM_ALIASES = {
+    'मुद्र्यते': TT.MUDRYATAAM,       # present indicative → print
+    'निर्गम्यते': TT.NIRGAMYATAAM,    # present indicative → exit
+    'विभज्यते': TT.VIBHAJYATAAM,     # present indicative → split
+    'प्रतिददाति': TT.PRATIDADAATU,    # present indicative → return
+    'विरम्यते': TT.VIRAMYATAAM,      # present indicative → break
+    'अनुवर्त्यते': TT.ANUVARTYATAAM,  # present indicative → continue
+    'योजयति': TT.YOJAYATU,           # present indicative → append
+    'पठ्यते': TT.PATHYATAAM,         # present indicative → read
+}
+# Merge into KEYWORDS for lookup
+KEYWORDS.update(VERB_FORM_ALIASES)
+
 
 def _is_devanagari(ch: str) -> bool:
     cp = ord(ch)
@@ -152,6 +172,18 @@ class LexerError(Exception):
         super().__init__(f"L{line}:{col}: {msg}")
         self.line = line
         self.col = col
+
+
+def preprocess_sandhi(source: str) -> str:
+    """Apply reverse sandhi to source when #!sandhi pragma is active.
+
+    This is called externally by the parser/driver after detecting the pragma.
+    """
+    try:
+        from panini_bridge import apply_sandhi_to_source
+        return apply_sandhi_to_source(source)
+    except ImportError:
+        return source
 
 
 def tokenize(source: str) -> List[Token]:
@@ -176,8 +208,20 @@ def tokenize(source: str) -> List[Token]:
             col += 1
             continue
 
-        # Single-line comment
+        # Pragma or single-line comment
         if ch == '#':
+            if i + 1 < len(source) and source[i + 1] == '!':
+                # Pragma: #!directive
+                start_col = col
+                i += 2
+                col += 2
+                pragma = []
+                while i < len(source) and source[i] != '\n':
+                    pragma.append(source[i])
+                    i += 1
+                    col += 1
+                tokens.append(Token(TT.PRAGMA, ''.join(pragma).strip(), line, start_col))
+                continue
             while i < len(source) and source[i] != '\n':
                 i += 1
             continue
@@ -329,6 +373,7 @@ def tokenize(source: str) -> List[Token]:
             '+': TT.PLUS, '-': TT.MINUS,
             '*': TT.STAR, '/': TT.SLASH, '%': TT.PERCENT,
             '<': TT.LT, '>': TT.GT,
+            '@': TT.AT,
         }
         if ch in simple:
             tokens.append(Token(simple[ch], ch, line, col))

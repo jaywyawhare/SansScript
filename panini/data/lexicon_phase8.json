@@ -1,0 +1,19 @@
+{
+  "version": "phase8-demo-v1",
+  "dhatus": [
+    {"root": "गम्", "gana": "भ्वादि", "gloss": "to go", "weight": 9},
+    {"root": "भू", "gana": "भ्वादि", "gloss": "to be", "weight": 10},
+    {"root": "कृ", "gana": "तनादि", "gloss": "to do", "weight": 8},
+    {"root": "स्था", "gana": "भ्वादि", "gloss": "to stand", "weight": 7}
+  ],
+  "stem_frequency": {
+    "अ": 20,
+    "आ": 200,
+    "इ": 150,
+    "उ": 100,
+    "गम्": 50,
+    "भू": 70,
+    "स्था": 40
+  },
+  "particles": ["च", "वा", "न"]
+}

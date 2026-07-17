@@ -1,0 +1,13 @@
+#!sandhi
+# Sandhi demo — when #!sandhi pragma is active,
+# the lexer preprocesses source through reverse sandhi
+# to split fused Devanagari tokens before tokenization.
+
+# Note: sandhi processing requires the panini/ module.
+# Without it, the source is passed through unchanged.
+
+# Basic program with sandhi pragma
+मान अ 10 भवतु ।
+मान ब 20 भवतु ।
+अ + ब मुद्र्यताम् ।
+"सन्धि सक्रिय" इति मुद्र्यताम् ।

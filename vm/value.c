@@ -68,6 +68,17 @@ void sans_list_append(SansList *list, Value v) {
     list->items[list->count++] = v;
 }
 
+/* Append taking ownership of v (no incref). Use for freshly-constructed
+ * temporaries, e.g. sans_list_append_owned(l, val_str(...)); this avoids the
+ * leak of appending a refcount-1 temporary that the caller never decrefs. */
+void sans_list_append_owned(SansList *list, Value v) {
+    if (list->count >= list->capacity) {
+        list->capacity *= 2;
+        list->items = realloc(list->items, sizeof(Value) * list->capacity);
+    }
+    list->items[list->count++] = v;
+}
+
 extern long op_count;
 extern void dump_trace(void);
 Value sans_list_get(SansList *list, size_t idx) {

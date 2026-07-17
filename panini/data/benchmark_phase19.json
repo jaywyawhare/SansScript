@@ -1,0 +1,111 @@
+{
+  "version": "phase19-demo-v1",
+  "suites": [
+    {
+      "name": "sandhi_core_suite",
+      "cases": [
+        {
+          "id": "b19_ext_1",
+          "category": "external_sandhi",
+          "kind": "forward_external",
+          "input": "अ | इ",
+          "expected_output": "ए",
+          "expected_rules_contains": ["a+i -> e"]
+        },
+        {
+          "id": "b19_ext_2",
+          "category": "external_sandhi",
+          "kind": "forward_external",
+          "input": "अ | उ",
+          "expected_output": "ओ",
+          "expected_rules_contains": ["a+u -> o"]
+        },
+        {
+          "id": "b19_ext_3",
+          "category": "external_sandhi",
+          "kind": "forward_external",
+          "input": "अ | ए",
+          "expected_output": "ऐ",
+          "expected_rules_contains": ["a+e -> ai"]
+        },
+        {
+          "id": "b19_int_1",
+          "category": "internal_sandhi",
+          "kind": "forward_internal",
+          "input": "अ अ",
+          "expected_output": "आ",
+          "expected_rules_contains": ["int a+a -> aa"]
+        },
+        {
+          "id": "b19_int_2",
+          "category": "internal_sandhi",
+          "kind": "forward_internal",
+          "input": "अ इ",
+          "expected_output": "ए",
+          "expected_rules_contains": ["int a+i -> e"]
+        },
+        {
+          "id": "b19_int_3",
+          "category": "internal_sandhi",
+          "kind": "forward_internal",
+          "input": "इ अ",
+          "expected_output": "य् अ",
+          "expected_rules_contains": ["int i+vowel -> y+vowel"]
+        }
+      ]
+    },
+    {
+      "name": "analysis_suite",
+      "cases": [
+        {
+          "id": "b19_rev_1",
+          "category": "reverse_sandhi",
+          "kind": "reverse_external",
+          "input": "ए",
+          "expected_candidates_contains": [
+            ["अ", "|", "इ"]
+          ]
+        },
+        {
+          "id": "b19_rev_2",
+          "category": "reverse_sandhi",
+          "kind": "reverse_external",
+          "input": "ओ",
+          "expected_candidates_contains": [
+            ["अ", "|", "उ"]
+          ]
+        },
+        {
+          "id": "b19_rev_3",
+          "category": "reverse_sandhi",
+          "kind": "reverse_external",
+          "input": "य् अ",
+          "expected_candidates_contains": [
+            ["इ", "|", "अ"]
+          ]
+        },
+        {
+          "id": "b19_rank_1",
+          "category": "ranking",
+          "kind": "rank_derivation",
+          "input_tokens": ["अ", "|", "इ"],
+          "expected_top_tokens": ["अइ"]
+        },
+        {
+          "id": "b19_rank_2",
+          "category": "ranking",
+          "kind": "rank_derivation",
+          "input_tokens": ["अ", "|", "उ"],
+          "expected_top_tokens": ["अ", "|", "उ"]
+        },
+        {
+          "id": "b19_rank_3",
+          "category": "ranking",
+          "kind": "rank_derivation",
+          "input_tokens": ["अ", "|", "ए"],
+          "expected_top_tokens": ["अ", "|", "ए"]
+        }
+      ]
+    }
+  ]
+}

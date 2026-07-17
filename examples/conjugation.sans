@@ -1,0 +1,18 @@
+# Conjugation demo — present indicative verb forms
+# SansScript now accepts conjugated verb forms as aliases
+# for their imperative equivalents:
+#   मुद्र्यते = मुद्र्यताम् (print)
+#   प्रतिददाति = प्रतिददातु (return)
+
+# Using present indicative form for print
+"नमस्ते" इति मुद्र्यते ।
+
+क्रिया वर्ग(अ) ॥
+    # Using present indicative form for return
+    अ * अ प्रतिददाति ।
+इति ।
+
+वर्ग(7) मुद्र्यते ।
+
+# Traditional imperative forms still work
+"पारम्परिक" इति मुद्र्यताम् ।

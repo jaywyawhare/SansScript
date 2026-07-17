@@ -5,6 +5,17 @@ from ast_nodes import *
 from sans_builtins import (SansList, builtin_print, prop_get, builtin_split,
                            builtin_file_read, BUILTINS)
 
+try:
+    from panini_bridge import (
+        validate_params_karaka, format_compound_suggestion,
+        validate_call_frame, PANINI_AVAILABLE
+    )
+except ImportError:
+    PANINI_AVAILABLE = False
+    validate_params_karaka = None
+    format_compound_suggestion = None
+    validate_call_frame = None
+
 
 class ReturnSignal(Exception):
     def __init__(self, value):
@@ -31,7 +42,13 @@ class Environment:
             return self.vars[name]
         if self.parent:
             return self.parent.get(name)
-        raise RuntimeError(f"Undefined variable: {name}")
+        msg = f"अज्ञात चर: '{name}'"
+        # Samāsa compound analysis diagnostics
+        if format_compound_suggestion:
+            suggestion = format_compound_suggestion(name)
+            if suggestion:
+                msg += f"\n{suggestion}"
+        raise RuntimeError(msg)
 
     def set(self, name, value):
         """Set in the scope where the variable exists, or raise."""
@@ -61,8 +78,10 @@ class SansFunction:
 class Interpreter:
     def __init__(self):
         self.global_env = Environment()
+        self.pragmas: list = []
 
     def run(self, program: Program):
+        self.pragmas = getattr(program, 'pragmas', [])
         try:
             self.exec_block_stmts(program.stmts, self.global_env)
         except ExitSignal as e:
@@ -160,7 +179,32 @@ class Interpreter:
                     continue
 
         elif isinstance(stmt, FuncDef):
-            fn = SansFunction(stmt.name, stmt.params, stmt.body, env)
+            # Validate kāraka-vibhakti consistency
+            if validate_params_karaka and PANINI_AVAILABLE:
+                param_nodes = [p for p in stmt.params if isinstance(p, Param)]
+                if param_nodes:
+                    warnings = validate_params_karaka(param_nodes)
+                    is_strict = 'strict' in self.pragmas
+                    for w in warnings:
+                        if is_strict:
+                            raise RuntimeError(w)
+                        else:
+                            print(f"चेतावनी: {w}", file=sys.stderr)
+            # Valency frame validation (Phase 5)
+            if validate_call_frame and PANINI_AVAILABLE and 'strict' in self.pragmas:
+                param_nodes = [p for p in stmt.params if isinstance(p, Param)]
+                if param_nodes:
+                    valency_warnings = validate_call_frame(stmt.name, param_nodes)
+                    for w in valency_warnings:
+                        print(f"वैधता चेतावनी: {w}", file=sys.stderr)
+            # Extract param names for binding (use stem for Param nodes)
+            param_names = []
+            for p in stmt.params:
+                if isinstance(p, Param):
+                    param_names.append(p.stem if p.stem else p.name)
+                else:
+                    param_names.append(p)
+            fn = SansFunction(stmt.name, param_names, stmt.body, env)
             env.define(stmt.name, fn)
 
         elif isinstance(stmt, ExprStmt):

@@ -1,0 +1,40 @@
+{
+  "version": "phase22-provenance-v1",
+  "datasets": [
+    {
+      "name": "lexicon_phase21_claim",
+      "path": "panini/data/lexicon_phase21_claim.json",
+      "synthetic": true,
+      "source_type": "synthetic",
+      "citation": "generated synthetic expansion"
+    },
+    {
+      "name": "paradigms_phase21_claim",
+      "path": "panini/data/paradigms_phase21_claim.json",
+      "synthetic": true,
+      "source_type": "synthetic",
+      "citation": "generated synthetic expansion"
+    },
+    {
+      "name": "valency_phase21_claim",
+      "path": "panini/data/valency_phase21_claim.json",
+      "synthetic": true,
+      "source_type": "synthetic",
+      "citation": "generated synthetic expansion"
+    },
+    {
+      "name": "conformance_phase21_gold",
+      "path": "panini/data/conformance_phase21_gold.json",
+      "synthetic": true,
+      "source_type": "synthetic",
+      "citation": "generated repeated case set"
+    },
+    {
+      "name": "benchmark_phase21_gold",
+      "path": "panini/data/benchmark_phase21_gold.json",
+      "synthetic": true,
+      "source_type": "synthetic",
+      "citation": "generated repeated case set"
+    }
+  ]
+}

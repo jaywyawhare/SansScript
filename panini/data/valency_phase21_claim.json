@@ -1,0 +1,4509 @@
+{
+  "version": "phase21-claim-valency-v1",
+  "verbs": [
+    {
+      "lemma": "दा",
+      "required_karaka": [
+        "कर्तृ",
+        "कर्म",
+        "सम्प्रदान"
+      ],
+      "optional_karaka": [
+        "करण",
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "गम्",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण",
+        "अपादान"
+      ]
+    },
+    {
+      "lemma": "भू",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया1",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया2",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया3",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया4",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया5",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया6",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया7",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया8",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया9",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया10",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया11",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया12",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया13",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया14",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया15",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया16",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया17",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया18",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया19",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया20",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया21",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया22",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया23",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया24",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया25",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया26",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया27",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया28",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया29",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया30",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया31",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया32",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया33",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया34",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया35",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया36",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया37",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया38",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया39",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया40",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया41",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया42",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया43",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया44",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया45",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया46",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया47",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया48",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया49",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया50",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया51",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया52",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया53",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया54",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया55",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया56",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया57",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया58",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया59",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया60",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया61",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया62",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया63",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया64",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया65",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया66",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया67",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया68",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया69",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया70",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया71",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया72",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया73",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया74",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया75",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया76",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया77",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया78",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया79",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया80",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया81",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया82",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया83",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया84",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया85",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया86",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया87",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया88",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया89",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया90",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया91",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया92",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया93",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया94",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया95",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया96",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया97",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया98",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया99",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया100",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया101",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया102",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया103",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया104",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया105",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया106",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया107",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया108",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया109",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया110",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया111",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया112",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया113",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया114",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया115",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया116",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया117",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया118",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया119",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया120",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया121",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया122",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया123",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया124",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया125",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया126",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया127",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया128",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया129",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया130",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया131",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया132",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया133",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया134",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया135",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया136",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया137",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया138",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया139",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया140",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया141",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया142",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया143",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया144",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया145",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया146",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया147",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया148",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया149",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया150",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया151",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया152",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया153",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया154",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया155",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया156",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया157",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया158",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया159",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया160",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया161",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया162",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया163",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया164",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया165",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया166",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया167",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया168",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया169",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया170",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया171",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया172",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया173",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया174",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया175",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया176",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया177",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया178",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया179",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया180",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया181",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया182",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया183",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया184",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया185",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया186",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया187",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया188",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया189",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया190",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया191",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया192",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया193",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया194",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया195",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया196",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया197",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया198",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया199",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया200",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया201",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया202",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया203",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया204",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया205",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया206",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया207",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया208",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया209",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया210",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया211",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया212",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया213",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया214",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया215",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया216",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया217",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया218",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया219",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया220",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया221",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया222",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया223",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया224",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया225",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया226",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया227",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया228",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया229",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया230",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया231",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया232",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया233",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया234",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया235",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया236",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया237",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया238",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया239",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया240",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया241",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया242",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया243",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया244",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया245",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया246",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया247",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया248",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया249",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया250",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया251",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया252",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया253",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया254",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया255",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया256",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया257",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया258",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया259",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया260",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया261",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया262",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया263",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया264",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया265",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया266",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया267",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया268",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया269",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया270",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया271",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया272",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया273",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया274",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया275",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया276",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया277",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया278",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया279",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया280",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया281",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया282",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया283",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया284",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया285",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया286",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया287",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया288",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया289",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया290",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया291",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया292",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया293",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया294",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया295",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया296",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया297",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया298",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया299",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया300",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया301",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया302",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया303",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया304",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया305",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया306",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया307",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया308",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया309",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया310",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया311",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया312",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया313",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया314",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया315",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया316",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया317",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया318",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया319",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया320",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया321",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया322",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया323",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया324",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया325",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया326",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया327",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया328",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया329",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया330",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया331",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया332",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया333",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया334",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया335",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया336",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया337",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया338",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया339",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया340",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया341",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया342",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया343",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया344",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया345",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया346",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया347",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया348",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया349",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया350",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया351",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया352",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया353",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया354",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया355",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया356",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया357",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया358",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया359",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया360",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया361",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया362",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया363",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया364",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया365",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया366",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया367",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया368",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया369",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया370",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया371",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया372",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया373",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया374",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया375",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया376",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया377",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया378",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया379",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया380",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया381",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया382",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया383",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया384",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया385",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया386",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया387",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया388",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया389",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया390",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया391",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया392",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया393",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया394",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया395",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया396",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया397",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया398",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया399",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया400",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया401",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया402",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया403",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया404",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया405",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया406",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया407",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया408",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया409",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया410",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया411",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया412",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया413",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया414",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया415",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया416",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया417",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया418",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया419",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया420",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया421",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया422",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया423",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया424",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया425",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया426",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया427",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया428",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया429",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया430",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया431",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया432",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया433",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया434",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया435",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया436",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया437",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया438",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया439",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया440",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया441",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया442",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया443",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया444",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया445",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया446",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया447",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया448",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया449",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया450",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया451",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया452",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया453",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया454",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया455",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया456",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया457",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया458",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया459",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया460",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया461",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया462",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया463",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया464",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया465",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया466",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया467",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया468",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया469",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया470",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया471",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया472",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया473",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया474",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया475",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया476",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया477",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया478",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया479",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया480",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया481",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया482",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया483",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया484",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया485",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया486",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया487",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया488",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया489",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया490",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया491",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया492",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया493",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया494",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया495",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    },
+    {
+      "lemma": "क्रिया496",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "कर्म"
+      ]
+    },
+    {
+      "lemma": "क्रिया497",
+      "required_karaka": [
+        "कर्तृ"
+      ],
+      "optional_karaka": [
+        "अधिकरण"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Vibhakti (case suffix) and karaka annotation demo
+# Parameters can have Paninian case suffixes and @karaka annotations
+
+# Function with vibhakti-annotated parameters:
+# सूचीः (nominative -ः = प्रथमा) tagged as कर्तृ (agent)
+# फलम् (accusative -म् = द्वितीया) tagged as कर्म (object)
+क्रिया गणय(सूचीः@कर्तृ, फलम्@कर्म) ॥
+    सूची स्य दीर्घता मुद्र्यताम् ।
+    फल मुद्र्यताम् ।
+इति ।
+
+# Simple function without annotations (backward compatible)
+क्रिया जोड़(अ, ब) ॥
+    अ + ब प्रतिददातु ।
+इति ।
+
+मान सूची [10, 20, 30] भवतु ।
+गणय(सूची, 42) ।
+जोड़(3, 4) मुद्र्यताम् ।

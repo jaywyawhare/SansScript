@@ -6,7 +6,7 @@ import os
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from lexer import tokenize, LexerError
+from lexer import tokenize, preprocess_sandhi, LexerError
 from parser import parse, ParseError
 from compiler import Compiler, CompileError
 
@@ -35,6 +35,10 @@ def main():
         sys.exit(1)
 
     try:
+        # Apply sandhi preprocessing if #!sandhi pragma present (at line start only)
+        import re
+        if re.search(r'^\s*#!sandhi', source, re.MULTILINE):
+            source = preprocess_sandhi(source)
         tokens = tokenize(source)
         ast = parse(tokens)
         compiler = Compiler()

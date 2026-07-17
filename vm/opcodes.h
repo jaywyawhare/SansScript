@@ -70,6 +70,11 @@ typedef enum {
     OP_ERROR         = 0x86,
     OP_STR_CHAR      = 0x87,
 
+    OP_VIBHAKTI      = 0x88,
+    OP_SANDHI        = 0x89,
+    OP_VERB_FORM     = 0x8A,
+    OP_SAMASA        = 0x8B,
+
     OP_HALT          = 0xFF,
 } Opcode;
 

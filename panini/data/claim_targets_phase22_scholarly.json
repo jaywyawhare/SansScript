@@ -1,0 +1,68 @@
+{
+  "version": "phase22-claim-targets-scholarly-v1",
+  "scholarly_profile": true,
+  "required_prakriya_kinds": [
+    "forward_external",
+    "forward_internal",
+    "reverse_external",
+    "rank_derivation",
+    "karaka_validate",
+    "samasa_top",
+    "krt_derive",
+    "taddhita_derive",
+    "sup_lookup",
+    "ting_lookup",
+    "agreement",
+    "valency_validate"
+  ],
+  "required_capability_families": [
+    "sandhi_external",
+    "sandhi_internal",
+    "reverse_sandhi",
+    "derivation_ranking",
+    "karaka",
+    "samasa",
+    "krt",
+    "taddhita",
+    "paradigms",
+    "valency",
+    "anubandha_it",
+    "semantic_conditions",
+    "paribhasa",
+    "asiddhatva"
+  ],
+  "paribhasa_features": [
+    "vipratisedha",
+    "utsarga_apavada",
+    "nitya_priority",
+    "adhikara_anuvritti"
+  ],
+  "target_asiddha_zones": [
+    "tripadi",
+    "sapadasaptadhyayi"
+  ],
+  "minimum_sizes": {
+    "lexicon_dhatus": 2000,
+    "paradigm_sup_entries": 200,
+    "paradigm_ting_entries": 200,
+    "valency_frames": 500,
+    "gold_conformance_cases": 1000,
+    "gold_benchmark_cases": 1000
+  },
+  "minimum_accuracy": {
+    "conformance": 0.98,
+    "benchmark": 0.98,
+    "ambiguity_reverse": 0.95,
+    "ambiguity_ranking": 0.95
+  },
+  "dataset_paths": {
+    "lexicon": "panini/data/lexicon_phase21_claim.json",
+    "paradigms": "panini/data/paradigms_phase21_claim.json",
+    "valency": "panini/data/valency_phase21_claim.json",
+    "conformance_gold": "panini/data/conformance_phase21_gold.json",
+    "benchmark_gold": "panini/data/benchmark_phase21_gold.json"
+  },
+  "provenance_path": "panini/data/provenance_phase22.json",
+  "sutra_map_path": "panini/data/sutra_coverage_phase22.json",
+  "minimum_sutra_coverage_ratio": 0.99
+}

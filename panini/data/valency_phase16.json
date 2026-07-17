@@ -1,0 +1,105 @@
+{
+  "version": "phase16-v2",
+  "verbs": [
+    {
+      "lemma": "दा",
+      "required_karaka": ["कर्तृ", "कर्म", "सम्प्रदान"],
+      "optional_karaka": ["करण", "अधिकरण"]
+    },
+    {
+      "lemma": "गम्",
+      "required_karaka": ["कर्तृ"],
+      "optional_karaka": ["अधिकरण", "अपादान"]
+    },
+    {
+      "lemma": "भू",
+      "required_karaka": ["कर्तृ"],
+      "optional_karaka": ["अधिकरण"]
+    },
+    {
+      "lemma": "कृ",
+      "required_karaka": ["कर्तृ", "कर्म"],
+      "optional_karaka": ["करण", "सम्प्रदान", "अधिकरण"]
+    },
+    {
+      "lemma": "वद्",
+      "required_karaka": ["कर्तृ", "कर्म"],
+      "optional_karaka": ["सम्प्रदान", "अधिकरण"]
+    },
+    {
+      "lemma": "दृश्",
+      "required_karaka": ["कर्तृ", "कर्म"],
+      "optional_karaka": ["करण", "अधिकरण"]
+    },
+    {
+      "lemma": "श्रु",
+      "required_karaka": ["कर्तृ", "कर्म"],
+      "optional_karaka": ["अपादान", "अधिकरण"]
+    },
+    {
+      "lemma": "पठ्",
+      "required_karaka": ["कर्तृ", "कर्म"],
+      "optional_karaka": ["करण", "अधिकरण"]
+    },
+    {
+      "lemma": "मुद्र्",
+      "required_karaka": ["कर्तृ", "कर्म"],
+      "optional_karaka": ["अधिकरण"]
+    },
+    {
+      "lemma": "युज्",
+      "required_karaka": ["कर्तृ", "कर्म"],
+      "optional_karaka": ["करण", "सम्प्रदान"]
+    },
+    {
+      "lemma": "भज्",
+      "required_karaka": ["कर्तृ", "कर्म"],
+      "optional_karaka": ["करण"]
+    },
+    {
+      "lemma": "रम्",
+      "required_karaka": ["कर्तृ"],
+      "optional_karaka": ["अधिकरण", "करण"]
+    },
+    {
+      "lemma": "निर्गम्",
+      "required_karaka": ["कर्तृ"],
+      "optional_karaka": ["अपादान", "अधिकरण"]
+    },
+    {
+      "lemma": "वृत्",
+      "required_karaka": ["कर्तृ"],
+      "optional_karaka": ["कर्म", "अधिकरण"]
+    },
+    {
+      "lemma": "लिख्",
+      "required_karaka": ["कर्तृ", "कर्म"],
+      "optional_karaka": ["करण", "सम्प्रदान", "अधिकरण"]
+    },
+    {
+      "lemma": "नी",
+      "required_karaka": ["कर्तृ", "कर्म"],
+      "optional_karaka": ["अपादान", "सम्प्रदान"]
+    },
+    {
+      "lemma": "ज्ञा",
+      "required_karaka": ["कर्तृ", "कर्म"],
+      "optional_karaka": ["अपादान", "करण"]
+    },
+    {
+      "lemma": "स्था",
+      "required_karaka": ["कर्तृ"],
+      "optional_karaka": ["अधिकरण"]
+    },
+    {
+      "lemma": "आस्",
+      "required_karaka": ["कर्तृ"],
+      "optional_karaka": ["अधिकरण"]
+    },
+    {
+      "lemma": "चर्",
+      "required_karaka": ["कर्तृ"],
+      "optional_karaka": ["कर्म", "अधिकरण"]
+    }
+  ]
+}

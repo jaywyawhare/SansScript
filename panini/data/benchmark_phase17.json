@@ -1,0 +1,43 @@
+{
+  "version": "phase17-demo-v1",
+  "suites": [
+    {
+      "name": "core_sandhi_suite",
+      "cases": [
+        {
+          "id": "b17_ext_1",
+          "kind": "forward_external",
+          "input": "अ | इ",
+          "expected_output": "ए",
+          "expected_rules_contains": ["a+i -> e"]
+        },
+        {
+          "id": "b17_int_1",
+          "kind": "forward_internal",
+          "input": "अ अ",
+          "expected_output": "आ",
+          "expected_rules_contains": ["int a+a -> aa"]
+        },
+        {
+          "id": "b17_rev_1",
+          "kind": "reverse_external",
+          "input": "ए",
+          "expected_candidates_contains": [
+            ["अ", "|", "इ"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "derivation_suite",
+      "cases": [
+        {
+          "id": "b17_rank_1",
+          "kind": "rank_derivation",
+          "input_tokens": ["अ", "|", "इ"],
+          "expected_top_tokens": ["अइ"]
+        }
+      ]
+    }
+  ]
+}

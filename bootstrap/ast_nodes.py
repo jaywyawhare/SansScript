@@ -134,10 +134,19 @@ class ForEachStmt(Node):
     body: Block = None
 
 @dataclass
+class Param(Node):
+    """Function parameter with optional vibhakti and kāraka annotation."""
+    name: str = ''       # full word: "सूचीः"
+    stem: str = ''       # stripped: "सूची"
+    vibhakti: str = ''   # "प्रथमा" (detected from suffix)
+    karaka: str = ''     # "कर्तृ" (from @annotation)
+
+
+@dataclass
 class FuncDef(Node):
     """क्रिया <name> (<params>) ॥ ... इति ।"""
     name: str = ''
-    params: List[str] = field(default_factory=list)
+    params: List[Any] = field(default_factory=list)  # List[str] or List[Param]
     body: Block = None
 
 @dataclass
@@ -154,3 +163,4 @@ class FileReadExpr(Node):
 @dataclass
 class Program(Node):
     stmts: List[Any] = field(default_factory=list)
+    pragmas: List[str] = field(default_factory=list)

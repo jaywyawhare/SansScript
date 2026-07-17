@@ -1,0 +1,33 @@
+{
+  "version": "phase15-demo-v1",
+  "cases": [
+    {
+      "id": "sandhi_ext_e_1",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": ["a+i -> e"]
+    },
+    {
+      "id": "sandhi_int_aa_1",
+      "kind": "forward_internal",
+      "input": "अ अ",
+      "expected_output": "आ",
+      "expected_rules_contains": ["int a+a -> aa"]
+    },
+    {
+      "id": "reverse_e_contains_split",
+      "kind": "reverse_external",
+      "input": "ए",
+      "expected_candidates_contains": [
+        ["अ", "|", "इ"]
+      ]
+    },
+    {
+      "id": "derivation_phase5_nitya",
+      "kind": "rank_derivation",
+      "input_tokens": ["अ", "|", "इ"],
+      "expected_top_tokens": ["अइ"]
+    }
+  ]
+}

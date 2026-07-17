@@ -1,0 +1,90 @@
+{
+  "version": "phase5-demo-v1",
+  "sutras": [
+    {
+      "code": "P5.001",
+      "title": "a+i utsarga",
+      "chapter": "6.1",
+      "adhikara": ["ecoyavayavah-demo"],
+      "domain": "sandhi",
+      "precedence": 100,
+      "tags": ["utsarga"],
+      "nitya": false,
+      "rule": {
+        "name": "p5 a+i -> e (utsarga)",
+        "lhs": ["अ", "|", "इ"],
+        "rhs": ["ए"]
+      }
+    },
+    {
+      "inherit": true,
+      "code": "P5.002",
+      "title": "a+i apavada",
+      "tags": ["apavada"],
+      "rule": {
+        "name": "p5 a+i -> ai (apavada)",
+        "lhs": ["अ", "|", "इ"],
+        "rhs": ["ऐ"]
+      }
+    },
+    {
+      "inherit": true,
+      "code": "P5.003",
+      "title": "a+i nitya special",
+      "nitya": true,
+      "tags": ["apavada"],
+      "rule": {
+        "name": "p5 a+i -> a_i (nitya)",
+        "lhs": ["अ", "|", "इ"],
+        "rhs": ["अइ"]
+      }
+    },
+    {
+      "code": "P5.004",
+      "title": "k+k tripadi special",
+      "chapter": "8.2",
+      "adhikara": ["asiddhavat-demo"],
+      "domain": "sandhi",
+      "precedence": 150,
+      "asiddha_zone": "tripadi",
+      "tags": [],
+      "nitya": false,
+      "rule": {
+        "name": "p5 k+k -> kh (tripadi)",
+        "lhs": ["क", "|", "क"],
+        "rhs": ["ख"]
+      }
+    },
+    {
+      "code": "P5.005",
+      "title": "k+k general",
+      "chapter": "6.1",
+      "adhikara": [],
+      "domain": "sandhi",
+      "precedence": 110,
+      "tags": [],
+      "nitya": false,
+      "rule": {
+        "name": "p5 k+k -> kk (general)",
+        "lhs": ["क", "|", "क"],
+        "rhs": ["क्क"]
+      }
+    },
+    {
+      "code": "P5.006",
+      "title": "sapadasaptadhyayi marker demo",
+      "chapter": "6.4",
+      "adhikara": ["sapadasaptadhyayi-demo"],
+      "domain": "meta",
+      "precedence": 1,
+      "asiddha_zone": "sapadasaptadhyayi",
+      "tags": [],
+      "nitya": false,
+      "rule": {
+        "name": "p5 sapadasaptadhyayi no-op",
+        "lhs": ["__never_sapada__"],
+        "rhs": ["__never_sapada__"]
+      }
+    }
+  ]
+}

@@ -4,6 +4,11 @@ from typing import List, Optional, Tuple
 from lexer import Token, TT, LexerError
 from ast_nodes import *
 
+try:
+    from panini_bridge import extract_vibhakti
+except ImportError:
+    extract_vibhakti = None
+
 
 class ParseError(Exception):
     def __init__(self, msg, token=None):
@@ -42,10 +47,18 @@ class Parser:
     # ── Program ──
 
     def parse(self) -> Program:
+        pragmas = []
+        # Collect leading pragmas
+        while self.at(TT.PRAGMA):
+            pragmas.append(self.advance().value)
         stmts = []
         while not self.at(TT.EOF):
+            # Pragmas can also appear mid-file
+            if self.at(TT.PRAGMA):
+                pragmas.append(self.advance().value)
+                continue
             stmts.append(self.parse_stmt())
-        return Program(stmts=stmts, line=1)
+        return Program(stmts=stmts, pragmas=pragmas, line=1)
 
     # ── Statements ──
 
@@ -145,15 +158,42 @@ class Parser:
         self.expect(TT.LPAREN)
         params = []
         if not self.at(TT.RPAREN):
-            params.append(self.expect(TT.IDENT).value)
+            params.append(self.parse_param())
             while self.match(TT.COMMA):
-                params.append(self.expect(TT.IDENT).value)
+                params.append(self.parse_param())
         self.expect(TT.RPAREN)
         self.expect(TT.DOUBLE_DANDA)
         body = self.parse_block()
         self.expect(TT.ITI)
         self.expect(TT.DANDA)
         return FuncDef(name=name_tok.value, params=params, body=body, line=tok.line)
+
+    def parse_param(self):
+        """Parse a function parameter with optional vibhakti detection and @kāraka annotation.
+
+        Syntax: <ident> or <ident>@<karaka>
+        Examples: सूची, सूचीः@कर्तृ, फलम्@कर्म
+        """
+        name_tok = self.expect(TT.IDENT, "Expected parameter name")
+        name = name_tok.value
+
+        # Extract vibhakti from the identifier
+        stem = name
+        vibhakti = ''
+        if extract_vibhakti is not None:
+            result = extract_vibhakti(name)
+            stem = result.stem
+            vibhakti = result.vibhakti
+
+        # Check for @karaka annotation
+        karaka = ''
+        if self.at(TT.AT):
+            self.advance()
+            karaka_tok = self.expect(TT.IDENT, "Expected kāraka name after @")
+            karaka = karaka_tok.value
+
+        return Param(name=name, stem=stem, vibhakti=vibhakti,
+                     karaka=karaka, line=name_tok.line)
 
     def parse_block(self) -> Block:
         stmts = []

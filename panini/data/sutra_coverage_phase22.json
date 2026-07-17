@@ -1,0 +1,6 @@
+{
+  "version": "phase22-sutra-coverage-v1",
+  "implemented_sutras": 128,
+  "total_sutras": 3959,
+  "notes": "Approximate scholarly total; implementation is currently partial/subset."
+}

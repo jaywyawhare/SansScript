@@ -18,7 +18,8 @@ SansScript v2 is designed with authentic Panini-inspired grammar:
 ### Program Structure
 
 ```ebnf
-program     = { statement } EOF ;
+program     = { pragma | statement } EOF ;
+pragma      = "#!" IDENT ;
 statement   = decl_stmt
             | if_stmt
             | while_stmt
@@ -108,7 +109,8 @@ For-each iterates over:
 
 ```ebnf
 func_def    = "क्रिया" IDENT "(" [ param_list ] ")" "॥" block "इति" "।" ;
-param_list  = IDENT { "," IDENT } ;
+param_list  = param { "," param } ;
+param       = IDENT [ "@" IDENT ] ;
 ```
 
 **Example:**
@@ -443,3 +445,126 @@ This mirrors Sanskrit compound formation where the genitive shows possession/rel
 न्यूनम् अधिकम् न्यूनसमम् अधिकसमम्       # < > <= >=
 च वा न                                # and or not
 ```
+
+---
+
+## Panini Grammar Integration
+
+SansScript v2 integrates the Panini grammar engine (`panini/`) at the syntax level,
+providing authentic Pāṇinian features. All features are **opt-in and backward-compatible**.
+
+### Pragmas
+
+```
+#!sandhi       # Enable reverse sandhi preprocessing
+#!strict       # Treat karaka/valency mismatches as errors
+```
+
+Pragmas appear at any point in the source file and are parsed as `PRAGMA` tokens.
+
+### Phase 1: Vibhakti (Case Suffix) Annotations
+
+Function parameters can carry vibhakti suffixes and kāraka annotations:
+
+```ebnf
+param       = IDENT [ "@" IDENT ] ;
+param_list  = param { "," param } ;
+func_def    = "क्रिया" IDENT "(" [ param_list ] ")" "॥" block "इति" "।" ;
+```
+
+**Vibhakti suffixes** are automatically detected:
+
+| Suffix | Vibhakti | Case | Example |
+|--------|----------|------|---------|
+| `ः`    | प्रथमा   | Nominative | `रामः` → stem `राम` |
+| `म्`   | द्वितीया  | Accusative | `फलम्` → stem `फल` |
+| `एन/ना` | तृतीया  | Instrumental | `रामेन` → stem `राम` |
+| `आय`   | चतुर्थी   | Dative | `रामाय` → stem `राम` |
+| `आत्`  | पञ्चमी   | Ablative | `रामात्` → stem `राम` |
+| `स्य`  | षष्ठी    | Genitive | (also handled by `स्य` token) |
+| `ए/इ`  | सप्तमी   | Locative | `रामे` → stem `राम` |
+
+**Kāraka annotations** (`@`) specify the semantic role:
+
+| Kāraka | Vibhakti | Meaning |
+|--------|----------|---------|
+| `कर्तृ` | प्रथमा | Agent (doer) |
+| `कर्म`  | द्वितीया | Object (patient) |
+| `करण`  | तृतीया | Instrument |
+| `सम्प्रदान` | चतुर्थी | Recipient |
+| `अपादान` | पञ्चमी | Source |
+| `सम्बन्ध` | षष्ठी | Relation |
+| `अधिकरण` | सप्तमी | Location |
+
+**Example:**
+```
+क्रिया गणय(सूचीः@कर्तृ, फलम्@कर्म) ॥
+    सूची स्य दीर्घता मुद्र्यताम् ।
+इति ।
+```
+
+The parameter `सूचीः@कर्तृ` is parsed as: name=`सूचीः`, stem=`सूची`, vibhakti=`प्रथमा`, karaka=`कर्तृ`.
+The stem (`सूची`) is used for variable binding inside the function body.
+
+Mismatches (e.g., `फलम्@कर्तृ` — accusative tagged as agent) produce:
+- **Warnings** by default
+- **Errors** with `#!strict` pragma
+
+### Phase 2: Sandhi Preprocessing
+
+When `#!sandhi` is active, the source is preprocessed through reverse sandhi
+before tokenization. Fused Devanagari sequences are split into their component tokens.
+
+```
+#!sandhi
+# रामोऽत्र would be split to रामः अत्र before tokenization
+```
+
+The `forward_sandhi(word1, word2)` function applies sandhi to combine two words.
+
+### Phase 3: Verb Conjugation Aliases
+
+Present indicative forms are accepted as aliases for their imperative equivalents:
+
+| Conjugated Form | Equivalent Keyword | Meaning |
+|----------------|-------------------|---------|
+| `मुद्र्यते`     | `मुद्र्यताम्`      | print |
+| `निर्गम्यते`    | `निर्गम्यताम्`     | exit |
+| `प्रतिददाति`    | `प्रतिददातु`       | return |
+| `विरम्यते`     | `विरम्यताम्`      | break |
+| `अनुवर्त्यते`   | `अनुवर्त्यताम्`    | continue |
+| `योजयति`       | `योजयतु`          | append |
+| `विभज्यते`     | `विभज्यताम्`      | split |
+| `पठ्यते`       | `पठ्यताम्`        | read |
+
+**Example:**
+```
+"नमस्ते" इति मुद्र्यते ।    # same as मुद्र्यताम्
+अ * अ प्रतिददाति ।          # same as प्रतिददातु
+```
+
+### Phase 4: Samasa Compound Diagnostics
+
+When an undefined variable is encountered, the interpreter runs compound (samāsa) analysis
+and suggests possible decompositions:
+
+```
+त्रुटि: अज्ञात चर: 'राजपुत्रः'
+सूचना: समास विश्लेषण: राज + पुत्रः (तत्पुरुष)
+```
+
+In `#!strict` mode, the compiler also emits compound analysis hints for globals.
+
+### Phase 5: Valency Frame Validation
+
+With `#!strict` pragma, function definitions are validated against kāraka valency frames
+from the Panini engine. Missing required kārakas or unexpected kārakas produce warnings.
+
+### Panini Built-in Functions
+
+| Function | Signature | Returns | Description |
+|----------|-----------|---------|-------------|
+| `विभक्ति` | `विभक्ति(word)` | `[stem, vibhakti]` | Extract vibhakti from word |
+| `सन्धि` | `सन्धि(w1, w2)` | `str` | Apply forward sandhi |
+| `क्रियारूप` | `क्रियारूप(word)` | `[lemma, lakara]` | Recognize verb conjugation |
+| `समास` | `समास(word)` | `[left, right, type]` | Analyze compound |

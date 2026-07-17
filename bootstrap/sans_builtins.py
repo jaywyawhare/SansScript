@@ -194,6 +194,49 @@ def _builtin_str_char(s, i):
     return s[i]
 
 
+# ── Panini grammar builtins ──
+
+try:
+    from panini_bridge import (
+        extract_vibhakti, forward_sandhi, recognize_verb_form,
+        analyze_compound, PANINI_AVAILABLE as _panini_ok
+    )
+except ImportError:
+    _panini_ok = False
+
+def _builtin_vibhakti(word):
+    """Extract vibhakti (case suffix) from a word. Returns [stem, vibhakti_name]."""
+    if not _panini_ok:
+        return SansList([word, ""])
+    result = extract_vibhakti(word)
+    return SansList([result.stem, result.vibhakti])
+
+def _builtin_sandhi(word1, word2):
+    """Apply forward sandhi to combine two words."""
+    if not _panini_ok:
+        return str(word1) + str(word2)
+    return forward_sandhi(str(word1), str(word2))
+
+def _builtin_verb_form(word):
+    """Recognize a conjugated verb form. Returns [lemma, lakara] or empty list."""
+    if not _panini_ok:
+        return SansList([])
+    result = recognize_verb_form(str(word))
+    if result is None:
+        return SansList([])
+    return SansList([result.get('lemma', ''), result.get('lakara', '')])
+
+def _builtin_samasa(word):
+    """Analyze a word as a potential compound. Returns [left, right, type] or empty."""
+    if not _panini_ok:
+        return SansList([])
+    analyses = analyze_compound(str(word), top_k=1)
+    if not analyses:
+        return SansList([])
+    left, right, stype = analyses[0]
+    return SansList([left, right, stype])
+
+
 # ── Builtin dispatch table ──
 # These are called by name from the interpreter's _eval_call
 
@@ -211,4 +254,9 @@ BUILTINS = {
     'अभि_पाठ': _builtin_str_to_int,           # str_to_int(s)
     'त्रुटि': _builtin_error,                   # error(msg)
     'वर्ण': _builtin_str_char,                  # str_char(s, i)
+    # Panini grammar builtins
+    'विभक्ति': _builtin_vibhakti,              # vibhakti(word) → [stem, case]
+    'सन्धि': _builtin_sandhi,                  # sandhi(w1, w2) → combined
+    'क्रियारूप': _builtin_verb_form,            # verb_form(word) → [lemma, lakara]
+    'समास': _builtin_samasa,                    # samasa(word) → [left, right, type]
 }

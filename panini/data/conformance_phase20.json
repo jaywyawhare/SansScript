@@ -1,0 +1,122 @@
+{
+  "version": "phase20-demo-v1",
+  "cases": [
+    {
+      "id": "sandhi_ext_e_1",
+      "kind": "forward_external",
+      "input": "अ | इ",
+      "expected_output": "ए",
+      "expected_rules_contains": ["a+i -> e"]
+    },
+    {
+      "id": "sandhi_int_aa_1",
+      "kind": "forward_internal",
+      "input": "अ अ",
+      "expected_output": "आ",
+      "expected_rules_contains": ["int a+a -> aa"]
+    },
+    {
+      "id": "reverse_e_contains_split",
+      "kind": "reverse_external",
+      "input": "ए",
+      "expected_candidates_contains": [
+        ["अ", "|", "इ"]
+      ]
+    },
+    {
+      "id": "derivation_phase5_nitya",
+      "kind": "rank_derivation",
+      "input_tokens": ["अ", "|", "इ"],
+      "expected_top_tokens": ["अइ"]
+    },
+    {
+      "id": "karaka_good_1",
+      "kind": "karaka_validate",
+      "args": [
+        "रामः|कर्तृ|प्रथमा",
+        "फलम्|कर्म|द्वितीया"
+      ],
+      "expected_error_count": 0
+    },
+    {
+      "id": "samasa_top_1",
+      "kind": "samasa_top",
+      "input": "रामराम",
+      "expected_top": {
+        "left": "राम",
+        "right": "राम",
+        "samasa_type": "द्वन्द्व"
+      }
+    },
+    {
+      "id": "krt_derive_1",
+      "kind": "krt_derive",
+      "base": "भू",
+      "affix": "क्त",
+      "expected_form": "भूत"
+    },
+    {
+      "id": "taddhita_derive_1",
+      "kind": "taddhita_derive",
+      "base": "राम",
+      "affix": "मतुप्",
+      "expected_form": "राममत्"
+    },
+    {
+      "id": "krt_derive_ctx_1",
+      "kind": "krt_derive",
+      "base": "भू",
+      "affix": "ल्युट्",
+      "context": {
+        "it_markers": ["ण्"],
+        "semantics": ["action"]
+      },
+      "expected_form": "भूअन"
+    },
+    {
+      "id": "taddhita_derive_ctx_1",
+      "kind": "taddhita_derive",
+      "base": "राम",
+      "affix": "अण्",
+      "context": {
+        "it_markers": ["ञ्"],
+        "semantics": ["lineage"]
+      },
+      "expected_form": "रामअ"
+    },
+    {
+      "id": "sup_lookup_1",
+      "kind": "sup_lookup",
+      "lemma": "राम",
+      "gender": "पुं",
+      "slot": "प्रथमा-एक",
+      "expected_form": "रामः"
+    },
+    {
+      "id": "ting_lookup_1",
+      "kind": "ting_lookup",
+      "dhatu": "भू",
+      "lakara": "लट्",
+      "slot": "प्रथम-एक",
+      "expected_form": "भवति"
+    },
+    {
+      "id": "agreement_ok_1",
+      "kind": "agreement",
+      "subject_number": "एक",
+      "verb_slot": "प्रथम-एक",
+      "expected_pass": true
+    },
+    {
+      "id": "valency_ok_1",
+      "kind": "valency_validate",
+      "verb": "दा",
+      "args": [
+        "रामः|कर्तृ|प्रथमा",
+        "फलम्|कर्म|द्वितीया",
+        "बालकाय|सम्प्रदान|चतुर्थी"
+      ],
+      "expected_error_count": 0
+    }
+  ]
+}

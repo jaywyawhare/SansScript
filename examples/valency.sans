@@ -1,0 +1,20 @@
+# Valency (verb frame) demo
+# With #!strict pragma, kāraka annotations are validated against verb frames
+
+# Function with proper kāraka annotations
+# दा (give) requires: कर्तृ (agent), कर्म (object), सम्प्रदान (recipient)
+क्रिया प्रेषय(प्रेषकः@कर्तृ, सन्देशम्@कर्म) ॥
+    प्रेषक + " sends: " + सन्देश मुद्र्यताम् ।
+इति ।
+
+प्रेषय("राम", "नमस्ते") ।
+
+# Vibhakti builtin — analyze a word's case suffix
+मान विभ विभक्ति("रामस्य") भवतु ।
+विभ[0] + " (" + विभ[1] + ")" मुद्र्यताम् ।
+
+# Verb form recognition
+मान क्रिया_जानकारी क्रियारूप("भवति") भवतु ।
+यदि क्रिया_जानकारी स्य दीर्घता > 0 तर्हि ॥
+    "lemma: " + क्रिया_जानकारी[0] + ", lakara: " + क्रिया_जानकारी[1] मुद्र्यताम् ।
+इति ।

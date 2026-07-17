@@ -78,6 +78,11 @@ class Op(IntEnum):
     ERROR = 0x86
     STR_CHAR = 0x87
 
+    VIBHAKTI = 0x88
+    SANDHI = 0x89
+    VERB_FORM = 0x8A
+    SAMASA = 0x8B
+
     HALT = 0xFF
 
 

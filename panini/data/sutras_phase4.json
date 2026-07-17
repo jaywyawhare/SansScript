@@ -1,0 +1,53 @@
+{
+  "version": "phase4-demo-v1",
+  "sutras": [
+    {
+      "code": "P4.001",
+      "title": "a+i utsarga",
+      "domain": "sandhi",
+      "precedence": 190,
+      "tags": ["utsarga"],
+      "rule": {
+        "name": "p4 a+i -> e (utsarga)",
+        "lhs": ["अ", "|", "इ"],
+        "rhs": ["ए"]
+      }
+    },
+    {
+      "code": "P4.002",
+      "title": "a+i apavada",
+      "domain": "sandhi",
+      "precedence": 190,
+      "tags": ["apavada"],
+      "rule": {
+        "name": "p4 a+i -> ai (apavada)",
+        "lhs": ["अ", "|", "इ"],
+        "rhs": ["ऐ"]
+      }
+    },
+    {
+      "code": "P4.003",
+      "title": "u before vowel to v",
+      "domain": "sandhi",
+      "precedence": 170,
+      "tags": [],
+      "rule": {
+        "name": "p4 u+vowel -> v+vowel",
+        "lhs": ["उ", "|", {"var": "x", "class": "vowel"}],
+        "rhs": ["व्", {"ref": "x"}]
+      }
+    },
+    {
+      "code": "P4.004",
+      "title": "visarga before voiceless",
+      "domain": "sandhi",
+      "precedence": 160,
+      "tags": [],
+      "rule": {
+        "name": "p4 visarga+voiceless",
+        "lhs": ["ः", "|", {"var": "c", "class": "voiceless_consonant"}],
+        "rhs": ["स्", {"ref": "c"}]
+      }
+    }
+  ]
+}
