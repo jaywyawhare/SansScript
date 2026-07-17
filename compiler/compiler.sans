@@ -342,21 +342,9 @@
     शब्द प्रतिददातु ।
 इति ।
 
-# Forward sandhi: combine two words
-मान सन्धि_बायें ["रामः", "देवः", "सः", "कः", "तत्", "रामः", "देवः", "महा", "सूर्य", "देव", "विद्या"] भवतु ।
-मान सन्धि_दायें ["अत्र", "च", "अपि", "अपि", "च", "तत्र", "अपि", "आत्मा", "उदयः", "आलयः", "आलयः"] भवतु ।
-मान सन्धि_परिणाम ["रामोऽत्र", "देवश्च", "सोऽपि", "कोऽपि", "तच्च", "रामस्तत्र", "देवोऽपि", "महात्मा", "सूर्योदयः", "देवालयः", "विद्यालयः"] भवतु ।
-
-क्रिया सन्धि_अग्रिम (शब्द1, शब्द2) ॥
-    मान अ 0 भवतु ।
-    यावत् अ < सन्धि_बायें स्य दीर्घता ॥
-        यदि सन्धि_बायें[अ] समम् शब्द1 च सन्धि_दायें[अ] समम् शब्द2 तर्हि ॥
-            सन्धि_परिणाम[अ] प्रतिददातु ।
-        इति ।
-        अ ← अ + 1 ।
-    इति ।
-    शब्द1 + " " + शब्द2 प्रतिददातु ।
-इति ।
+# Forward sandhi is a runtime operation: the सन्धि() builtin compiles to the
+# OP_SANDHI opcode (see ओ_SANDHI below), which the VM implements directly.
+# The compiler therefore needs no compile-time forward-sandhi table.
 
 # Sandhi preprocessing: scan source, reverse sandhi on Devanagari tokens outside strings
 क्रिया सन्धि_पूर्वसंस्करण (स्रो) ॥

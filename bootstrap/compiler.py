@@ -158,23 +158,9 @@ class Compiler:
                     self.emit(Op.STORE_GLOBAL)
                     self.emit_u16(gslot)
             elif isinstance(stmt.target, IndexExpr):
-                # stack: value
-                # need: obj, index, value -> INDEX_SET
-                # reorder: compile obj, index, then the value is already below
-                # Actually let's re-emit: obj, index, value, INDEX_SET
-                # We already have value on stack. Save it via local? No, just recompile.
-                # Let's pop value, push obj, index, value
-                # Simpler: compile target obj, index first, then value, then INDEX_SET
-                # But value is already compiled... We need to restructure.
-                # Easiest: use DUP or just recompile.
-                # Actually let's just change order: compile obj, index, value, INDEX_SET
-                # We need to remove the already-emitted value compile.
-                # This is a bit awkward. Let's use a different approach:
-                # Compile as: obj, index, value, INDEX_SET
-                # We already pushed value. Let's pop it and redo.
-                # Better: just handle this specially from the start.
-                # For now, let's emit value first, then obj and index, then swap.
-                # Stack: [value]
+                # OP_INDEX_SET expects the stack as [value, obj, index]. The value
+                # is already on the stack (compiled above), so emit obj then index
+                # on top of it.
                 self.compile_expr(stmt.target.obj)    # [value, obj]
                 self.compile_expr(stmt.target.index)  # [value, obj, index]
                 self.emit(Op.INDEX_SET)               # consumes all three
