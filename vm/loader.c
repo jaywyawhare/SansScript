@@ -188,12 +188,35 @@ SanbModule *sanb_load(const char *path) {
     if (!r.ok) return fail(m, buf, path, "truncated");
     if (m->entry_point >= m->func_count) return fail(m, buf, path, "entry point");
 
+    m->line_count = read_u32(&r);
+    if (!r.ok || m->line_count > r.left / 10) return fail(m, buf, path, "line count");
+    m->lines = calloc(m->line_count ? m->line_count : 1, sizeof(LineEntry));
+    for (uint32_t i = 0; i < m->line_count; i++) {
+        LineEntry *e = &m->lines[i];
+        e->offset = read_u32(&r);
+        e->line = read_u32(&r);
+        e->file = read_u16(&r);
+        if (!r.ok) return fail(m, buf, path, "truncated");
+        if (e->offset >= m->code_length || (i && e->offset <= m->lines[i - 1].offset))
+            return fail(m, buf, path, "line table order");
+        if (e->file != SANB_NO_FILE && e->file >= m->str_count) return fail(m, buf, path, "line table file");
+    }
+
     for (uint32_t i = 0; i < m->func_count; i++) {
         const char *why = verify_function(m, &m->functions[i]);
         if (why) return fail(m, buf, path, why);
     }
     free(buf);
     return m;
+}
+
+const LineEntry *sanb_line_at(const SanbModule *m, uint32_t off) {
+    uint32_t lo = 0, hi = m->line_count;
+    while (lo < hi) {   /* first entry with offset > off */
+        uint32_t mid = lo + (hi - lo) / 2;
+        if (m->lines[mid].offset <= off) lo = mid + 1; else hi = mid;
+    }
+    return lo ? &m->lines[lo - 1] : NULL;
 }
 
 void sanb_free(SanbModule *m) {
@@ -206,5 +229,6 @@ void sanb_free(SanbModule *m) {
     free(m->functions);
     free(m->global_names);
     free(m->code);
+    free(m->lines);
     free(m);
 }

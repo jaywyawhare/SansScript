@@ -9,11 +9,27 @@
 
 /* ── Errors ── */
 
+static VM *g_vm;   /* the running VM, for locating errors */
+
+static void print_location(void) {
+    if (!g_vm || g_vm->frame_count == 0) return;
+    CallFrame *f = &g_vm->frames[g_vm->frame_count - 1];
+    SanbModule *m = g_vm->module;
+    if (f->ip <= m->code) return;
+    const LineEntry *e = sanb_line_at(m, (uint32_t)(f->ip - 1 - m->code));
+    if (!e) return;
+    if (e->file != SANB_NO_FILE) fprintf(stderr, "%s: ", m->strings[e->file]);
+    fprintf(stderr, "पङ्क्ति %u: ", e->line);
+}
+
+static int g_unlocated;   /* set for त्रुटि(): the program's own message, printed as given */
+
 __attribute__((noreturn, format(printf, 1, 2)))
 static void die(const char *fmt, ...) {
     va_list ap;
     fflush(stdout);
     fputs("त्रुटि: ", stderr);
+    if (!g_unlocated) print_location();
     va_start(ap, fmt);
     vfprintf(stderr, fmt, ap);
     va_end(ap);
@@ -316,6 +332,7 @@ static Value prop_get(VM *vm, Value *obj, const char *prop, Value *args, int arg
 
 int vm_run(VM *vm) {
     SanbModule *mod = vm->module;
+    g_vm = vm;
 
     FuncInfo *entry_fn = &mod->functions[mod->entry_point];
     CallFrame *frame = &vm->frames[vm->frame_count++];
@@ -794,6 +811,7 @@ int vm_run(VM *vm) {
         case OP_ERROR: {
             Value v = POP();
             Value s = value_to_str(vm, &v);
+            g_unlocated = 1;
             die("%s", s.as.str->data);
             break;
         }

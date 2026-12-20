@@ -29,6 +29,11 @@ def disasm(path):
         name = sf.strings[gn] if gn < len(sf.strings) else '?'
         print(f"  [{i}] {name}")
 
+    print(f"\nLines ({len(sf.lines)}):")
+    for off, line, file_idx in sf.lines:
+        where = sf.strings[file_idx] + ': ' if file_idx < len(sf.strings) else ''
+        print(f"  {off:04d} -> {where}पङ्क्ति {line}")
+
     print(f"\nCode ({len(sf.code)} bytes):")
     print(f"Entry point: function #{sf.entry_point}")
     print()

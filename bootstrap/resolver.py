@@ -8,6 +8,7 @@ only ever see positional calls.
 """
 
 from ast_nodes import *
+from sans_builtins import located
 
 BUILTIN_ARITY = {
     'सञ्चिका_पढ़': 1, 'सञ्चिका_लिख': 2, 'प्रकार': 1, 'बाइट_मान': 2,
@@ -18,8 +19,8 @@ BUILTIN_ARITY = {
 
 
 class StaticError(Exception):
-    def __init__(self, line, msg):
-        super().__init__(f"पङ्क्ति {line}: {msg}")
+    def __init__(self, line, msg, file=''):
+        super().__init__(located(file, line, msg))
 
 
 def arity_message(name, want, got):
@@ -53,6 +54,10 @@ class Resolver:
                 self.all_globals.add(s.name)
                 self.functions[s.name] = s
         self.declared = set()
+        self.file = ''
+
+    def error(self, line, msg):
+        return StaticError(line, msg, self.file)
 
     def run(self):
         main = _Func(None, '__main__', is_main=True)
@@ -92,6 +97,7 @@ class Resolver:
             fn.blocks.pop()
 
     def stmt(self, s, fn):
+        self.file = s.file
         if isinstance(s, DeclStmt):
             self.expr(s.value, fn)
             self.declare(s.name, fn)
@@ -100,9 +106,9 @@ class Resolver:
             if isinstance(s.target, Ident):
                 kind = self.lookup(s.target.name, fn)
                 if kind is None:
-                    raise StaticError(s.line, f"अज्ञातं नाम '{s.target.name}'")
+                    raise self.error(s.line, f"अज्ञातं नाम '{s.target.name}'")
                 if kind in ('captured', 'self'):
-                    raise StaticError(s.line, f"गृहीतं नाम '{s.target.name}' परिवर्तयितुं न शक्यते")
+                    raise self.error(s.line, f"गृहीतं नाम '{s.target.name}' परिवर्तयितुं न शक्यते")
             else:
                 self.expr(s.target, fn)
         elif isinstance(s, (PrintStmt, ExitStmt, ReturnStmt)):
@@ -110,7 +116,7 @@ class Resolver:
         elif isinstance(s, (BreakStmt, ContinueStmt)):
             if fn.loops == 0:
                 word = 'विरम्यताम्' if isinstance(s, BreakStmt) else 'अनुवर्त्यताम्'
-                raise StaticError(s.line, f"'{word}' चक्रात् बहिः")
+                raise self.error(s.line, f"'{word}' चक्रात् बहिः")
         elif isinstance(s, AppendStmt):
             self.expr(s.lst, fn)
             self.expr(s.value, fn)
@@ -148,7 +154,7 @@ class Resolver:
     def expr(self, e, fn):
         if isinstance(e, Ident):
             if self.lookup(e.name, fn) is None:
-                raise StaticError(e.line, f"अज्ञातं नाम '{e.name}'")
+                raise self.error(e.line, f"अज्ञातं नाम '{e.name}'")
         elif isinstance(e, ListExpr):
             for x in e.elements:
                 self.expr(x, fn)
@@ -177,26 +183,26 @@ class Resolver:
             self.expr(a, fn)
         if name in BUILTIN_ARITY:
             if len(e.args) != BUILTIN_ARITY[name]:
-                raise StaticError(e.line, arity_message(name, BUILTIN_ARITY[name], len(e.args)))
+                raise self.error(e.line, arity_message(name, BUILTIN_ARITY[name], len(e.args)))
         else:
             self.expr(e.func, fn)
 
     def order_karaka_args(self, e, fn):
         name = e.func.name if isinstance(e.func, Ident) else None
         if name is None or name not in self.functions or self.lookup(name, fn) != 'global':
-            raise StaticError(e.line, "कारक-तर्काः केवलं ज्ञातायाः क्रियायाः")
+            raise self.error(e.line, "कारक-तर्काः केवलं ज्ञातायाः क्रियायाः")
         params = self.functions[name].params
         if len(e.args) != len(params):
-            raise StaticError(e.line, arity_message(name, len(params), len(e.args)))
+            raise self.error(e.line, arity_message(name, len(params), len(e.args)))
         slots = [None] * len(params)
         for arg, karaka in zip(e.args, e.karakas):
             if not karaka:
                 continue
             matches = [i for i, p in enumerate(params) if p.karaka == karaka]
             if not matches:
-                raise StaticError(e.line, f"'{name}' क्रियायाः '{karaka}' कारकः नास्ति")
+                raise self.error(e.line, f"'{name}' क्रियायाः '{karaka}' कारकः नास्ति")
             if slots[matches[0]] is not None:
-                raise StaticError(e.line, f"'{karaka}' कारकः द्विवारं दत्तः")
+                raise self.error(e.line, f"'{karaka}' कारकः द्विवारं दत्तः")
             slots[matches[0]] = arg
         free = iter(i for i, s in enumerate(slots) if s is None)
         for arg, karaka in zip(e.args, e.karakas):

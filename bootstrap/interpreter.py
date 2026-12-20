@@ -75,6 +75,14 @@ class Interpreter:
             self.exec_stmt(stmt, env)
 
     def exec_stmt(self, stmt, env):
+        try:
+            self.exec_stmt_inner(stmt, env)
+        except SansError as e:
+            if e.line is None:
+                e.line, e.file = stmt.line, stmt.file
+            raise
+
+    def exec_stmt_inner(self, stmt, env):
         if isinstance(stmt, DeclStmt):
             env.define(stmt.name, self.eval(stmt.value, env))
 
@@ -118,8 +126,14 @@ class Interpreter:
             lst.elements.append(val)
 
         elif isinstance(stmt, IfStmt):
-            for cond, body in [(stmt.condition, stmt.body)] + list(stmt.elif_clauses):
-                if truthy(self.eval(cond, env)):
+            for k, (cond, body) in enumerate([(stmt.condition, stmt.body)] + list(stmt.elif_clauses)):
+                try:
+                    taken = truthy(self.eval(cond, env))
+                except SansError as e:
+                    if k and e.line is None:   # an अथवा यदि condition is located on its own line
+                        e.line, e.file = cond.line, stmt.file
+                    raise
+                if taken:
                     self.exec_block(body.stmts, Environment(env))
                     return
             if stmt.else_body:

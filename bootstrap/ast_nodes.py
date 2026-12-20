@@ -7,6 +7,7 @@ from typing import List, Optional, Any
 @dataclass
 class Node:
     line: int = 0
+    file: str = ''   # import path as written; '' for the main program
 
 
 # ── Expressions ──

@@ -7,7 +7,8 @@ from typing import List
 
 # Magic: "सं" in UTF-8 = E0 A4 B8 E0 A4 82 (6 bytes)
 MAGIC = 'सं'.encode('utf-8')
-VERSION = 2
+VERSION = 3
+NO_FILE = 0xFFFF   # line-table file index of the main program
 
 
 class Op(IntEnum):
@@ -102,6 +103,9 @@ class SanbFile:
     global_names: List[int] = field(default_factory=list)  # indices into strings
     code: bytearray = field(default_factory=bytearray)
     entry_point: int = 0
+    # (code offset, line, file string index or NO_FILE), sorted by offset: the
+    # source position of the statement whose code starts at that offset.
+    lines: List[tuple] = field(default_factory=list)
 
     def add_string(self, s: str) -> int:
         """Add string to pool, return its index (deduplicates)."""
@@ -148,6 +152,10 @@ class SanbFile:
             f.write(self.code)
             # Entry point
             f.write(struct.pack('<I', self.entry_point))
+            # Line table
+            f.write(struct.pack('<I', len(self.lines)))
+            for off, line, file_idx in self.lines:
+                f.write(struct.pack('<IIH', off, line, file_idx))
 
     @classmethod
     def read(cls, path: str) -> 'SanbFile':
@@ -186,5 +194,10 @@ class SanbFile:
 
             # Entry point
             sf.entry_point = struct.unpack('<I', f.read(4))[0]
+
+            # Line table
+            count = struct.unpack('<I', f.read(4))[0]
+            for _ in range(count):
+                sf.lines.append(struct.unpack('<IIH', f.read(10)))
 
             return sf

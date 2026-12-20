@@ -2,7 +2,7 @@
 
 import struct
 from ast_nodes import *
-from bytecode import Op, FuncInfo, SanbFile
+from bytecode import NO_FILE, Op, FuncInfo, SanbFile
 from resolver import resolve
 
 BUILTIN_OPS = {
@@ -86,6 +86,7 @@ class Compiler:
         self.sanb = SanbFile()
         self.code = bytearray()
         self.fs = FuncState(None, '__main__', is_local=False)
+        self.stmt_stack = []
 
     def compile(self, program: Program) -> SanbFile:
         resolve(program)
@@ -130,6 +131,17 @@ class Compiler:
     def emit_loop(self, target: int):
         self.emit(Op.LOOP)
         self.emit_i32(target - (len(self.code) + 4))
+
+    def mark_line(self, line, file):
+        """Code from here on belongs to this source line, until the next mark."""
+        entry = (len(self.code), line, self.sanb.add_string(file) if file else NO_FILE)
+        lines = self.sanb.lines
+        if lines and lines[-1][1:] == entry[1:]:
+            return
+        if lines and lines[-1][0] == entry[0]:
+            lines[-1] = entry
+        else:
+            lines.append(entry)
 
     # ── Scope / locals ──
 
@@ -196,6 +208,14 @@ class Compiler:
         self.end_scope()
 
     def compile_stmt(self, stmt):
+        self.mark_line(stmt.line, stmt.file)
+        self.stmt_stack.append(stmt)
+        self.compile_stmt_inner(stmt)
+        self.stmt_stack.pop()
+        if self.stmt_stack:
+            self.mark_line(self.stmt_stack[-1].line, self.stmt_stack[-1].file)
+
+    def compile_stmt_inner(self, stmt):
         if isinstance(stmt, DeclStmt):
             self.compile_expr(stmt.value)
             if self.at_top_level():
@@ -267,10 +287,13 @@ class Compiler:
     def compile_if(self, stmt: IfStmt):
         end_jumps = []
         branches = [(stmt.condition, stmt.body)] + list(stmt.elif_clauses)
-        for cond, body in branches:
+        for k, (cond, body) in enumerate(branches):
+            if k:   # an अथवा यदि condition is located on its own line
+                self.mark_line(cond.line, stmt.file)
             self.compile_expr(cond)
             skip = self.emit_jump(Op.JMP_IF_FALSE)
             self.compile_block(body.stmts)
+            self.mark_line(stmt.line, stmt.file)
             end_jumps.append(self.emit_jump(Op.JMP))
             self.patch_jump(skip)
         if stmt.else_body:

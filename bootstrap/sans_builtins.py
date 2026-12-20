@@ -11,8 +11,25 @@ from panini_bridge import forward_sandhi
 INT_MIN, INT_MAX = -(1 << 63), (1 << 63) - 1
 
 
+def located(file, line, msg):
+    """'[file: ]पङ्क्ति N: msg', the one form every toolchain reports a located error in."""
+    return f"{file + ': ' if file else ''}पङ्क्ति {line}: {msg}"
+
+
 class SansError(Exception):
-    """A runtime error, reported as 'त्रुटि: <message>'."""
+    """A runtime error. `value` is what a विफले handler receives: the message
+    text, or whatever was passed to त्रुटि(). The innermost statement running
+    when it is raised stamps its line and file on it."""
+
+    def __init__(self, msg, value=None):
+        super().__init__(msg)
+        self.msg = msg
+        self.value = msg if value is None else value
+        self.line = None
+        self.file = ''
+
+    def __str__(self):
+        return located(self.file, self.line, self.msg) if self.line else self.msg
 
 
 class SansList:
@@ -290,8 +307,10 @@ def _to_int(v):
     return n
 
 
-def _error(msg):
-    raise SansError(format_value(msg))
+def _error(value):
+    e = SansError(format_value(value), value)
+    e.line = 0   # a program's own error message is printed as given, with no location
+    raise e
 
 
 def _str_char(s, i):
