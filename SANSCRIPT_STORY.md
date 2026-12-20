@@ -156,19 +156,20 @@ Before writing any compiler, I designed the bytecode. It had to be:
 └─────────────────────────┘
 ```
 
-45 opcodes in 9 categories:
+63 opcodes in 10 categories:
 
 | Category | Opcodes |
 |----------|---------|
 | Stack | PUSH_INT, PUSH_STR, PUSH_SMALL, PUSH_TRUE/FALSE/NONE, POP, DUP |
 | Arithmetic | ADD, SUB, MUL, DIV, MOD, NEG |
-| Comparison | EQ, NEQ, LT, GT, LTE, GTE, AND, OR, NOT |
+| Comparison | EQ, NEQ, LT, GT, LTE, GTE, NOT |
 | Variables | LOAD_LOCAL, STORE_LOCAL, LOAD_GLOBAL, STORE_GLOBAL |
 | Control | JMP, JMP_IF_FALSE, JMP_IF_TRUE, LOOP, CALL, RETURN, HALT |
-| Built-in | PRINT, EXIT, LEN, APPEND, SUBSTR, FIND, CHARCODE, FROMCHARCODE |
-| String | TO_STR, TO_INT, SPLIT, STR_CONCAT, STR_CHAR, STR_BYTE, STR_BYTE_LEN |
-| File | FILE_READ, FILE_WRITE |
-| Panini | VIBHAKTI, SANDHI, VERB_FORM, SAMASA |
+| Closures | MAKE_FUNC, LOAD_CAPTURE, LOAD_SELF |
+| Lists and iteration | LIST_NEW, INDEX_GET, INDEX_SET, APPEND, PROP_GET, ITER_LEN, ITER_GET |
+| Text | TO_STR, TO_INT, SPLIT, CHARCODE, FROMCHARCODE, STR_CHAR, STR_BYTE, STR_BYTE_LEN, BYTES_TO_STR |
+| System | PRINT, EXIT, FILE_READ, FILE_WRITE, ARGV, ERROR, TYPE_OF |
+| Panini | VIBHAKTI, SANDHI, VERB_FORM, SAMASA, DEVA_DIGITS |
 
 Instructions are variable-length: 1-byte opcode followed by 0–8 bytes of immediates (8-bit, 16-bit, 32-bit, or 64-bit).
 
@@ -178,7 +179,7 @@ Instructions are variable-length: 1-byte opcode followed by 0–8 bytes of immed
 
 Written in Python for maximum portability. Six modules that form a complete compiler + interpreter:
 
-### 5a. Lexer (`lexer.py`, 342 lines)
+### 5a. Lexer (`lexer.py`, 384 lines)
 
 The tokenizer handles full UTF-8 Devanagari (U+0900–U+097F). It recognizes:
 
@@ -191,7 +192,7 @@ The tokenizer handles full UTF-8 Devanagari (U+0900–U+097F). It recognizes:
 - **Devanagari digit literals**: `०` through `९` map to 0–9
 - **Both ASCII and Sanskrit operators** are valid: `+` and `योजितम्` mean the same thing
 
-### 5b. Parser (`parser.py`, 402 lines)
+### 5b. Parser (`parser.py`, 456 lines)
 
 Recursive descent parser with Pratt-style expression parsing for operator precedence:
 
@@ -208,12 +209,12 @@ Recursive descent parser with Pratt-style expression parsing for operator preced
 
 Supports `@karaka` annotations on function parameters for Panini integration.
 
-### 5c. AST Nodes (`ast_nodes.py`, 156 lines)
+### 5c. AST Nodes (`ast_nodes.py`, 172 lines)
 
 18 node types covering the entire language:
 `Program`, `VarDecl`, `Assign`, `If`, `While`, `ForEach`, `FuncDef`, `Param`, `Break`, `Continue`, `Call`, `BinOp`, `UnaryOp`, `IndexGet`, `IndexSet`, `PropGet`, `ListLit`, `Literal`
 
-### 5d. Compiler (`compiler.py`, 538 lines)
+### 5d. Compiler (`compiler.py`, 460 lines)
 
 AST → `.sanb` bytecode. Key features:
 - **Scope management**: stack of `Local` objects tracking name → slot mappings
@@ -222,15 +223,15 @@ AST → `.sanb` bytecode. Key features:
 - **Panini validation**: validates kāraka-vibhakti consistency during compilation
 - **Max local tracking**: ensures enough stack space is allocated
 
-### 5e. Interpreter (`interpreter.py`, 294 lines)
+### 5e. Interpreter (`interpreter.py`, 303 lines)
 
 Tree-walking interpreter for quick execution without compilation. Features:
 - **Lexical scoping**: `Environment` class with parent chain
 - **Signal-based control flow**: `ReturnSignal`, `BreakSignal`, `ContinueSignal`, `ExitSignal` exceptions
-- **Samāsa diagnostics**: unknown variables get compound analysis suggestions
+- **Static checks first**: `resolver.py` rejects unknown names, misplaced loop exits, bad kāraka calls and wrong builtin arity before anything runs
 - **Full built-in function support**
 
-### 5f. Built-in Functions (`sans_builtins.py`, 214 lines)
+### 5f. Built-in Functions (`sans_builtins.py`, 343 lines)
 
 19 built-in operations:
 - `मुद्र्यताम्` / `मुद्र्यते` (print)
@@ -253,9 +254,9 @@ Tree-walking interpreter for quick execution without compilation. Features:
 
 ## 6. The C Virtual Machine
 
-The VM is a stack-based bytecode interpreter written in C (~2200 lines across 7 files).
+The VM is a stack-based bytecode interpreter written in C (~1750 lines across 10 files).
 
-### 6a. Value System (`value.c` / `value.h`, 301 lines)
+### 6a. Value System (`value.c` / `value.h`, 218 lines)
 
 Reference-counted value types:
 
@@ -277,7 +278,7 @@ struct Value {
 - `val_incref` / `val_decref` for memory management
 - `val_print` handles all types including nested lists (recursive print)
 
-### 6b. Execution Engine (`vm.c`, 912 lines)
+### 6b. Execution Engine (`vm.c`, 873 lines)
 
 The execution loop is a classic `fetch → decode → execute`:
 
@@ -295,12 +296,13 @@ while (running) {
 
 Key features:
 - **Call frames**: stack of `CallFrame` structs with their own `ip`, `locals`, and `base pointer`
-- **Trace buffer**: circular buffer of last N executed ops for crash debugging (`dump_trace()`)
+- **Checked arithmetic**: every integer operation detects 64-bit overflow, and every operation checks its operand types
+- **Verified bytecode**: the loader rejects a `.sanb` with bad indices, jump targets or truncated instructions before running it
 - **UTF-8 awareness**: string operations work on Unicode characters, not bytes
 - **Overflow protection**: stack bounds checking on every push
-- **Panini opcodes**: `OP_VIBHAKTI` (0x88), `OP_SANDHI` (0x89), `OP_VERB_FORM` (0x8A), `OP_SAMASA` (0x8B) — bridge to the Panini engine
+- **Panini opcodes**: `OP_VIBHAKTI` (0x88), `OP_SANDHI` (0x89), `OP_VERB_FORM` (0x8A), `OP_SAMASA` (0x8B) — grammar tables in `panini.c`, mirrored exactly by the Python toolchain
 
-### 6c. Loader (`loader.c`, 100 lines)
+### 6c. Loader (`loader.c`, 210 lines)
 
 Reads `.sanb` files from disk:
 - Validates magic bytes and version
@@ -309,9 +311,9 @@ Reads `.sanb` files from disk:
 - Loads global variable table
 - Maps the code blob into memory
 
-### 6d. Opcodes (`opcodes.h`, 76 lines)
+### 6d. Opcodes (`opcodes.h`, 81 lines)
 
-All 45 opcodes as a clean enum with hex values. Includes Panini-specific opcodes for vibhakti extraction, sandhi processing, verb form recognition, and samāsa analysis.
+All 63 opcodes as a clean enum with hex values. Includes Panini-specific opcodes for vibhakti extraction, sandhi processing, verb form recognition, and samāsa analysis.
 
 ---
 
@@ -319,7 +321,7 @@ All 45 opcodes as a clean enum with hex values. Includes Panini-specific opcodes
 
 This is the crown jewel: **a complete compiler written in SansScript itself**.
 
-Location: `compiler/compiler.sans` (2021 lines)
+Location: `compiler/compiler.sans` (2198 lines)
 
 ### What it implements:
 
@@ -417,7 +419,7 @@ The `panini_bridge.py` connects all this to the SansScript toolchain:
 
 ## 9. The Grammar Specification
 
-The full grammar is documented in `grammar/spec.md` (570 lines) with:
+The full grammar is documented in `grammar/spec.md` (613 lines) with:
 
 - **EBNF grammar** covering the complete language
 - **Operator precedence table** with 8 levels
@@ -513,7 +515,7 @@ The full grammar is documented in `grammar/spec.md` (570 lines) with:
    │  Bootstrap       │    │  Compiler        │    │  Grammar Engine  │
    │  (bootstrap/)    │    │  (compiler.sans) │    │  (panini/)       │
    │                  │    │                  │    │                  │
-   │  lexer.py        │    │  2021 lines of   │    │  rule_engine.py  │
+   │  lexer.py        │    │  2198 lines of   │    │  rule_engine.py  │
    │  parser.py       │    │  SansScript      │    │  sandhi.py       │
    │  compiler.py     │    │  that compiles   │    │  karaka.py       │
    │  interpreter.py  │    │  .sans → .sanb   │    │  samasa.py       │
@@ -558,7 +560,7 @@ The full grammar is documented in `grammar/spec.md` (570 lines) with:
 | **Property access** | Function calls `दीर्घता(x)` | Vibhakti dispatch `x स्य दीर्घता` |
 | **Function def** | `कार्यम् name(params):` | `क्रिया name (params) ॥` |
 | **Block closer** | Indentation | Explicit `इति ।` (quotative particle) |
-| **Grammar spec** | None | 570-line EBNF with etymology |
+| **Grammar spec** | None | 613-line EBNF and semantics, with etymology |
 | **Panini engine** | None | Full kāraka/sandhi/samāsa/valency |
 | **Self-hosting** | Native ELF (brittle) | Bytecode `.sanb` (fixed-point verified) |
 | **Examples** | 3 math-only | 12+ covering strings, lists, grammar |
@@ -568,17 +570,18 @@ The full grammar is documented in `grammar/spec.md` (570 lines) with:
 
 | Metric | Value |
 |--------|-------|
-| Total commits | 43 |
+| Total commits | 52 |
 | Time span | Feb 26 → Mar 3, 2026 (5 days active, ~13 hours total) |
-| Lines of Python | ~2,200 |
-| Lines of C | ~2,200 |
-| Lines of SansScript | ~2,021 (self-hosted compiler) |
-| Lines of SansScript examples | ~120 |
-| Lines of grammar spec | 570 |
-| Lines of Panini engine | ~5,000+ |
-| Opcodes | 45 |
+| Lines of Python (bootstrap) | ~3,000 |
+| Lines of C (VM) | ~1,750 |
+| Lines of SansScript | ~2,200 (self-hosted compiler) |
+| Lines of SansScript examples | ~210 |
+| Conformance programs | 62, each checked on all three toolchains |
+| Lines of grammar spec | 613 |
+| Lines of Panini engine | ~4,000 |
+| Opcodes | 63 |
 | Keyword types | 36 |
-| Built-in functions | 19 |
+| Built-in functions | 17 + 6 properties |
 | Test phases (Panini) | 22 |
 | Total code removed in rewrite | ~5,034 lines |
 | Self-hosting fixed point | ✅ Verified (Gen2 == Gen3) |
@@ -595,7 +598,7 @@ The full grammar is documented in `grammar/spec.md` (570 lines) with:
 
 4. **Verb form aliases matter more than expected**. Allowing present indicative forms (`मुद्र्यते`) alongside imperatives (`मुद्र्यताम्`) makes the language feel natural to people familiar with Sanskrit, who don't always remember the exact imperative form.
 
-5. **The Panini integration opens unexpected doors**. The `panini_bridge.py` enables features most languages don't have: kāraka validation on function params, sandhi preprocessing, compound analysis in error messages. It makes the language genuinely different, not just a reskinned JavaScript.
+5. **The Panini integration opens unexpected doors**. The `panini_bridge.py` enables features most languages don't have: kāraka-checked parameters, arguments passed by role, sandhi preprocessing, akshara-aware text. It makes the language genuinely different, not just a reskinned JavaScript.
 
 6. **The prototype was translated Python, and that was the problem**. The original language just swapped English keywords for Devanagari ones — the syntax tree, calling conventions, block structure, and semantics were 1:1 copies of Python. A genuine Indian-language programming language needs to think in SOV word order, use Sanskrit grammatical concepts (kārakas, vibhaktis, sandhi), and feel natural to someone who thinks in Sanskrit or Hindi. SansScript achieves this; the prototype did not.
 

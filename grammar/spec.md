@@ -10,6 +10,9 @@ SansScript is designed with authentic Panini-inspired grammar:
 - **Vibhakti Case Markers**: `स्य` (genitive) for property access
 - **Dhatu-based Keywords**: All keywords derived from Sanskrit verbal roots
 - **Devanagari-native**: Identifiers use Devanagari script; ASCII digits also allowed
+- **Roles, not positions**: Parameters carry kārakas, and arguments can be passed by role (`"फलम्"@कर्म`)
+- **Strict values**: 64-bit integers that never wrap, no implicit type conversion, no negative indexing; mistakes are errors, not surprises
+- **Checked before running**: Unknown names, misplaced loop exits and wrong builtin arity are reported before the first statement runs
 
 ---
 
@@ -153,7 +156,8 @@ multiply    = unary { mul_op unary } ;
 unary       = "-" unary | postfix ;
 postfix     = primary { call | index | prop_access } ;
 
-call        = "(" [ arg_list ] ")" ;
+call        = "(" [ call_arg { "," call_arg } ] ")" ;
+call_arg    = expr [ "@" IDENT ] ;                  (* optional kāraka label *)
 index       = "[" expr "]" ;
 prop_access = "स्य" IDENT [ "(" [ arg_list ] ")" ] ;
 arg_list    = expr { "," expr } ;
@@ -313,53 +317,99 @@ Block comments nest: `{- outer {- inner -} still outer -}`.
 
 | Property | Syntax | Returns | Description |
 |---|---|---|---|
-| `दीर्घता` | `स्ट् स्य दीर्घता` | int | Character count (UTF-8 aware) |
-| `उपपाठः` | `स्ट् स्य उपपाठः(start, end)` | str | Substring by char indices |
-| `अन्वेषय` | `स्ट् स्य अन्वेषय(sub)` | int | Find substring, -1 if not found |
-| `वर्णाङ्कः` | `स्ट् स्य वर्णाङ्कः` | int | Unicode codepoint of first char |
-| `पाठरूपम्` | `स्ट् स्य पाठरूपम्` | str | Identity (already a string) |
+| `दीर्घता` | `स्ट् स्य दीर्घता` | पूर्णाङ्कः | Number of code points |
+| `उपपाठः` | `स्ट् स्य उपपाठः(आ, अं)` | पाठः | Code points `आ` up to `अं`; out of range is an error |
+| `अन्वेषय` | `स्ट् स्य अन्वेषय(उप)` | पूर्णाङ्कः | Position of `उप`, -1 if absent |
+| `वर्णाङ्कः` | `स्ट् स्य वर्णाङ्कः` | पूर्णाङ्कः | Code point of the first character |
+| `अक्षराणि` | `स्ट् स्य अक्षराणि` | सूची | Written syllables (aksharas): `"नमस्ते"` → `[न, म, स्ते]` |
+| `पाठरूपम्` | `स्ट् स्य पाठरूपम्` | पाठः | The string itself |
 
-### Integer Properties
+An akshara starts at every code point except a combining sign (vowel signs,
+virāma, nukta, anusvāra, visarga, ZWJ/ZWNJ) or a consonant that follows a virāma.
 
-| Property | Syntax | Returns | Description |
+### Properties of Other Types
+
+| Property | Types | Returns | Description |
 |---|---|---|---|
-| `पाठरूपम्` | `स् स्य पाठरूपम्` | str | Convert to string (`42` → `"42"`) |
+| `दीर्घता` | सूची | पूर्णाङ्कः | Number of elements |
+| `पाठरूपम्` | any | पाठः | The value as `मुद्र्यताम्` prints it |
 
-### List Properties
-
-| Property | Syntax | Returns | Description |
-|---|---|---|---|
-| `दीर्घता` | `सू स्य दीर्घता` | int | Number of elements |
+Any other property is an error: `'पूर्णाङ्कः' इत्यस्य गुणः 'दीर्घता' नास्ति`.
 
 ---
 
-## Type System
+## Values and Operations
+
+SansScript does not convert between types behind your back. Every operation
+says which types it takes, and anything else stops the program with an error.
 
 ### Types
 
-| Type | Description | Truthiness |
+`प्रकार(x)` names the type of a value:
+
+| Type | Values | False when |
 |---|---|---|
-| `int` | 64-bit signed integer | `0` is falsy |
-| `str` | UTF-8 string | `""` is falsy |
-| `bool` | `सत्य` / `असत्य` | as-is |
-| `list` | Dynamic array | `[]` is falsy |
-| `func` | Function reference | always truthy |
+| `पूर्णाङ्कः` | 64-bit signed integers | `0` |
+| `पाठः` | Unicode text | `""` |
+| `सत्यता` | `सत्य`, `असत्य` | `असत्य` |
+| `सूची` | Lists (shared when assigned) | `[]` |
+| `क्रिया` | Functions and closures | never |
 
-### Type Coercion
+### Arithmetic
 
-- `+` with any string operand: both sides coerced to string (concatenation)
-- Division of two integers: integer division (truncating)
-- For-each over an integer `n`: iterates `0, 1, ..., n-1`
+- `+ - * / %` take two पूर्णाङ्कः; `-x` takes one.
+- A result outside the 64-bit range is an error (`पूर्णाङ्क-सीमा अतिक्रान्ता`), not a wrap or a bignum.
+- `/` truncates toward zero: `-7 / 2` is `-3`. `%` takes the sign of the dividend: `-7 % 2` is `-1`.
+- Dividing by zero is an error (`शून्येन भागः`).
+- `+` with a पाठः on either side joins the two as text, formatting the other side as `मुद्र्यताम्` would. No other operator accepts text: `"क" * 3` is an error.
+
+### Comparison and Logic
+
+- `< > <= >=` compare पूर्णाङ्कः with पूर्णाङ्कः, or पाठः with पाठः (by code point). Anything else is an error.
+- `==` and `!=` never fail. Values of different types are unequal (`1 == सत्य` is `असत्य`, `3 == "3"` is `असत्य`); lists compare element by element; functions are equal only to themselves.
+- `च`, `वा`, `न` always give a सत्यता, deciding by truthiness. `च` and `वा` evaluate their right side only when needed.
+
+### Indexing and Iteration
+
+- `x[i]` takes a पूर्णाङ्कः `i` with `0 <= i < x स्य दीर्घता`, on a सूची or a पाठः (one character). A negative or too-large index is an error; there is no counting from the end.
+- `प्रत्येकम्` goes over a सूची (elements), a पाठः (characters) or a पूर्णाङ्कः `n` (`0` to `n-1`). Anything else is an error.
+
+### Integers in Devanagari
+
+Integer literals may use `०-९` or `0-9`. `अभि_पाठ` reads either, and nothing
+else: `"१२"` gives 12, `"12क"` is an error. With the pragma `#!देवाङ्काः`, every
+integer the program turns into text (printing, `+` with text, `पाठ_अभि`,
+`पाठरूपम्`) is written with Devanagari digits.
 
 ---
 
 ## Scoping Rules
 
-- **Lexical scoping**: Variables resolved in the nearest enclosing scope
-- **Block scope**: `यदि`, `यावत्`, `प्रत्येकम्` create new scopes
-- **Closures**: Functions capture their defining environment
-- **मान creates**: A new binding in the current scope
-- **← assigns**: To the nearest enclosing scope where the variable exists
+- `मान` creates a name in the current block; `←` changes an existing one. Assigning to a name that was never declared is an error.
+- `यदि`, `यावत्`, `प्रत्येकम्` and function bodies are blocks; a name declared inside one is gone after `इति`.
+- At the top level, a name can be used only after its `मान`. Inside a function body, every top-level name can be used, since the body runs later; reading one that has not been set yet is an error (`'x' अद्यापि अनिर्धारितम्`).
+- A function defined inside another sees the enclosing function's names as they were when it was defined (captured by value). It cannot assign to them. It can call itself by name.
+- `विरम्यताम्` and `अनुवर्त्यताम्` must be inside a loop of the same function.
+- These checks run before the program starts: a program with an unknown name does not run at all.
+
+### Functions and Calls
+
+- Calling with the wrong number of arguments is an error. Builtins are checked before the program runs.
+- A function without `प्रतिददातु` returns `0`.
+- Calls nest at most 1024 deep (`आह्वान-सीमा अतिक्रान्ता`).
+
+---
+
+## Errors
+
+Every error stops the program and prints one line to standard error, with exit code 1:
+
+```
+त्रुटि: पङ्क्ति 4: अज्ञातं नाम 'फलम'        (found before running)
+त्रुटि: सूचकाङ्कः 5 सीमातः बहिः              (found while running)
+```
+
+`त्रुटि(सन्देश)` raises an error with your own message.
 
 ---
 
@@ -448,81 +498,97 @@ This mirrors Sanskrit compound formation where the genitive shows possession/rel
 
 ---
 
-## Panini Grammar Integration
+## Pāṇinian Features
 
-SansScript integrates the Panini grammar engine (`panini/`) at the syntax level,
-providing authentic Pāṇinian features. All features are **opt-in**.
+These are part of the language, not a library: the case endings of names and
+the roles of arguments are checked by the parser.
 
 ### Pragmas
 
 ```
-#!sandhi       # Enable reverse sandhi preprocessing
-#!strict       # Treat karaka/valency mismatches as errors
+#!strict       # Check verb frames (valency) of kāraka functions
+#!sandhi       # Split known fused words in the source before tokenizing
+#!देवाङ्काः     # Write integers with Devanagari digits
 ```
 
-Pragmas appear at any point in the source file and are parsed as `PRAGMA` tokens.
+Pragmas may appear anywhere in the file and apply to the whole program.
 
-### Phase 1: Vibhakti (Case Suffix) Annotations
+### Kāraka Parameters
 
-Function parameters can carry vibhakti suffixes and kāraka annotations:
+A parameter may name its semantic role (kāraka) with `@`:
 
 ```ebnf
 param       = IDENT [ "@" IDENT ] ;
-param_list  = param { "," param } ;
-func_def    = "क्रिया" IDENT "(" [ param_list ] ")" "॥" block "इति" "।" ;
 ```
 
-**Vibhakti suffixes** are automatically detected:
-
-| Suffix | Vibhakti | Case | Example |
-|--------|----------|------|---------|
-| `ः`    | प्रथमा   | Nominative | `रामः` → stem `राम` |
-| `म्`   | द्वितीया  | Accusative | `फलम्` → stem `फल` |
-| `एन/ना` | तृतीया  | Instrumental | `रामेन` → stem `राम` |
-| `आय`   | चतुर्थी   | Dative | `रामाय` → stem `राम` |
-| `आत्`  | पञ्चमी   | Ablative | `रामात्` → stem `राम` |
-| `स्य`  | षष्ठी    | Genitive | (also handled by `स्य` token) |
-| `ए/इ`  | सप्तमी   | Locative | `रामे` → stem `राम` |
-
-**Kāraka annotations** (`@`) specify the semantic role:
-
-| Kāraka | Vibhakti | Meaning |
+| Kāraka | Required case (vibhakti) | Role |
 |--------|----------|---------|
-| `कर्तृ` | प्रथमा | Agent (doer) |
-| `कर्म`  | द्वितीया | Object (patient) |
+| `कर्तृ` | प्रथमा | Agent |
+| `कर्म`  | द्वितीया | Object |
 | `करण`  | तृतीया | Instrument |
 | `सम्प्रदान` | चतुर्थी | Recipient |
 | `अपादान` | पञ्चमी | Source |
 | `सम्बन्ध` | षष्ठी | Relation |
 | `अधिकरण` | सप्तमी | Location |
 
-**Example:**
+The case of a parameter is read from its ending:
+
+| Ending | Vibhakti | Example |
+|--------|----------|---------|
+| `ेन`, `ना` | तृतीया | `बालेन` → `बाल` |
+| `ाय`   | चतुर्थी | `मित्राय` → `मित्र` |
+| `ात्`  | पञ्चमी | `ग्रामात्` → `ग्राम` |
+| `स्य`  | षष्ठी | `रामस्य` → `राम` |
+| `ः`    | प्रथमा | `रामः` → `राम` |
+| `म्`   | द्वितीया | `फलम्` → `फल` |
+| `े`, `ि` | सप्तमी | `वने` → `वन` |
+
+The first ending that matches, in this order, wins. A parameter with a kāraka
+is bound to its stem: in `क्रिया दा (फलम्@कर्म) ॥ … इति ।` the body uses `फल`. A
+parameter without a kāraka is bound to the word as written.
+
+An unknown kāraka (`फलम्@पुस्तक`) and a case that does not fit the role
+(`ग्रन्थेन@कर्म`: तृतीया where द्वितीया is required) are always errors.
+
+### Kāraka Calls
+
+An argument may be labelled with the role it fills, and then its position does
+not matter:
+
 ```
-क्रिया गणय(सूचीः@कर्तृ, फलम्@कर्म) ॥
-    सूची स्य दीर्घता मुद्र्यताम् ।
+क्रिया दा (दाता@कर्तृ, फलम्@कर्म, मित्राय@सम्प्रदान) ॥
+    दाता + " " + मित्र + " " + फल + " ददाति" मुद्र्यताम् ।
 इति ।
+
+दा("सीतायै"@सम्प्रदान, "फलम्"@कर्म, "रामः"@कर्तृ) ।   # रामः सीतायै फलम् ददाति
+दा("गुरुः", "पुस्तकम्"@कर्म, "शिष्याय"@सम्प्रदान) ।
 ```
 
-The parameter `सूचीः@कर्तृ` is parsed as: name=`सूचीः`, stem=`सूची`, vibhakti=`प्रथमा`, karaka=`कर्तृ`.
-The stem (`सूची`) is used for variable binding inside the function body.
+Labelled arguments go to the parameter with that kāraka; unlabelled ones fill
+the remaining parameters in order. Arguments are evaluated in parameter order.
+Labels are allowed only when calling a top-level function by name, with exactly
+as many arguments as it has parameters. A label the function does not have, or
+the same label twice, is an error.
 
-Mismatches (e.g., `फलम्@कर्तृ` — accusative tagged as agent) produce:
-- **Warnings** by default
-- **Errors** with `#!strict` pragma
+### Verb Frames (`#!strict`)
 
-### Phase 2: Sandhi Preprocessing
+Under `#!strict`, a function that declares any kāraka and is named after one of
+these verb roots must declare the kārakas the root needs:
 
-When `#!sandhi` is active, the source is preprocessed through reverse sandhi
-before tokenization. Fused Devanagari sequences are split into their component tokens.
+| Root | Required |
+|------|----------|
+| `दा` (give) | `कर्म`, `सम्प्रदान` |
+| `पठ्`, `कृ`, `वद्`, `दृश्`, `श्रु`, `मुद्र्`, `युज्`, `भज्`, `लिख्`, `नी`, `ज्ञा` | `कर्म` |
 
-```
-#!sandhi
-# रामोऽत्र would be split to रामः अत्र before tokenization
-```
+### Sandhi Preprocessing (`#!sandhi`)
 
-The `forward_sandhi(word1, word2)` function applies sandhi to combine two words.
+Before tokenizing, each word found in a fixed table of fused forms is replaced
+by its parts, outside strings and comments: `रामश्च` → `रामः च`, `सोऽपि` → `सः अपि`,
+`देवालयः` → `देव आलयः`, and so on (`REVERSE_SANDHI` in
+`bootstrap/panini_bridge.py`). Words not in the table are read as written; the
+pass never guesses.
 
-### Phase 3: Verb Conjugation Aliases
+### Verb Conjugation Aliases
 
 Present indicative forms are accepted as aliases for their imperative equivalents:
 
@@ -537,34 +603,11 @@ Present indicative forms are accepted as aliases for their imperative equivalent
 | `विभज्यते`     | `विभज्यताम्`      | split |
 | `पठ्यते`       | `पठ्यताम्`        | read |
 
-**Example:**
-```
-"नमस्ते" इति मुद्र्यते ।    # same as मुद्र्यताम्
-अ * अ प्रतिददाति ।          # same as प्रतिददातु
-```
-
-### Phase 4: Samasa Compound Diagnostics
-
-When an undefined variable is encountered, the interpreter runs compound (samāsa) analysis
-and suggests possible decompositions:
-
-```
-त्रुटि: अज्ञात चर: 'राजपुत्रः'
-सूचना: समास विश्लेषण: राज + पुत्रः (तत्पुरुष)
-```
-
-In `#!strict` mode, the compiler also emits compound analysis hints for globals.
-
-### Phase 5: Valency Frame Validation
-
-With `#!strict` pragma, function definitions are validated against kāraka valency frames
-from the Panini engine. Missing required kārakas or unexpected kārakas produce warnings.
-
-### Panini Built-in Functions
+### Grammar Builtins
 
 | Function | Signature | Returns | Description |
 |----------|-----------|---------|-------------|
 | `विभक्ति` | `विभक्ति(word)` | `[stem, vibhakti]` | Extract vibhakti from word |
-| `सन्धि` | `सन्धि(w1, w2)` | `str` | Apply forward sandhi |
-| `क्रियारूप` | `क्रियारूप(word)` | `[lemma, lakara]` | Recognize verb conjugation |
-| `समास` | `समास(word)` | `[left, right, type]` | Analyze compound |
+| `सन्धि` | `सन्धि(w1, w2)` | `str` | Join two words with vowel sandhi (savarṇa-dīrgha, guṇa, vṛddhi, yaṇ); other junctions are joined with a space |
+| `क्रियारूप` | `क्रियारूप(word)` | `[lemma, lakara]` | Root and tense of a known verb form; `[]` if unknown |
+| `समास` | `समास(word)` | `[left, right, type]` | Parts of a known compound; `[]` if unknown |

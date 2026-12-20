@@ -13,75 +13,38 @@ SansScript is a Devanagari-first programming language with:
 - `compiler/compiler.sans`: self-hosted compiler source
 - `examples/*.sans`: runnable examples
 - `grammar/spec.md`: grammar and language reference
-- `panini/`: Phase 1 Panini-style declarative rule engine
+- `panini/`: Pāṇini-style declarative rule engine (sandhi, derivation, kāraka, samāsa research code)
+- `tests/conformance/`: programs every toolchain must agree on
+- `tools/`: conformance runner, regression script, `.sanb` fuzzer, disassembler
 
 ## Quick Start
 
-### 1) Run with interpreter
-
 ```bash
-python3 bootstrap/sans.py examples/namaste.sans
-```
+make -C vm                                           # build the VM first
 
-### 2) Compile to bytecode (bootstrap compiler)
+python3 bootstrap/sans.py examples/namaste.sans      # run with the interpreter
 
-```bash
-./sansc examples/fizzbuzz.sans -o /tmp/fizzbuzz.sanb
+./sansc examples/fizzbuzz.sans -o /tmp/fizzbuzz.sanb # compile with the bootstrap compiler
+./vm/sansvm /tmp/fizzbuzz.sanb
+
+./sansc examples/fizzbuzz.sans -o /tmp/fizzbuzz.sanb --selfhost   # or with the self-hosted compiler
 ./vm/sansvm /tmp/fizzbuzz.sanb
 ```
 
-### 3) Compile with self-hosted compiler
+## Tests
 
 ```bash
-./sansc examples/fizzbuzz.sans -o /tmp/fizzbuzz.sanb --selfhost
-./vm/sansvm /tmp/fizzbuzz.sanb
+python3 tools/conformance.py          # every tests/conformance program on all three toolchains
+./tools/regression.sh                 # examples, self-hosting fixed point (Gen2 == Gen3), interpreter/VM parity
+python3 -m unittest bootstrap.test_frontend
+python3 -m unittest discover -s panini -t .
+make -C vm asan && python3 tools/fuzz_sanb.py --vm vm/sansvm_asan   # corrupted .sanb files must never crash the VM
 ```
 
-## Build VM
-
-```bash
-make -C vm
-```
-
-## Regression Tests
-
-```bash
-./tools/regression.sh
-```
-
-Covers:
-
-- Interpreter correctness on examples
-- Bootstrap -> self-host compiler chain
-- Gen2 -> Gen3 fixed-point bytecode equality
-
-Panini engine unit tests:
-
-```bash
-python3 -m unittest \
-  panini.test_rule_engine \
-  panini.test_sandhi_phase2 \
-  panini.test_derivation_phase3 \
-  panini.test_phase4_policies \
-  panini.test_phase5_paninian \
-  panini.test_phase6_scoping \
-  panini.test_phase7_reverse_sandhi \
-  panini.test_phase8_lexicon \
-  panini.test_phase9_ranking \
-  panini.test_phase10_karaka \
-  panini.test_phase11_samasa \
-  panini.test_phase12_krt_taddhita \
-  panini.test_phase13_paradigms \
-  panini.test_phase14_internal_sandhi \
-  panini.test_phase15_conformance \
-  panini.test_phase16_valency \
-  panini.test_phase17_benchmark \
-  panini.test_phase18_report_io \
-  panini.test_phase19_benchmark_categories \
-  panini.test_phase20_conformance_extended \
-  panini.test_phase21_claim_audit \
-  panini.test_phase22_scholarly_audit
-```
+A conformance test is a `.sans` program with its expected output in `.out`;
+`.err` holds the expected first line of standard error for a program that
+must fail. The interpreter, the bootstrap compiler + VM and the self-hosted
+compiler + VM must all agree with it.
 
 ## Syntax
 
@@ -92,7 +55,22 @@ SansScript uses:
 - keywords such as `मान`, `यदि`, `यावत्`, `क्रिया`, `प्रतिददातु`
 - logical operators `च`, `वा`, `न`
 
-See full grammar: [grammar/spec.md](grammar/spec.md).
+What sets it apart:
+
+- **Arguments by role.** Parameters declare a kāraka, their case ending must fit it, and calls can name roles instead of relying on order:
+
+  ```
+  क्रिया दा (दाता@कर्तृ, फलम्@कर्म, मित्राय@सम्प्रदान) ॥
+      दाता + " " + मित्र + " " + फल + " ददाति" मुद्र्यताम् ।
+  इति ।
+  दा("सीतायै"@सम्प्रदान, "फलम्"@कर्म, "रामः"@कर्तृ) ।    # रामः सीतायै फलम् ददाति
+  ```
+
+- **Strict values.** 64-bit integers that error on overflow, no implicit conversions (`"क" * 3` and `1 < "2"` are errors, `1 == सत्य` is `असत्य`), no negative indexing.
+- **Checked before running.** Unknown names, loop exits outside loops and wrong builtin arity are reported with a line number before anything runs.
+- **Script-aware text.** `स्य अक्षराणि` splits text into written syllables; `#!देवाङ्काः` prints numbers as `१२३`; `#!sandhi` reads fused words like `रामश्च`.
+
+See full grammar and semantics: [grammar/spec.md](grammar/spec.md).
 
 ## Fibonacci Example
 
