@@ -1,7 +1,7 @@
 """SansScript Parser — recursive descent, SOV word order."""
 
-from typing import List, Optional, Tuple
-from lexer import Token, TT, LexerError
+from typing import List, Optional
+from lexer import Token, TT
 from ast_nodes import *
 
 from sans_builtins import split_vibhakti
@@ -269,7 +269,7 @@ class Parser:
                 return ExprStmt(expr=CallExpr(
                     func=Ident(name='__split__', line=line),
                     args=[expr, val2], line=line), line=line)
-            raise ParseError(f"Expected verb after two expressions", self.peek())
+            raise ParseError("Expected verb after two expressions", self.peek())
 
         # <path> सञ्चिका पठ्यताम् ।
         if self.at(TT.SANCHIKA):

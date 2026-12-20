@@ -1,13 +1,17 @@
 #!sandhi
-# Sandhi demo — when #!sandhi pragma is active,
-# the lexer preprocesses source through reverse sandhi
-# to split fused Devanagari tokens before tokenization.
+# With #!sandhi, fused words in the source are split at their junction before
+# tokenizing, so a program may be written the way Sanskrit is written:
+# रामश्च is read as रामः च ("Rāma and"), देवोऽपि as देवः अपि.
+# The table of fused words is fixed and the same in every toolchain; a word not
+# in it is read as written. Strings and comments are left alone.
 
-# Note: sandhi processing requires the panini/ module.
-# Without it, the source is passed through unchanged.
+मान रामः सत्य भवतु ।
+मान देवः सत्य भवतु ।
 
-# Basic program with sandhi pragma
-मान अ 10 भवतु ।
-मान ब 20 भवतु ।
-अ + ब मुद्र्यताम् ।
-"सन्धि सक्रिय" इति मुद्र्यताम् ।
+यदि रामश्च देवः तर्हि ॥
+    "रामश्च देवश्च आगच्छतः" मुद्र्यताम् ।
+इति ।
+
+# सन्धि() joins two words at runtime: राम + आलयः → रामालयः
+सन्धि("राम", "आलयः") मुद्र्यताम् ।
+सन्धि("देव", "इन्द्रः") मुद्र्यताम् ।

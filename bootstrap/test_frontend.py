@@ -16,11 +16,11 @@ from contextlib import redirect_stdout
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from lexer import tokenize, preprocess_sandhi, LexerError, TT  # noqa: E402
+from lexer import tokenize, preprocess_sandhi, TT  # noqa: E402
 from parser import parse, ParseError  # noqa: E402
 from ast_nodes import (  # noqa: E402
-    Program, DeclStmt, IfStmt, WhileStmt, ForEachStmt, FuncDef,
-    PrintStmt, BinOp, IntLit,
+    Program, DeclStmt, WhileStmt, ForEachStmt, FuncDef,
+    BinOp, IntLit,
 )
 from compiler import Compiler  # noqa: E402
 from bytecode import SanbFile, MAGIC, Op  # noqa: E402

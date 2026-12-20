@@ -179,11 +179,8 @@ def preprocess_sandhi(source: str) -> str:
 
     This is called externally by the parser/driver after detecting the pragma.
     """
-    try:
-        from panini_bridge import apply_sandhi_to_source
-        return apply_sandhi_to_source(source)
-    except ImportError:
-        return source
+    from panini_bridge import apply_sandhi_to_source
+    return apply_sandhi_to_source(source)
 
 
 def tokenize(source: str) -> List[Token]:

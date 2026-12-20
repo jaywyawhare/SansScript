@@ -3,7 +3,7 @@
 import struct
 from enum import IntEnum
 from dataclasses import dataclass, field
-from typing import List, Optional
+from typing import List
 
 # Magic: "सं" in UTF-8 = E0 A4 B8 E0 A4 82 (6 bytes)
 MAGIC = 'सं'.encode('utf-8')
