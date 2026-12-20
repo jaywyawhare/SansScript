@@ -36,6 +36,8 @@ typedef enum {
     OP_JMP_IF_FALSE  = 0x41,
     OP_JMP_IF_TRUE   = 0x42,
     OP_LOOP          = 0x43,
+    OP_TRY_BEGIN     = 0x44,  /* i32 offset of the विफले handler */
+    OP_TRY_END       = 0x45,
 
     OP_CALL          = 0x50,
     OP_RETURN        = 0x51,

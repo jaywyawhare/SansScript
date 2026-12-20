@@ -2,6 +2,7 @@
 #include "vm.h"
 #include "opcodes.h"
 #include "panini.h"
+#include <setjmp.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -22,19 +23,48 @@ static void print_location(void) {
     fprintf(stderr, "पङ्क्ति %u: ", e->line);
 }
 
-static int g_unlocated;   /* set for त्रुटि(): the program's own message, printed as given */
+static void push(VM *vm, Value v);
 
-__attribute__((noreturn, format(printf, 1, 2)))
-static void die(const char *fmt, ...) {
-    va_list ap;
+/* Hand `v` to the innermost विफले handler: unwind the frames and stack above it,
+ * push v as the handler's variable and resume there. */
+__attribute__((noreturn))
+static void throw_value(Value v) {
+    VM *vm = g_vm;
+    Handler h = vm->handlers[--vm->handler_count];
+    while (vm->frame_count - 1 > h.frame) {
+        CallFrame *f = &vm->frames[--vm->frame_count];
+        if (f->fn) { Value fv = {.type = VAL_FUNC, .as.fn = f->fn}; val_decref(&fv); }
+    }
+    while (vm->sp > h.sp) { vm->sp--; val_decref(&vm->stack[vm->sp]); }
+    push(vm, v);
+    vm->frames[h.frame].ip = h.ip;
+    longjmp(*vm->catch_jmp, 1);
+}
+
+/* An uncaught error: report it and stop. */
+__attribute__((noreturn))
+static void fail_uncaught(const char *msg, int located) {
     fflush(stdout);
     fputs("त्रुटि: ", stderr);
-    if (!g_unlocated) print_location();
-    va_start(ap, fmt);
-    vfprintf(stderr, fmt, ap);
-    va_end(ap);
+    if (located) print_location();
+    fputs(msg, stderr);
     fputc('\n', stderr);
+    if (g_vm && g_vm->abort_jmp) longjmp(*g_vm->abort_jmp, 1);
     exit(1);
+}
+
+static int catching(void) { return g_vm && g_vm->catch_jmp && g_vm->handler_count > 0; }
+
+/* A runtime error: caught as its message text, or reported with its location. */
+__attribute__((noreturn, format(printf, 1, 2)))
+static void die(const char *fmt, ...) {
+    char msg[1024];
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(msg, sizeof msg, fmt, ap);
+    va_end(ap);
+    if (catching()) throw_value(val_str(msg, strlen(msg)));
+    fail_uncaught(msg, 1);
 }
 
 #define TN(v) val_type_name((v).type)
@@ -197,6 +227,9 @@ void vm_init(VM *vm, SanbModule *module, int argc, char **argv) {
     vm->argc = argc;
     vm->argv = argv;
     vm->deva_digits = 0;
+    vm->handler_count = 0;
+    vm->catch_jmp = NULL;
+    vm->abort_jmp = NULL;
 }
 
 void vm_free(VM *vm) {
@@ -341,6 +374,10 @@ int vm_run(VM *vm) {
     frame->ip = mod->code + entry_fn->code_offset;
     frame->slots = vm->stack;
 
+    jmp_buf catch_point;
+    vm->catch_jmp = &catch_point;
+    if (setjmp(catch_point)) frame = &vm->frames[vm->frame_count - 1];
+
     for (;;) {
         uint8_t op = READ_BYTE();
         switch (op) {
@@ -476,6 +513,19 @@ int vm_run(VM *vm) {
 
         case OP_JMP: case OP_LOOP: { int32_t off = READ_I32(); frame->ip += off; break; }
 
+        case OP_TRY_BEGIN: {
+            int32_t off = READ_I32();
+            if (vm->handler_count >= HANDLERS_MAX) die("प्रयत्न-सीमा अतिक्रान्ता");
+            vm->handlers[vm->handler_count++] = (Handler){vm->frame_count - 1, vm->sp, frame->ip + off};
+            break;
+        }
+
+        case OP_TRY_END:
+            if (vm->handler_count == 0 || vm->handlers[vm->handler_count - 1].frame != vm->frame_count - 1)
+                die("अयोग्यं bytecode");
+            vm->handler_count--;
+            break;
+
         case OP_JMP_IF_FALSE: case OP_JMP_IF_TRUE: {
             int32_t off = READ_I32();
             Value v = POP();
@@ -532,6 +582,9 @@ int vm_run(VM *vm) {
         }
 
         case OP_RETURN: {
+            /* प्रयत्नः blocks still open in this frame end with it */
+            while (vm->handler_count && vm->handlers[vm->handler_count - 1].frame >= vm->frame_count - 1)
+                vm->handler_count--;
             Value result = POP();
             Value *base = frame->slots;
             while (&vm->stack[vm->sp] > base) { Value v = POP(); val_decref(&v); }
@@ -810,10 +863,10 @@ int vm_run(VM *vm) {
 
         case OP_ERROR: {
             Value v = POP();
+            if (catching()) throw_value(v);
+            /* a program's own error message is printed as given, with no location */
             Value s = value_to_str(vm, &v);
-            g_unlocated = 1;
-            die("%s", s.as.str->data);
-            break;
+            fail_uncaught(s.as.str->data, 0);
         }
 
         case OP_STR_CHAR: {

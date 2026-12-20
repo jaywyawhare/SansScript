@@ -168,6 +168,14 @@ class Interpreter:
                     pass
                 i += 1
 
+        elif isinstance(stmt, TryStmt):
+            try:
+                self.exec_block(stmt.body.stmts, Environment(env))
+            except SansError as e:
+                handler_env = Environment(env)
+                handler_env.define(stmt.var_name, e.value)
+                self.exec_block(stmt.handler.stmts, handler_env)
+
         elif isinstance(stmt, FuncDef):
             params = [p.binding for p in stmt.params]
             if env is self.global_env:

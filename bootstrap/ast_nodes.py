@@ -136,6 +136,13 @@ class ForEachStmt(Node):
     body: Block = None
 
 @dataclass
+class TryStmt(Node):
+    """प्रयत्नः ॥ ... इति । विफले <var> ॥ ... इति ।"""
+    body: Block = None
+    var_name: str = ''
+    handler: Block = None
+
+@dataclass
 class Param(Node):
     """Function parameter with optional vibhakti and kāraka annotation."""
     name: str = ''       # full word: "सूचीः"

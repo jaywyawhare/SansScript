@@ -45,6 +45,8 @@ class Op(IntEnum):
     JMP_IF_FALSE = 0x41
     JMP_IF_TRUE = 0x42
     LOOP = 0x43
+    TRY_BEGIN = 0x44   # i32 offset of the handler
+    TRY_END = 0x45
 
     CALL = 0x50
     RETURN = 0x51

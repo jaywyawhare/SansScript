@@ -43,6 +43,7 @@ class FuncState:
         self.max_local_count = 0
         self.scope_depth = 0
         self.loops = []
+        self.try_depth = 0    # प्रयत्नः blocks open at this point
         self.captures = []  # (name, kind, index): kind is 'local', 'capture' or 'self'
 
     def resolve_local(self, name):
@@ -74,9 +75,10 @@ class FuncState:
 
 
 class Loop:
-    def __init__(self, start, depth):
+    def __init__(self, start, depth, try_depth):
         self.start = start            # backward target for अनुवर्त्यताम्, or None
         self.depth = depth
+        self.try_depth = try_depth    # leaving the loop closes the प्रयत्नः blocks opened inside it
         self.breaks = []
         self.continues = []           # forward jumps patched to the step code
 
@@ -250,11 +252,13 @@ class Compiler:
         elif isinstance(stmt, BreakStmt):
             loop = self.fs.loops[-1]
             self.emit_scope_pops(loop.depth)
+            self.emit_try_ends(loop)
             loop.breaks.append(self.emit_jump(Op.JMP))
 
         elif isinstance(stmt, ContinueStmt):
             loop = self.fs.loops[-1]
             self.emit_scope_pops(loop.depth)
+            self.emit_try_ends(loop)
             if loop.start is not None:
                 self.emit_loop(loop.start)
             else:
@@ -273,6 +277,9 @@ class Compiler:
 
         elif isinstance(stmt, ForEachStmt):
             self.compile_foreach(stmt)
+
+        elif isinstance(stmt, TryStmt):
+            self.compile_try(stmt)
 
         elif isinstance(stmt, FuncDef):
             self.compile_funcdef(stmt)
@@ -303,7 +310,7 @@ class Compiler:
 
     def compile_while(self, stmt: WhileStmt):
         start = len(self.code)
-        loop = Loop(start, self.fs.scope_depth)
+        loop = Loop(start, self.fs.scope_depth, self.fs.try_depth)
         self.fs.loops.append(loop)
         self.compile_expr(stmt.condition)
         exit_jump = self.emit_jump(Op.JMP_IF_FALSE)
@@ -323,7 +330,7 @@ class Compiler:
         idx_slot = self.add_local(' idx')
 
         start = len(self.code)
-        loop = Loop(None, self.fs.scope_depth)
+        loop = Loop(None, self.fs.scope_depth, self.fs.try_depth)
         self.fs.loops.append(loop)
 
         self.emit(Op.LOAD_LOCAL); self.emit_u16(idx_slot)
@@ -354,6 +361,27 @@ class Compiler:
             self.patch_jump(b)
         self.fs.loops.pop()
         self.end_scope()
+
+    def emit_try_ends(self, loop):
+        for _ in range(self.fs.try_depth - loop.try_depth):
+            self.emit(Op.TRY_END)
+
+    def compile_try(self, stmt: TryStmt):
+        handler = self.emit_jump(Op.TRY_BEGIN)
+        self.fs.try_depth += 1
+        self.compile_block(stmt.body.stmts)
+        self.fs.try_depth -= 1
+        self.emit(Op.TRY_END)
+        done = self.emit_jump(Op.JMP)
+        self.patch_jump(handler)
+        # The VM unwinds to this statement's stack height and pushes the error value,
+        # which becomes the handler's first local.
+        self.begin_scope()
+        self.add_local(stmt.var_name)
+        for s in stmt.handler.stmts:
+            self.compile_stmt(s)
+        self.end_scope()
+        self.patch_jump(done)
 
     def compile_funcdef(self, stmt: FuncDef):
         top_level = self.at_top_level()

@@ -140,6 +140,11 @@ class Resolver:
             self.block(s.body.stmts, fn, new_scope=False)
             fn.blocks.pop()
             fn.loops -= 1
+        elif isinstance(s, TryStmt):
+            self.block(s.body.stmts, fn)
+            fn.blocks.append({s.var_name})
+            self.block(s.handler.stmts, fn, new_scope=False)
+            fn.blocks.pop()
         elif isinstance(s, FuncDef):
             is_local = not (fn.is_main and not fn.blocks)
             inner = _Func(fn, s.name, is_local=is_local)

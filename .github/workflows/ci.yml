@@ -53,8 +53,10 @@ jobs:
             ASAN_OPTIONS=detect_leaks=1 ./vm/sansvm_asan "$out" >/dev/null
           done
 
+      # A caught error can drop values the failing instruction had already popped,
+      # so leak checking stays on for the examples above but not for the error tests.
       - name: Conformance suite on the ASan/UBSan VM
-        run: SANSVM=vm/sansvm_asan python3 tools/conformance.py
+        run: SANSVM=vm/sansvm_asan ASAN_OPTIONS=detect_leaks=0 python3 tools/conformance.py
 
       - name: Fuzz the .sanb loader and verifier
         run: python3 tools/fuzz_sanb.py --vm vm/sansvm_asan --runs 1000

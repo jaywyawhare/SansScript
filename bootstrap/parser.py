@@ -82,6 +82,8 @@ class Parser:
             return self.parse_foreach()
         if tok.type == TT.KRIYA:
             return self.parse_funcdef()
+        if tok.type == TT.PRAYATNAH:
+            return self.parse_try()
         if tok.type == TT.VIRAMYATAAM:
             self.advance()
             self.expect(TT.DANDA)
@@ -158,6 +160,20 @@ class Parser:
         self.expect(TT.DANDA)
         return ForEachStmt(iterable=iterable, var_name=var_tok.value,
                            body=body, line=tok.line)
+
+    def parse_try(self):
+        tok = self.expect(TT.PRAYATNAH)
+        self.expect(TT.DOUBLE_DANDA)
+        body = self.parse_block()
+        self.expect(TT.ITI)
+        self.expect(TT.DANDA)
+        self.expect(TT.VIPHALE, "Expected विफले after प्रयत्नः block")
+        var_tok = self.expect(TT.IDENT, "Expected variable name after विफले")
+        self.expect(TT.DOUBLE_DANDA)
+        handler = self.parse_block()
+        self.expect(TT.ITI)
+        self.expect(TT.DANDA)
+        return TryStmt(body=body, var_name=var_tok.value, handler=handler, line=tok.line)
 
     def parse_funcdef(self):
         tok = self.expect(TT.KRIYA)

@@ -37,6 +37,8 @@ class TT(Enum):
     SANCHIKA = auto()      # सञ्चिका (file)
     PATHYATAAM = auto()    # पठ्यताम् (read)
     SYA = auto()           # स्य (genitive, "of")
+    PRAYATNAH = auto()     # प्रयत्नः (try)
+    VIPHALE = auto()       # विफले (on failure)
 
     # Sanskrit operator words
     YOJITAM = auto()       # योजितम् (+)
@@ -117,6 +119,8 @@ KEYWORDS = {
     'सञ्चिका': TT.SANCHIKA,
     'पठ्यताम्': TT.PATHYATAAM,
     'स्य': TT.SYA,
+    'प्रयत्नः': TT.PRAYATNAH,
+    'विफले': TT.VIPHALE,
     # Sanskrit operator words
     'योजितम्': TT.YOJITAM,
     'ऊनितम्': TT.UNITAM,
