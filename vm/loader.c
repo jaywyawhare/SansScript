@@ -34,7 +34,7 @@ static uint32_t read_u32(Reader *r) {
     return (uint32_t)b[0] | ((uint32_t)b[1] << 8) | ((uint32_t)b[2] << 16) | ((uint32_t)b[3] << 24);
 }
 
-/* Operand byte count for each opcode, or -1 for an unknown opcode. */
+/** Operand byte count for each opcode, or -1 for an unknown opcode. */
 static int operand_size(uint8_t op) {
     switch (op) {
     case OP_PUSH_INT: return 8;

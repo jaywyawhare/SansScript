@@ -43,10 +43,10 @@ typedef struct {
     LineEntry *lines;    /* sorted by offset */
 } SanbModule;
 
-/* Line-table entry covering code offset `off`, or NULL. */
+/** Line-table entry covering code offset `off`, or NULL. */
 const LineEntry *sanb_line_at(const SanbModule *m, uint32_t off);
 
-/* Loads and verifies a module; on failure prints why and returns NULL. */
+/** Loads and verifies a module; on failure prints why and returns NULL. */
 SanbModule *sanb_load(const char *path);
 void sanb_free(SanbModule *m);
 

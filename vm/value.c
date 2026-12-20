@@ -40,7 +40,7 @@ SansList *sans_list_new(void) {
     return l;
 }
 
-/* Append taking ownership of v (no incref). */
+/** Append taking ownership of v (no incref). */
 void sans_list_append_owned(SansList *list, Value v) {
     if (list->count >= list->capacity) {
         list->capacity *= 2;

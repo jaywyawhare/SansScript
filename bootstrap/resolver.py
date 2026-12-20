@@ -377,8 +377,8 @@ class Resolver:
 
 
 def resolve(program, known_functions=None, known_globals=None):
-    """Check program; the REPL passes the functions and globals (stored name -> is constant)
-    that earlier inputs defined."""
+    """Check program against the functions and globals earlier REPL inputs defined.
+    @param known_globals (dict) stored name -> is it a constant"""
     Resolver(program, known_functions, known_globals).run()
 
 

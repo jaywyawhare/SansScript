@@ -6,6 +6,19 @@ on:
   pull_request:
 
 jobs:
+  precheck:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Precheck (em dashes, comments, docstrings, mirrored toolchains, commit messages)
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 tools/precheck.py --base "origin/$BASE_REF"
+
   test:
     runs-on: ubuntu-latest
     steps:

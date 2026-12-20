@@ -80,8 +80,9 @@ def prepare(source):
 
 
 def parse_text(source, display='', module='', aliases=None):
-    """Program of one file's text; `display` is its name in error messages ('' for the main file),
-    `module` the name it is imported as."""
+    """Parse one file's text into a Program.
+    @param display (str) the file's name in error messages, '' for the main file
+    @param module (str) the name it is imported as"""
     SOURCES[display] = source
     try:
         tokens = tokenize(prepare(source))
@@ -111,8 +112,8 @@ def find_import(importer, rel, lib_dir):
 
 
 def expand_imports(program, file_path, seen, lib_dir=LIB_DIR):
-    """program's statements with each import replaced by the imported file's, skipping
-    files already in `seen` (normalized path -> module name)."""
+    """Replace each import in program by the imported file's statements, once per file.
+    @param seen (dict) normalized path -> module name"""
     stmts = []
     for s in program.stmts:
         if not isinstance(s, ImportStmt):

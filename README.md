@@ -1,121 +1,177 @@
-# SansScript
+<h1 align="center">SansScript</h1>
 
-SansScript is a Devanagari-first programming language with:
+<p align="center">
+  <b>A programming language that reads as Sanskrit.</b><br/>
+  Verbs come last, arguments carry their case, and the code is Devanagari only.
+</p>
 
-- A Python bootstrap toolchain (`bootstrap/`)
-- A bytecode VM in C (`vm/`)
-- A self-hosted compiler written in SansScript (`compiler/compiler.sans`)
+<p align="center">
+  <a href="https://github.com/jaywyawhare/SansScript/actions/workflows/ci.yml"><img src="https://github.com/jaywyawhare/SansScript/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/VM-C11-555555?logo=c&logoColor=white" alt="C11 VM" />
+  <img src="https://img.shields.io/badge/self--hosted-Gen2%20%3D%3D%20Gen3-3DA639" alt="Self-hosted" />
+  <img src="https://img.shields.io/badge/license-DBaJ--GPL-orange" alt="License DBaJ-GPL" />
+</p>
 
-## Repo Layout
-
-- `bootstrap/`: lexer, parser, interpreter, and bootstrap compiler (`.sans -> .sanb`)
-- `vm/`: `sansvm` runtime for `.sanb` bytecode
-- `compiler/compiler.sans`: self-hosted compiler source
-- `examples/*.sans`: runnable examples
-- `lib/`: the standard library, written in SansScript (`सूची.sans`, `पाठ.sans`, `गणित.sans`)
-- `grammar/spec.md`: grammar and language reference
-- `web/`: browser playground (the VM and self-hosted compiler in WebAssembly)
-- `editors/vscode/`: syntax highlighting for VS Code
-- `panini/`: Pāṇini-style declarative rule engine (sandhi, derivation, kāraka, samāsa research code)
-- `tests/conformance/`: programs every toolchain must agree on
-- `tools/`: formatter, conformance runner, regression script, `.sanb` fuzzer, disassembler
-
-## Quick Start
-
-```bash
-make -C vm                                           # build the VM first
-
-./sans examples/word_count.sans                      # run with the interpreter
-./sans                                               # or start the REPL
-
-./sansc examples/fizzbuzz.sans -o /tmp/fizzbuzz.sanb # compile with the bootstrap compiler
-./vm/sansvm /tmp/fizzbuzz.sanb
-
-./sansc examples/fizzbuzz.sans -o /tmp/fizzbuzz.sanb --selfhost   # or with the self-hosted compiler
-./vm/sansvm /tmp/fizzbuzz.sanb
-
-python3 tools/fmt.py examples/*.sans                 # format source in place (--check to only report)
-./web/build.sh && python3 -m http.server -d web      # browser playground (needs emscripten)
-```
-
-## Tests
-
-```bash
-python3 tools/conformance.py          # every tests/conformance program on all three toolchains
-./tools/regression.sh                 # examples, self-hosting fixed point (Gen2 == Gen3), interpreter/VM parity
-python3 -m unittest bootstrap.test_frontend bootstrap.test_repl tools.test_fmt
-node tools/test_web.mjs               # the conformance programs through the WebAssembly build
-python3 -m unittest discover -s panini -t .
-make -C vm asan && python3 tools/fuzz_sanb.py --vm vm/sansvm_asan   # corrupted .sanb files must never crash the VM
-```
-
-A conformance test is a `.sans` program with its expected output in `.out`;
-`.err` holds the expected first line of standard error for a program that
-must fail. The interpreter, the bootstrap compiler + VM and the self-hosted
-compiler + VM must all agree with it.
-
-## Syntax
-
-SansScript uses:
-
-- `।` and `॥` delimiters
-- block closure with `इति ।`
-- keywords such as `मान`, `यदि`, `यावत्`, `क्रिया`, `प्रतिददातु`
-- logical operators `च`, `वा`, `न`
-
-What sets it apart:
-
-- **Arguments by role.** Parameters declare a kāraka, their case ending must fit it, and calls can name roles instead of relying on order:
-
-  ```
-  क्रिया दा (दाता@कर्तृ, फलम्@कर्म, मित्राय@सम्प्रदान) ॥
-      दाता + " " + मित्र + " " + फल + " ददाति" मुद्र्यताम् ।
-  इति ।
-  दा("सीतायै"@सम्प्रदान, "फलम्"@कर्म, "रामः"@कर्तृ) ।    # रामः सीतायै फलम् ददाति
-  ```
-
-- **Strict values.** 64-bit integers that error on overflow, decimals (`३.१४`) that never mix with them silently, no implicit conversions (`"क" * ३` and `१ < "2"` are errors, `१ == सत्य` is `असत्य`), no negative indexing, no truthiness (`यदि ०` and `न ""` are errors; conditions must be सत्य/असत्य).
-- **Checked before running.** Unknown names (with a guess: `unknown name 'गणन' (did you mean 'गणना'?)`), assignments to `नित्य` constants, loop exits outside loops and wrong builtin arity are reported before anything runs.
-- **Errors that say where.** `error: line 9: index 5 out of range`, with the source line shown, from the interpreter and the VM alike. Catch them with `प्रयत्नः ॥ … इति । विफले द ॥ … इति ।`; raise any value with `त्रुटि(v)`. Clean up with `सर्वथा ॥ … इति ।` after a `प्रयत्नः`, or `अन्ते ॥ … इति ।` anywhere in a block.
-- **Maps and modules.** `{"राम": ३}` maps keep insertion order; `"सूची" आनीयताम् ।` brings in the standard library (map, filter, fold, sort by key, padding, gcd …) or your own files, each as its own namespace: `सूची स्य योगः(अङ्काः)`.
-- **Patterns.** Unpack with `मान [क, ख] युग्म भवतु ।` or `[क, ख] ← [ख, क] ।`, loop with `प्रत्येकम् कोश ए कुञ्जी, मूल्य ॥`, and branch on shape:
-
-  ```
-  आकृति अनुसारम् ॥
-      १ वा २ चेत् ॥ "लघु" मुद्र्यताम् । इति ।
-      {"त्रिज्या": त्र} चेत् ॥ "वृत्त {त्र}" मुद्र्यताम् । इति ।
-      अन्यथा ॥ "अन्य" मुद्र्यताम् । इति ।
-  इति ।
-  ```
-
-- **Text that fills itself in.** `"नमः {नाम}, आयु {आयु + १}"`.
-- **Tests in the file.** `परीक्षा "नाम" ॥ (जोड़(२, ३) समम् ५) अपेक्ष्यताम् । इति ।` is skipped on a normal run; `./sans परीक्षा file.sans` runs only the tests.
-- **Script-aware text.** `स्य अक्षराणि` splits text into written syllables; `#!देवाङ्काः` prints numbers as `१२३`; `#!सन्धिः` reads fused words like `रामश्च`.
-
-See full grammar and semantics: [grammar/spec.md](grammar/spec.md).
-
-## Example: counting words
-
-```sans
-#!देवाङ्काः
-"पाठ" आनीयताम् ।
-
-मान गणना {} भवतु ।
-प्रत्येकम् शब्दाः("राम वनं गच्छति सीता वनं गच्छति") ए श ॥
-    यदि गणना स्य अस्ति(श) तर्हि ॥
-        गणना[श] ← गणना[श] योजितम् १ ।
-    इति । अन्यथा ॥
-        गणना[श] ← १ ।
+```text
+क्रिया वर्णय (आकृति) ॥
+    आकृति अनुसारम् ॥
+        {"प्रकार": "वृत्त", "त्रिज्या": त्र} चेत् ॥ "वृत्त, त्रिज्या {त्र}" प्रतिददातु । इति ।
+        [ल, चौ] चेत् ॥ "आयत {ल} x {चौ}" प्रतिददातु । इति ।
+        अन्यथा ॥ "अज्ञात" प्रतिददातु । इति ।
     इति ।
 इति ।
-गणना मुद्र्यताम् ।        # {राम: १, वनं: २, गच्छति: २, सीता: १}
+
+प्रत्येकम् [{"प्रकार": "वृत्त", "त्रिज्या": ३}, [२, ५], "?"] ए स्था, आ ॥
+    "{स्था}: {वर्णय(आ)}" मुद्र्यताम् ।
+इति ।
 ```
 
-Code is Devanagari only: outside text and comments, a Latin letter or a digit
-`0-9` is an error (`digit '2': write numbers with ०-९`). Operators have word
-forms too (`योजितम्` for `+`, `न्यूनसमम्` for `<=`), and `#!देवाङ्काः` prints
-numbers as `१०`. `tools/devanagarify.py` rewrites older code.
+```text
+0: वृत्त, त्रिज्या 3
+1: आयत 2 x 5
+2: अज्ञात
+```
+
+## Run it
+
+You need Python 3.10 or newer and a C compiler.
+
+```bash
+git clone https://github.com/jaywyawhare/SansScript && cd SansScript
+make -C vm                          # build the VM
+./sans examples/shop.sans           # run a program
+./sans                              # or start the REPL
+./sans परीक्षा examples/shop.sans    # run the program's tests
+```
+
+Or try it in the browser: `./web/build.sh && python3 -m http.server -d web` (needs emscripten).
+
+| You can write | With |
+|---------------|------|
+| Declarations and constants | `मान क ५ भवतु ।`, `नित्य सीमा १० भवतु ।` |
+| Text that fills itself in | `"नमः {नाम}, आयु {आयु + १}"` |
+| Unpacking | `मान [भाग, शेष] युग्म भवतु ।`, `[क, ख] ← [ख, क] ।` |
+| Matching on values and shapes | `म अनुसारम् ॥ १ वा २ चेत् ॥ … इति । इति ।` |
+| Loops | `यावत्`, `प्रत्येकम् को ए कुञ्जी, मूल्य ॥`, `३ वारम् ॥` |
+| Errors you can catch and clean up after | `प्रयत्नः`, `विफले`, `सर्वथा`, `अन्ते`, `त्रुटि(v)` |
+| Arguments by role, not position | `दा("फलम्"@कर्म, "रामः"@कर्तृ)` |
+| Modules as namespaces | `"सूची" आनीयताम् ।` then `सूची स्य योगः(…)` |
+| Tests next to the code | `परीक्षा "नाम" ॥ (…) अपेक्ष्यताम् । इति ।` |
+| Integers, decimals, text, lists, maps | `४२`, `३.१४`, `"पाठ"`, `[१, २]`, `{"क": १}` |
+
+## Sentences, not translated keywords
+
+A statement ends with its verb, the way a Sanskrit sentence does: `x मुद्र्यताम् ।`
+is "let x be printed". Blocks open with `॥` and close with `इति ।`.
+
+Parameters can declare a kāraka (the role a noun plays), and a call can pass
+arguments by role in any order:
+
+```text
+क्रिया दा (दाता@कर्तृ, फलम्@कर्म, मित्राय@सम्प्रदान) ॥
+    "{दाता} {मित्र} {फल} ददाति" मुद्र्यताम् ।
+इति ।
+दा("सीतायै"@सम्प्रदान, "फलम्"@कर्म, "रामः"@कर्तृ) ।    # रामः सीतायै फलम् ददाति
+```
+
+Code is Devanagari only. Outside text and comments, a Latin letter or a digit
+`0-9` is an error, and every operator has a word form (`योजितम्` for `+`,
+`न्यूनसमम्` for `<=`). `#!देवाङ्काः` prints numbers as `१२३`; `#!सन्धिः` splits
+fused words such as `रामश्च`; `स्य अक्षराणि` splits text into written syllables.
+
+## Strict, and checked before it runs
+
+There is no truthiness: `यदि ०` is an error, and conditions take `सत्य` or `असत्य`.
+Integers are 64-bit and fail on overflow, decimals never mix with them silently,
+and nothing converts behind your back (`"क" * ३` is an error).
+
+Unknown names, assignments to constants, loop exits outside loops, and wrong
+builtin arity are reported before anything runs, in English, with the line:
+
+```text
+error: line 2: unknown name 'गणन' (did you mean 'गणना'?)
+     2 | गणन मुद्र्यताम् ।
+```
+
+Runtime errors can be caught, and cleanup runs however a block ends:
+
+```text
+क्रिया भाग (अ, ब) ॥
+    अन्ते ॥ "भाग समाप्त" मुद्र्यताम् । इति ।
+    अ / ब प्रतिददातु ।
+इति ।
+प्रयत्नः ॥
+    भाग(७, ०) मुद्र्यताम् ।
+इति । विफले द ॥
+    "दोषः: {द}" मुद्र्यताम् ।       # भाग समाप्त, then दोषः: division by zero
+इति ।
+```
+
+## Modules and the standard library
+
+An imported file is a namespace named after the file. A bare name that is not
+next to the importing file comes from `lib/`:
+
+```text
+"सूची" आनीयताम् ।
+"गणित" आनीयताम् ।
+मान अङ्काः सूची स्य परिधिः(१, ११) भवतु ।
+सूची स्य योगः(अङ्काः) मुद्र्यताम् ।                     # 55
+सूची स्य छानय(अङ्काः, गणित स्य अभाज्यः) मुद्र्यताम् ।   # [2, 3, 5, 7]
+```
+
+| File | Gives |
+|------|-------|
+| `सूची.sans` | map, filter, fold, sum, product, max, min, range, all, any, unique, zip, sort by key |
+| `पाठ.sans` | repeat, pad left and right, lines, words |
+| `गणित.sans` | abs, max, min, power, gcd, integer square root, is prime |
+
+## Tests in the file
+
+A `परीक्षा` block is skipped on a normal run. `./sans परीक्षा FILE` runs only the tests:
+
+```text
+क्रिया वर्गः (स) ॥ स * स प्रतिददातु । इति ।
+
+परीक्षा "वर्गः" ॥
+    (वर्गः(७) समम् ४९) अपेक्ष्यताम् ।
+    (वर्गः(-३) समम् ९) अपेक्ष्यताम् ।
+इति ।
+```
+
+```text
+✓ वर्गः
+1 passed, 0 failed
+```
+
+## Three toolchains, one language
+
+| Toolchain | Run with |
+|-----------|----------|
+| Interpreter in Python (`bootstrap/`) | `./sans FILE` |
+| Bootstrap compiler to `.sanb` bytecode, run on the C VM (`vm/`) | `./sansc FILE -o out.sanb && vm/sansvm out.sanb` |
+| Self-hosted compiler, written in SansScript (`compiler/compiler.sans`) | `./sansc FILE -o out.sanb --selfhost` |
+
+All three must print the same output and the same first error line for every
+program in `tests/conformance/`. The self-hosted compiler compiles itself, and
+the second and third generations are byte for byte identical.
+
+Tools: a REPL (`./sans`), a formatter (`python3 tools/fmt.py`), a `.sanb`
+disassembler (`tools/disasm.py`), VS Code highlighting (`editors/vscode/`), and
+a browser playground (`web/`) that runs the VM and the self-hosted compiler in
+WebAssembly.
+
+## Documentation
+
+[Language reference](grammar/spec.md), [the story behind it](SANSCRIPT_STORY.md),
+[examples](examples/), and [the standard library](lib/).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the flow and [AGENTS.md](AGENTS.md)
+for the commands, the architecture, and the conventions every change follows.
 
 ## License
 
-DBaJ-GPL
+DBaJ-GPL. See [LICENSE](LICENSE).

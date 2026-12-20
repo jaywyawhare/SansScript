@@ -15,7 +15,7 @@ static VM *g_vm;   /* the running VM, for locating errors */
 
 static void push(VM *vm, Value v);
 
-/* Where the running statement is, as 1 + its line-table index; 0 if unknown. */
+/** Where the running statement is, as 1 + its line-table index; 0 if unknown. */
 static int current_loc(void) {
     if (!g_vm || g_vm->frame_count == 0) return 0;
     CallFrame *f = &g_vm->frames[g_vm->frame_count - 1];
@@ -32,9 +32,7 @@ static void print_loc(int loc) {
     fprintf(stderr, "line %u: ", e->line);
 }
 
-/* Hand `v` to the innermost handler: unwind the frames and stack above it,
- * push v as the handler's variable and resume there. `loc` is where the error
- * began (see current_loc; 0 for a त्रुटि() value), kept for a सर्वथा that rethrows it. */
+/** Unwind to the innermost handler and resume it with v, keeping loc for a rethrow. */
 __attribute__((noreturn))
 static void throw_value(Value v, int loc) {
     VM *vm = g_vm;
@@ -50,7 +48,7 @@ static void throw_value(Value v, int loc) {
     longjmp(*vm->catch_jmp, 1);
 }
 
-/* An uncaught error: report it and stop. */
+/** An uncaught error: report it and stop. */
 __attribute__((noreturn))
 static void fail_uncaught(const char *msg, int located) {
     fflush(stdout);
@@ -64,7 +62,7 @@ static void fail_uncaught(const char *msg, int located) {
 
 static int catching(void) { return g_vm && g_vm->catch_jmp && g_vm->handler_count > 0; }
 
-/* A runtime error: caught as its message text, or reported with its location. */
+/** A runtime error: caught as its message text, or reported with its location. */
 __attribute__((noreturn, format(printf, 1, 2)))
 static void die(const char *fmt, ...) {
     char msg[1024];
@@ -76,7 +74,7 @@ static void die(const char *fmt, ...) {
     fail_uncaught(msg, 1);
 }
 
-/* English name of a value's type, as error messages give it. */
+/** English name of a value's type, as error messages give it. */
 static const char *type_english(ValType t) {
     switch (t) {
     case VAL_INT:  return "int";
@@ -147,9 +145,7 @@ static void buf_int(VM *vm, Buf *b, int64_t v) {
     }
 }
 
-/* The fewest digits that read back as x: plainly written when the exponent is -4 to 15
- * (with at least one digit after the point), else as d.ddde±NN
- * (sans_builtins.py: format_decimal). */
+/** Write the shortest text that reads back as x, as format_decimal in sans_builtins.py does. */
 static void buf_dec(VM *vm, Buf *b, double x) {
     char tmp[400];
     int p = 1;
@@ -169,7 +165,7 @@ static void buf_dec(VM *vm, Buf *b, double x) {
     }
 }
 
-/* Text form of a value, as printed and as joined by '+'. */
+/** Text form of a value, as printed and as joined by '+'. */
 static void format_value(VM *vm, Buf *b, Value *v, int depth) {
     switch (v->type) {
     case VAL_INT:  buf_int(vm, b, v->as.i); break;
@@ -226,7 +222,7 @@ static int utf8_char_bytes(unsigned char c) {
     return 1;
 }
 
-/* Byte offset of the char_idx-th character (clamped to the end). */
+/** Byte offset of the char_idx-th character (clamped to the end). */
 static size_t utf8_offset(const char *s, size_t byte_len, size_t char_idx) {
     size_t off = 0;
     for (size_t i = 0; i < char_idx && off < byte_len; i++)
@@ -251,7 +247,7 @@ static Value str_char_at(SansStr *s, size_t ci) {
     return val_str(s->data + off, n);
 }
 
-/* Integer from ASCII or Devanagari digits with an optional leading '-'. */
+/** Integer from ASCII or Devanagari digits with an optional leading '-'. */
 static int parse_int(const SansStr *s, int64_t *out) {
     const unsigned char *p = (const unsigned char *)s->data, *end = p + s->len;
     int neg = 0, digits = 0;
@@ -271,7 +267,7 @@ static int parse_int(const SansStr *s, int64_t *out) {
     return 1;
 }
 
-/* A decimal from [-]digits[.digits], ASCII or Devanagari digits; 0 if s is not one. */
+/** A decimal from [-]digits[.digits], ASCII or Devanagari digits; 0 if s is not one. */
 static int parse_decimal(const SansStr *s, double *out) {
     const unsigned char *p = (const unsigned char *)s->data, *end = p + s->len;
     char buf[512];
@@ -376,14 +372,14 @@ static void need_key(Value *v) {
     if (v->type != VAL_INT && v->type != VAL_STR) die("map keys must be int or text");
 }
 
-/* "key 'k' not found", built before the caller lets go of the key. */
+/** "key 'k' not found", built before the caller lets go of the key. */
 static void missing_key_msg(VM *vm, Value *key, char *out, size_t n) {
     Value s = value_to_str(vm, key);
     snprintf(out, n, "key '%s' not found", s.as.str->data);
     val_decref(&s);
 }
 
-/* Position of key in m, or a runtime error (after releasing obj and key). */
+/** Position of key in m, or a runtime error (after releasing obj and key). */
 static size_t map_lookup(VM *vm, Value *obj, Value *key) {
     need_key(key);
     long pos = sans_map_find(obj->as.map, key);
@@ -419,7 +415,7 @@ static Value *slot_at(VM *vm, CallFrame *frame, uint16_t slot) {
     return &frame->slots[slot];
 }
 
-/* Ordering of two ints, two decimals or two strings (by code point). */
+/** Ordering of two ints, two decimals or two strings (by code point). */
 static int compare(const char *op, Value *a, Value *b) {
     if (a->type == VAL_INT && b->type == VAL_INT)
         return (a->as.i > b->as.i) - (a->as.i < b->as.i);
@@ -444,7 +440,7 @@ static Value list_of_strs(const char *a, const char *b, const char *c) {
 
 /* ── Properties (obj स्य name) ── */
 
-/* s divided at every delim; an empty delim gives the characters. */
+/** s divided at every delim; an empty delim gives the characters. */
 static Value split_text(Value *str, Value *delim, const char *op) {
     SansStr *s = need_str(op, str);
     SansStr *d = need_str(op, delim);
@@ -791,7 +787,6 @@ int vm_run(VM *vm) {
             uint16_t g = READ_U16();
             Value v = vm->globals[g];
             if (v.type == VAL_NONE) {
-                /* a module's names are stored as "<module>·<name>": name only the part written */
                 const char *name = mod->strings[mod->global_names[g]], *dot = strstr(name, "·");
                 die("'%s' is used before it is set", dot && dot != name ? dot + strlen("·") : name);
             }

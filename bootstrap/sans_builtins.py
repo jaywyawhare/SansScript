@@ -127,8 +127,8 @@ def checked_dec(x):
 
 
 def format_decimal(x):
-    """The fewest digits that read back as x: plainly written when the exponent is
-    -4 to 15 (with at least one digit after the point), else as d.ddde±NN (vm.c: buf_dec)."""
+    """Shortest text that reads back as x, as buf_dec in vm/vm.c writes it.
+    @return (str)"""
     for p in range(1, 18):
         sci = f'{x:.{p - 1}e}'
         if float(sci) == x:
