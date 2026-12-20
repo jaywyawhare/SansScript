@@ -45,7 +45,7 @@ make -C vm                          # build the VM
 ./sans परीक्षा examples/shop.sans    # run the program's tests
 ```
 
-Or try it in the browser: `./web/build.sh && python3 -m http.server -d web` (needs emscripten).
+Or try it in the browser at **[jaywyawhare.github.io/SansScript](https://jaywyawhare.github.io/SansScript/)**, the VM and the self-hosted compiler in WebAssembly. To run the playground locally: `./web/build.sh && python3 -m http.server -d web` (needs emscripten).
 
 | You can write | With |
 |---------------|------|

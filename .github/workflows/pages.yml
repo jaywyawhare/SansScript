@@ -1,0 +1,53 @@
+name: Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: mymindstorm/setup-emsdk@v14
+
+      - name: Build the WebAssembly playground
+        run: ./web/build.sh
+
+      - name: Collect the site
+        run: |
+          mkdir -p _site
+          cp web/index.html web/play.js web/worker.js web/sansvm.js web/sansvm.wasm web/sources.js \
+             web/favicon.ico web/sansscript-favicon-32.png web/sansscript-apple-touch-icon-180.png _site/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
