@@ -8,6 +8,7 @@
 
 typedef enum {
     VAL_INT,
+    VAL_DEC,
     VAL_BOOL,
     VAL_STR,
     VAL_LIST,
@@ -37,6 +38,7 @@ typedef struct Value {
     ValType type;
     union {
         int64_t i;
+        double d;
         bool b;
         SansStr *str;
         SansList *list;
@@ -64,6 +66,7 @@ struct SansFunc {
 };
 
 Value val_int(int64_t v);
+Value val_dec(double v);
 Value val_bool(bool v);
 Value val_str(const char *data, size_t len);
 Value val_str_take(SansStr *s);

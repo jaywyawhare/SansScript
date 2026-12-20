@@ -41,6 +41,11 @@ class FormatTest(unittest.TestCase):
     def test_idempotent(self):
         self.assertEqual(fmt.format_source(TIDY), TIDY)
 
+    def test_continuation(self):
+        src = 'मान स [१,\n२,\n   "(" ] भवतु ।\nस मुद्र्यताम् ।\n'
+        want = 'मान स [१,\n    २,\n    "(" ] भवतु ।\nस मुद्र्यताम् ।\n'
+        self.assertEqual(fmt.format_source(src), want)
+
 
 if __name__ == '__main__':
     unittest.main()

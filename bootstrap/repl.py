@@ -29,30 +29,38 @@ class Session:
     def __init__(self):
         self.interp = Interpreter()
         self.functions = {}
-        self.globals = set()
-        self.imported = set()
+        self.globals = {}        # stored name -> is it a constant
+        self.imported = {}       # normalized path -> module name
+        self.aliases = set()     # modules imported so far
 
     def parse(self, text):
         """The program for text, trying it as an expression to print first."""
         if '॥' not in text and not text.rstrip().endswith('।'):
             try:
-                return parse_text(text + ' मुद्र्यताम् ।')
+                return parse_text(text + ' मुद्र्यताम् ।', aliases=set(self.aliases))
             except (LexerError, ParseError):
                 pass
-        return parse_text(text)
+        aliases = set(self.aliases)
+        program = parse_text(text, aliases=aliases)
+        program.aliases = aliases
+        return program
 
     def run(self, program):
-        stmts = expand_imports(program, './', self.imported)
+        aliases = getattr(program, 'aliases', set())
+        imported = dict(self.imported)
+        stmts = expand_imports(program, './', imported)
         program = Program(stmts=stmts, pragmas=program.pragmas, line=1)
         resolve(program, self.functions, self.globals)
+        self.imported = imported
+        self.aliases |= aliases
         if 'देवाङ्काः' in program.pragmas:
             Output.deva_digits = True
         for s in program.stmts:
             self.interp.exec_stmt(s, self.interp.global_env)
             if isinstance(s, DeclStmt):
-                self.globals.add(s.name)
+                self.globals[s.name] = s.const
             elif isinstance(s, FuncDef):
-                self.globals.add(s.name)
+                self.globals[s.name] = False
                 self.functions[s.name] = s
 
 

@@ -74,7 +74,7 @@ def disasm_code(code, start, end, strings, skip=None):
             val = struct.unpack_from('<q', code, i)[0]
             i += 8
             print(f"  {offset:04x}: {op.name} {val}")
-        elif op in (Op.PUSH_STR,):
+        elif op in (Op.PUSH_STR, Op.PUSH_DEC):
             idx = struct.unpack_from('<H', code, i)[0]
             i += 2
             s = strings[idx] if idx < len(strings) else '?'

@@ -4,6 +4,7 @@ Every rule here has a twin in the C VM (vm/vm.c, vm/panini.c); the conformance
 suite runs both and compares their output and error messages.
 """
 
+import math
 import sys
 
 from panini_bridge import forward_sandhi
@@ -83,7 +84,7 @@ class SansFunction:
         self.env = env
 
 
-ENGLISH_TYPE = {'पूर्णाङ्कः': 'int', 'पाठः': 'text', 'सत्यता': 'bool', 'सूची': 'list',
+ENGLISH_TYPE = {'पूर्णाङ्कः': 'int', 'दशमलवः': 'decimal', 'पाठः': 'text', 'सत्यता': 'bool', 'सूची': 'list',
                 'कोशः': 'map', 'क्रिया': 'function', 'शून्यम्': 'nothing'}
 
 
@@ -97,6 +98,8 @@ def type_name(v):
         return 'सत्यता'
     if isinstance(v, int):
         return 'पूर्णाङ्कः'
+    if isinstance(v, float):
+        return 'दशमलवः'
     if isinstance(v, str):
         return 'पाठः'
     if isinstance(v, SansList):
@@ -110,6 +113,41 @@ def type_name(v):
 
 def is_int(v):
     return isinstance(v, int) and not isinstance(v, bool)
+
+
+def is_dec(v):
+    return isinstance(v, float)
+
+
+def checked_dec(x):
+    """A decimal result; infinities and NaN are errors, as integer overflow is."""
+    if not math.isfinite(x):
+        raise SansError("decimal overflow")
+    return x
+
+
+def format_decimal(x):
+    """The fewest digits that read back as x: plainly written when the exponent is
+    -4 to 15 (with at least one digit after the point), else as d.ddde±NN (vm.c: buf_dec)."""
+    for p in range(1, 18):
+        sci = f'{x:.{p - 1}e}'
+        if float(sci) == x:
+            break
+    exp = int(sci[sci.index('e') + 1:])
+    if -4 <= exp < 16:
+        return f'{x:.{max(p - 1 - exp, 1)}f}'
+    return sci
+
+
+def parse_decimal(s):
+    """A decimal from ASCII or Devanagari digits: [-]digits[.digits], else None."""
+    t = ''.join(chr(ord(c) - ord('०') + ord('0')) if '०' <= c <= '९' else c for c in s)
+    body = t.removeprefix('-')
+    whole, _, frac = body.partition('.')
+    if not whole.isdigit() or not whole.isascii() or ('.' in body and not (frac.isdigit() and frac.isascii())):
+        return None
+    x = float(t)
+    return x if math.isfinite(x) else None
 
 
 def type_error2(op, a, b):
@@ -170,6 +208,9 @@ def format_value(v, depth=0):
         return 'सत्य' if v else 'असत्य'
     if isinstance(v, int):
         return str(v).translate(DEVA_DIGITS) if Output.deva_digits else str(v)
+    if isinstance(v, float):
+        text = format_decimal(v)
+        return text.translate(DEVA_DIGITS) if Output.deva_digits else text
     if isinstance(v, str):
         return v
     if isinstance(v, SansList):
@@ -276,7 +317,8 @@ def _sorted(prop, items):
     """Ascending copy of a list of all पूर्णाङ्कः or all पाठः."""
     if items:
         first = items[0]
-        kind = is_int if is_int(first) else (lambda v: isinstance(v, str)) if isinstance(first, str) else None
+        kind = (is_int if is_int(first) else is_dec if is_dec(first)
+                else (lambda v: isinstance(v, str)) if isinstance(first, str) else None)
         for v in items:
             if kind is None or not kind(v):
                 raise type_error1(prop, v)
@@ -299,6 +341,12 @@ def prop_get(obj, prop, args):
     if prop == 'दीर्घता' and isinstance(obj, (str, SansList, SansMap)):
         arity(0)
         return len(obj.entries) if isinstance(obj, SansMap) else len(obj) if isinstance(obj, str) else len(obj.elements)
+    if prop == 'प्राप्य' and isinstance(obj, (SansMap, SansList)):
+        arity(2)
+        if isinstance(obj, SansMap):
+            return obj.entries.get(need_key(args[0]), args[1])
+        i = need_index(args[0])
+        return obj.elements[i] if 0 <= i < len(obj.elements) else args[1]
     if isinstance(obj, SansMap):
         if prop == 'कुञ्जिकाः':
             arity(0)
@@ -441,6 +489,33 @@ def _to_int(v):
     return n
 
 
+def _times(n):
+    if not is_int(n):
+        raise SansError(f"'वारम्' needs int, got {kind(n)}")
+    return n
+
+
+def _to_decimal(v):
+    if is_dec(v):
+        return v
+    if is_int(v):
+        return float(v)
+    if not isinstance(v, str):
+        raise type_error1('दशमलव', v)
+    x = parse_decimal(v)
+    if x is None:
+        raise SansError(f"'{v}' is not a decimal")
+    return x
+
+
+def _whole(v):
+    if is_int(v):
+        return v
+    if not is_dec(v):
+        raise type_error1('पूर्णम्', v)
+    return checked(int(v)) if abs(v) < 2.0 ** 64 else checked(1 << 64)
+
+
 def _error(value):
     e = SansError(format_value(value), value)
     e.line = 0   # a program's own error message is printed as given, with no location
@@ -493,4 +568,7 @@ BUILTINS = {
     'क्रियारूप': _verb_form,
     'समास': _samasa,
     '__split__': _split,
+    '__वारम्__': _times,
+    'दशमलव': _to_decimal,
+    'पूर्णम्': _whole,
 }

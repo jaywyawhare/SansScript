@@ -7,11 +7,11 @@ TARGET = sansvm
 ASAN_TARGET = sansvm_asan
 
 $(TARGET): $(SRCS) $(HDRS)
-	$(CC) $(CFLAGS) -o $(TARGET) $(SRCS)
+	$(CC) $(CFLAGS) -o $(TARGET) $(SRCS) -lm
 
 # AddressSanitizer + UBSan build for debugging memory/overflow bugs.
 $(ASAN_TARGET): $(SRCS) $(HDRS)
-	$(CC) $(ASAN_FLAGS) -o $(ASAN_TARGET) $(SRCS)
+	$(CC) $(ASAN_FLAGS) -o $(ASAN_TARGET) $(SRCS) -lm
 
 asan: $(ASAN_TARGET)
 

@@ -271,5 +271,29 @@ class ForwardSandhiTests(unittest.TestCase):
         self.assertEqual(self.f('राम', 'गच्छति'), 'राम गच्छति')  # consonant-initial
 
 
+
+class HelpersTest(unittest.TestCase):
+    def test_closest_name(self):
+        from resolver import closest, edit_distance
+        self.assertEqual(edit_distance('गणना', 'गणन'), 1)
+        self.assertEqual(closest('गणन', ['गणना', 'योग', '·१']), 'गणना')
+        self.assertIsNone(closest('क', ['खग']))
+        self.assertIsNone(closest('गणन', ['·गणना']))   # hidden names are never suggested
+
+    def test_module_alias(self):
+        from parser import module_alias
+        self.assertEqual(module_alias('modules/अ.sans'), 'अ')
+        self.assertEqual(module_alias('सूची'), 'सूची')
+
+    def test_interpolation_tokens(self):
+        kinds = [t.type for t in tokenize('"क{ख}ग"')[:-1]]
+        self.assertEqual(kinds, [TT.LPAREN, TT.STRING, TT.PLUS, TT.LPAREN, TT.IDENT, TT.RPAREN,
+                                 TT.PLUS, TT.STRING, TT.RPAREN])
+
+    def test_decimal_token(self):
+        tok = tokenize('३.२५')[0]
+        self.assertEqual((tok.type, tok.value), (TT.DECIMAL, '3.25'))
+
+
 if __name__ == '__main__':
     unittest.main()

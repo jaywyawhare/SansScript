@@ -23,7 +23,10 @@ jobs:
         run: python3 -m unittest bootstrap.test_frontend bootstrap.test_repl tools.test_fmt
 
       - name: Source is formatted
-        run: python3 tools/fmt.py --check examples/*.sans lib/*.sans compiler/*.sans tests/conformance/*.sans tests/conformance/modules/*.sans
+        run: python3 tools/fmt.py --check examples/*.sans lib/*.sans compiler/*.sans tests/conformance/*.sans tests/conformance/modules/*.sans tests/conformance/modules/other/*.sans
+
+      - name: Standard library tests (परीक्षा blocks)
+        run: for f in lib/*.sans; do ./sans परीक्षा "$f" || exit 1; done
 
       - name: Panini engine unit tests
         run: python3 -m unittest discover -s panini -t .

@@ -1,0 +1,1 @@
+error: line 1: cannot import 'modules/bad-name.sans': a module's file name must be a Devanagari name

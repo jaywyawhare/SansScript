@@ -153,6 +153,7 @@ void sans_map_remove(SansMap *m, size_t pos) {
 Value val_map_take(SansMap *m) { return (Value){.type = VAL_MAP, .as.map = m}; }
 
 Value val_int(int64_t v) { return (Value){.type = VAL_INT, .as.i = v}; }
+Value val_dec(double v) { return (Value){.type = VAL_DEC, .as.d = v}; }
 Value val_bool(bool v) { return (Value){.type = VAL_BOOL, .as.b = v}; }
 Value val_str(const char *data, size_t len) { return (Value){.type = VAL_STR, .as.str = sans_str_new(data, len)}; }
 Value val_str_take(SansStr *s) { return (Value){.type = VAL_STR, .as.str = s}; }
@@ -204,6 +205,7 @@ bool val_equal(Value *a, Value *b) {
     if (a->type != b->type) return false;
     switch (a->type) {
     case VAL_INT:  return a->as.i == b->as.i;
+    case VAL_DEC:  return a->as.d == b->as.d;
     case VAL_BOOL: return a->as.b == b->as.b;
     case VAL_STR:  return a->as.str->len == b->as.str->len &&
                           memcmp(a->as.str->data, b->as.str->data, a->as.str->len) == 0;
@@ -234,6 +236,7 @@ bool val_equal(Value *a, Value *b) {
 const char *val_type_name(ValType t) {
     switch (t) {
     case VAL_INT:  return "पूर्णाङ्कः";
+    case VAL_DEC:  return "दशमलवः";
     case VAL_BOOL: return "सत्यता";
     case VAL_STR:  return "पाठः";
     case VAL_LIST: return "सूची";

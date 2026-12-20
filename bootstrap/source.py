@@ -2,16 +2,24 @@
 
 `"<path>" आनीयताम् ।` is replaced by the statements of that file, each file
 once. A path is taken relative to the importing file; a bare file name that is
-not there is looked up in the standard library (lib/). The self-hosted compiler
-resolves imports the same way (see आयात in compiler/compiler.sans).
+not there is looked up in the standard library (lib/). The file is known by its
+name without .sans, its module: the importer reaches its top-level names as
+`<module> स्य <name>`. The self-hosted compiler resolves imports the same way
+(see आयात in compiler/compiler.sans).
 """
 
 import os
 import re
 
 from ast_nodes import ImportStmt, Program
-from lexer import LexerError, preprocess_sandhi, tokenize
-from parser import parse
+from lexer import (
+    LexerError,
+    _is_ident_char,
+    _is_ident_start,
+    preprocess_sandhi,
+    tokenize,
+)
+from parser import module_alias, parse
 from resolver import StaticError
 
 LIB_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'lib')
@@ -71,18 +79,23 @@ def prepare(source):
     return source
 
 
-def parse_text(source, display=''):
-    """Program of one file's text; `display` is its name in error messages ('' for the main file)."""
+def parse_text(source, display='', module='', aliases=None):
+    """Program of one file's text; `display` is its name in error messages ('' for the main file),
+    `module` the name it is imported as."""
     SOURCES[display] = source
     try:
         tokens = tokenize(prepare(source))
     except LexerError as e:
         raise LexerError(e.msg, e.line, e.col, display)
-    return parse(tokens, display)
+    return parse(tokens, display, module, aliases)
 
 
-def parse_file(path, display=''):
-    return parse_text(read_text(path), display)
+def parse_file(path, display='', module=''):
+    return parse_text(read_text(path), display, module)
+
+
+def is_name(word):
+    return bool(word) and _is_ident_start(word[0]) and all(_is_ident_char(c) for c in word)
 
 
 def find_import(importer, rel, lib_dir):
@@ -99,7 +112,7 @@ def find_import(importer, rel, lib_dir):
 
 def expand_imports(program, file_path, seen, lib_dir=LIB_DIR):
     """program's statements with each import replaced by the imported file's, skipping
-    files whose normalized path is already in `seen`."""
+    files already in `seen` (normalized path -> module name)."""
     stmts = []
     for s in program.stmts:
         if not isinstance(s, ImportStmt):
@@ -111,13 +124,20 @@ def expand_imports(program, file_path, seen, lib_dir=LIB_DIR):
         key = normalize(target)
         if key in seen:
             continue
-        seen.add(key)
-        stmts.extend(expand_imports(parse_file(target, s.path), target, seen, lib_dir))
+        module = module_alias(s.path)
+        if not is_name(module):
+            raise StaticError(s.line, f"cannot import '{s.path}': a module's file name must be a "
+                                      "Devanagari name", s.file)
+        if module in seen.values():
+            raise StaticError(s.line, f"cannot import '{s.path}': another file is already "
+                                      f"imported as '{module}'", s.file)
+        seen[key] = module
+        stmts.extend(expand_imports(parse_file(target, s.path, module), target, seen, lib_dir))
     return stmts
 
 
 def load_program(path, lib_dir=LIB_DIR):
     """The main file's program with every import replaced by the imported statements."""
     main = parse_file(path)
-    stmts = expand_imports(main, path, {normalize(path)}, lib_dir)
+    stmts = expand_imports(main, path, {normalize(path): ''}, lib_dir)
     return Program(stmts=stmts, pragmas=main.pragmas, line=1)

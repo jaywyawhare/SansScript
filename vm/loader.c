@@ -38,7 +38,7 @@ static uint32_t read_u32(Reader *r) {
 static int operand_size(uint8_t op) {
     switch (op) {
     case OP_PUSH_INT: return 8;
-    case OP_PUSH_STR: case OP_LOAD_LOCAL: case OP_STORE_LOCAL:
+    case OP_PUSH_STR: case OP_PUSH_DEC: case OP_LOAD_LOCAL: case OP_STORE_LOCAL:
     case OP_LOAD_GLOBAL: case OP_STORE_GLOBAL: case OP_LIST_NEW: case OP_MAP_NEW: return 2;
     case OP_PUSH_SMALL: case OP_CALL: case OP_LOAD_CAPTURE: return 1;
     case OP_JMP: case OP_JMP_IF_FALSE: case OP_JMP_IF_TRUE: case OP_LOOP: case OP_TRY_BEGIN: return 4;
@@ -46,7 +46,8 @@ static int operand_size(uint8_t op) {
     case OP_PUSH_TRUE: case OP_PUSH_FALSE: case OP_PUSH_NONE: case OP_POP: case OP_DUP:
     case OP_ADD: case OP_SUB: case OP_MUL: case OP_DIV: case OP_MOD: case OP_NEG:
     case OP_EQ: case OP_NEQ: case OP_LT: case OP_GT: case OP_LTE: case OP_GTE: case OP_NOT:
-    case OP_RETURN: case OP_LOAD_SELF: case OP_TRY_END:
+    case OP_RETURN: case OP_LOAD_SELF: case OP_TRY_END: case OP_RETHROW: case OP_ERR_LOC:
+    case OP_TIMES: case OP_TO_DEC: case OP_TO_WHOLE:
     case OP_PRINT: case OP_EXIT: case OP_APPEND: case OP_REMOVE: case OP_CHARCODE: case OP_FROMCHARCODE:
     case OP_TO_STR: case OP_TO_INT: case OP_SPLIT: case OP_FILE_READ:
     case OP_INDEX_GET: case OP_INDEX_SET: case OP_ITER_LEN: case OP_ITER_GET:
@@ -88,7 +89,7 @@ static const char *verify_function(const SanbModule *m, const FuncInfo *f) {
         const uint8_t *a = code + pc + 1;
         uint32_t next = pc + 1 + (uint32_t)operand_size(op);
         switch (op) {
-        case OP_PUSH_STR:
+        case OP_PUSH_STR: case OP_PUSH_DEC:
             if (u16_at(a) >= m->str_count) err = "string index out of range";
             break;
         case OP_PROP_GET:

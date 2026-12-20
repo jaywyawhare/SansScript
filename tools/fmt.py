@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Format SansScript source: 4-space block indentation, one space between words,
-a space before । and ॥, no trailing spaces, at most one blank line in a row.
+"""Format SansScript source: 4-space block indentation (one level more for a line that
+continues an open ( [ {), one space between words, a space before । and ॥, no trailing
+spaces, at most one blank line in a row.
 
 Usage: fmt.py [--check] FILE...
   default   rewrite each file in place
@@ -129,9 +130,19 @@ def block_change(pieces):
     return leading, change
 
 
+def bracket_change(pieces):
+    """How many more ( [ { the line's code opens than it closes."""
+    n = 0
+    for kind, text in pieces:
+        if kind == 'code':
+            n += sum(text.count(c) for c in '([{') - sum(text.count(c) for c in ')]}')
+    return n
+
+
 def format_source(text):
     out = []
     depth = 0
+    open_brackets = 0   # a line that starts inside ( [ { continues the one before: one level more
     in_comment = 0
     blank = 0
     for raw in text.split('\n'):
@@ -158,9 +169,10 @@ def format_source(text):
             elif body and not body.endswith(' ') and kind == 'comment' and piece.startswith('#'):
                 body += ' '
             body += piece
-        level = max(depth - leading, 0)
+        level = max(depth - leading, 0) + (1 if open_brackets > 0 else 0)
         out.append(INDENT * level + body.strip())
         depth = max(depth + change, 0)
+        open_brackets = max(open_brackets + bracket_change(pieces), 0)
     while out and out[-1] == '':
         out.pop()
     return '\n'.join(out) + '\n'

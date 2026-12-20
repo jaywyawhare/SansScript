@@ -20,6 +20,7 @@ class Op(IntEnum):
     PUSH_NONE = 0x06
     POP = 0x07
     DUP = 0x08
+    PUSH_DEC = 0x09    # u16 string index of the decimal's digits
 
     ADD = 0x10
     SUB = 0x11
@@ -47,6 +48,8 @@ class Op(IntEnum):
     LOOP = 0x43
     TRY_BEGIN = 0x44   # i32 offset of the handler
     TRY_END = 0x45
+    RETHROW = 0x46     # pops location, error value: throws it again from where it began
+    ERR_LOC = 0x47     # pushes where the error just caught was thrown
 
     CALL = 0x50
     RETURN = 0x51
@@ -87,6 +90,9 @@ class Op(IntEnum):
     VERB_FORM = 0x8A
     SAMASA = 0x8B
     DEVA_DIGITS = 0x8C
+    TIMES = 0x8D
+    TO_DEC = 0x8E
+    TO_WHOLE = 0x8F
 
     HALT = 0xFF
 

@@ -7,7 +7,8 @@ from typing import List, Optional, Any
 @dataclass
 class Node:
     line: int = 0
-    file: str = ''   # import path as written; '' for the main program
+    file: str = ''     # import path as written; '' for the main program
+    module: str = ''   # name the file is imported as; '' for the main program
 
 
 # ── Expressions ──
@@ -15,6 +16,11 @@ class Node:
 @dataclass
 class IntLit(Node):
     value: int = 0
+
+@dataclass
+class DecLit(Node):
+    value: float = 0.0
+    text: str = ''      # the digits as written, ASCII: what the compilers store
 
 @dataclass
 class StrLit(Node):
@@ -27,6 +33,12 @@ class BoolLit(Node):
 @dataclass
 class Ident(Node):
     name: str = ''
+    resolved: bool = False   # set once the checker has given a global its stored name
+
+@dataclass
+class ModuleRef(Ident):
+    """<module> स्य <name>: a top-level name of an imported file."""
+    alias: str = ''
 
 @dataclass
 class BinOp(Node):
@@ -72,9 +84,10 @@ class MapExpr(Node):
 
 @dataclass
 class DeclStmt(Node):
-    """मान <name> <expr> भवतु ।"""
+    """मान <name> <expr> भवतु ।  or  नित्य <name> <expr> भवतु ।"""
     name: str = ''
     value: Any = None
+    const: bool = False
 
 @dataclass
 class AssignStmt(Node):
@@ -154,10 +167,17 @@ class ForEachStmt(Node):
 
 @dataclass
 class TryStmt(Node):
-    """प्रयत्नः ॥ ... इति । विफले <var> ॥ ... इति ।"""
+    """प्रयत्नः ॥ ... इति । [विफले <var> ॥ ... इति ।] [सर्वथा ॥ ... इति ।]"""
     body: Block = None
     var_name: str = ''
-    handler: Block = None
+    handler: Block | None = None
+    finally_body: Block | None = None
+
+@dataclass
+class TestBlock(Node):
+    """परीक्षा "<name>" ॥ ... इति ।  — run only by the test runner"""
+    name: str = ''
+    body: Block = None
 
 @dataclass
 class Param(Node):

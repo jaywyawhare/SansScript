@@ -2,6 +2,7 @@
 #include "vm.h"
 #include "opcodes.h"
 #include "panini.h"
+#include <math.h>
 #include <setjmp.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -12,24 +13,32 @@
 
 static VM *g_vm;   /* the running VM, for locating errors */
 
-static void print_location(void) {
-    if (!g_vm || g_vm->frame_count == 0) return;
+static void push(VM *vm, Value v);
+
+/* Where the running statement is, as 1 + its line-table index; 0 if unknown. */
+static int current_loc(void) {
+    if (!g_vm || g_vm->frame_count == 0) return 0;
     CallFrame *f = &g_vm->frames[g_vm->frame_count - 1];
     SanbModule *m = g_vm->module;
-    if (f->ip <= m->code) return;
+    if (f->ip <= m->code) return 0;
     const LineEntry *e = sanb_line_at(m, (uint32_t)(f->ip - 1 - m->code));
-    if (!e) return;
-    if (e->file != SANB_NO_FILE) fprintf(stderr, "%s: ", m->strings[e->file]);
+    return e ? (int)(e - m->lines) + 1 : 0;
+}
+
+static void print_loc(int loc) {
+    if (loc <= 0) return;
+    const LineEntry *e = &g_vm->module->lines[loc - 1];
+    if (e->file != SANB_NO_FILE) fprintf(stderr, "%s: ", g_vm->module->strings[e->file]);
     fprintf(stderr, "line %u: ", e->line);
 }
 
-static void push(VM *vm, Value v);
-
-/* Hand `v` to the innermost विफले handler: unwind the frames and stack above it,
- * push v as the handler's variable and resume there. */
+/* Hand `v` to the innermost handler: unwind the frames and stack above it,
+ * push v as the handler's variable and resume there. `loc` is where the error
+ * began (see current_loc; 0 for a त्रुटि() value), kept for a सर्वथा that rethrows it. */
 __attribute__((noreturn))
-static void throw_value(Value v) {
+static void throw_value(Value v, int loc) {
     VM *vm = g_vm;
+    vm->throw_loc = loc;
     Handler h = vm->handlers[--vm->handler_count];
     while (vm->frame_count - 1 > h.frame) {
         CallFrame *f = &vm->frames[--vm->frame_count];
@@ -46,7 +55,7 @@ __attribute__((noreturn))
 static void fail_uncaught(const char *msg, int located) {
     fflush(stdout);
     fputs("error: ", stderr);
-    if (located) print_location();
+    if (located) print_loc(current_loc());
     fputs(msg, stderr);
     fputc('\n', stderr);
     if (g_vm && g_vm->abort_jmp) longjmp(*g_vm->abort_jmp, 1);
@@ -63,7 +72,7 @@ static void die(const char *fmt, ...) {
     va_start(ap, fmt);
     vsnprintf(msg, sizeof msg, fmt, ap);
     va_end(ap);
-    if (catching()) throw_value(val_str(msg, strlen(msg)));
+    if (catching()) throw_value(val_str(msg, strlen(msg)), current_loc());
     fail_uncaught(msg, 1);
 }
 
@@ -71,6 +80,7 @@ static void die(const char *fmt, ...) {
 static const char *type_english(ValType t) {
     switch (t) {
     case VAL_INT:  return "int";
+    case VAL_DEC:  return "decimal";
     case VAL_BOOL: return "bool";
     case VAL_STR:  return "text";
     case VAL_LIST: return "list";
@@ -137,10 +147,33 @@ static void buf_int(VM *vm, Buf *b, int64_t v) {
     }
 }
 
+/* The fewest digits that read back as x: plainly written when the exponent is -4 to 15
+ * (with at least one digit after the point), else as d.ddde±NN
+ * (sans_builtins.py: format_decimal). */
+static void buf_dec(VM *vm, Buf *b, double x) {
+    char tmp[400];
+    int p = 1;
+    for (; p <= 17; p++) {
+        snprintf(tmp, sizeof tmp, "%.*e", p - 1, x);
+        if (strtod(tmp, NULL) == x) break;
+    }
+    if (p > 17) p = 17;
+    int exp = atoi(strchr(tmp, 'e') + 1);
+    if (exp >= -4 && exp < 16) {
+        int decimals = p - 1 - exp;
+        snprintf(tmp, sizeof tmp, "%.*f", decimals > 1 ? decimals : 1, x);
+    }
+    for (char *c = tmp; *c; c++) {
+        if (vm->deva_digits && *c >= '0' && *c <= '9') buf_str(b, DEVA_DIGITS[*c - '0']);
+        else buf_add(b, c, 1);
+    }
+}
+
 /* Text form of a value, as printed and as joined by '+'. */
 static void format_value(VM *vm, Buf *b, Value *v, int depth) {
     switch (v->type) {
     case VAL_INT:  buf_int(vm, b, v->as.i); break;
+    case VAL_DEC:  buf_dec(vm, b, v->as.d); break;
     case VAL_BOOL: buf_str(b, v->as.b ? "सत्य" : "असत्य"); break;
     case VAL_STR:  buf_add(b, v->as.str->data, v->as.str->len); break;
     case VAL_LIST:
@@ -236,6 +269,36 @@ static int parse_int(const SansStr *s, int64_t *out) {
     if (!digits) return 0;
     *out = neg ? (int64_t)(0 - v) : (int64_t)v;
     return 1;
+}
+
+/* A decimal from [-]digits[.digits], ASCII or Devanagari digits; 0 if s is not one. */
+static int parse_decimal(const SansStr *s, double *out) {
+    const unsigned char *p = (const unsigned char *)s->data, *end = p + s->len;
+    char buf[512];
+    size_t n = 0;
+    int whole = 0, frac = 0, point = 0;
+    if (p < end && *p == '-') { buf[n++] = '-'; p++; }
+    while (p < end) {
+        char c;
+        if (*p >= '0' && *p <= '9') { c = (char)*p; p++; }
+        else if (end - p >= 3 && p[0] == 0xE0 && p[1] == 0xA5 && p[2] >= 0xA6 && p[2] <= 0xAF) { c = (char)('0' + p[2] - 0xA6); p += 3; }
+        else if (*p == '.' && !point) { c = '.'; point = 1; p++; }
+        else return 0;
+        if (c != '.') { if (point) frac++; else whole++; }
+        if (n + 2 >= sizeof buf) return 0;
+        buf[n++] = c;
+    }
+    buf[n] = 0;
+    if (!whole || (point && !frac)) return 0;
+    double x = strtod(buf, NULL);
+    if (!isfinite(x)) return 0;
+    *out = x;
+    return 1;
+}
+
+static double checked_dec(double x) {
+    if (!isfinite(x)) die("decimal overflow");
+    return x;
 }
 
 /* ── Init/Free ── */
@@ -344,6 +407,7 @@ static bool bytes_contain(const char *h, size_t hn, const char *n, size_t nn) {
 static int sort_cmp(const void *x, const void *y) {
     const Value *a = x, *b = y;
     if (a->type == VAL_INT) return (a->as.i > b->as.i) - (a->as.i < b->as.i);
+    if (a->type == VAL_DEC) return (a->as.d > b->as.d) - (a->as.d < b->as.d);
     size_t n = a->as.str->len < b->as.str->len ? a->as.str->len : b->as.str->len;
     int c = memcmp(a->as.str->data, b->as.str->data, n);
     if (c) return c;
@@ -355,10 +419,12 @@ static Value *slot_at(VM *vm, CallFrame *frame, uint16_t slot) {
     return &frame->slots[slot];
 }
 
-/* Ordering of two ints or two strings (by code point). */
+/* Ordering of two ints, two decimals or two strings (by code point). */
 static int compare(const char *op, Value *a, Value *b) {
     if (a->type == VAL_INT && b->type == VAL_INT)
         return (a->as.i > b->as.i) - (a->as.i < b->as.i);
+    if (a->type == VAL_DEC && b->type == VAL_DEC)
+        return (a->as.d > b->as.d) - (a->as.d < b->as.d);
     if (a->type == VAL_STR && b->type == VAL_STR) {
         size_t n = a->as.str->len < b->as.str->len ? a->as.str->len : b->as.str->len;
         int c = memcmp(a->as.str->data, b->as.str->data, n);
@@ -417,6 +483,21 @@ static Value prop_get(VM *vm, Value *obj, const char *prop, Value *args, int arg
         return val_int(obj->type == VAL_STR ? (int64_t)obj->as.str->char_len
                        : obj->type == VAL_LIST ? (int64_t)obj->as.list->count : (int64_t)obj->as.map->count);
     }
+    if (IS("प्राप्य") && (obj->type == VAL_MAP || obj->type == VAL_LIST)) {
+        ARITY(2);
+        Value *found = NULL;
+        if (obj->type == VAL_MAP) {
+            need_key(&args[0]);
+            long pos = sans_map_find(obj->as.map, &args[0]);
+            if (pos >= 0) found = &obj->as.map->vals[pos];
+        } else {
+            int64_t i = need_index(&args[0]);
+            if (i >= 0 && (size_t)i < obj->as.list->count) found = &obj->as.list->items[i];
+        }
+        Value r = found ? *found : args[1];
+        val_incref(&r);
+        return r;
+    }
     if (obj->type == VAL_MAP) {
         SansMap *m = obj->as.map;
         if (IS("कुञ्जिकाः") || IS("मूल्यानि")) {
@@ -459,7 +540,8 @@ static Value prop_get(VM *vm, Value *obj, const char *prop, Value *args, int arg
             if (l->count) {
                 ValType t = l->items[0].type;
                 for (size_t i = 0; i < l->count; i++)
-                    if ((t != VAL_INT && t != VAL_STR) || l->items[i].type != t) type_error1(prop, &l->items[i]);
+                    if ((t != VAL_INT && t != VAL_DEC && t != VAL_STR) || l->items[i].type != t)
+                        type_error1(prop, &l->items[i]);
             }
             SansList *r = sans_list_new();
             for (size_t i = 0; i < l->count; i++) sans_list_append(r, l->items[i]);
@@ -593,6 +675,7 @@ int vm_run(VM *vm) {
         }
 
         case OP_PUSH_SMALL: PUSH(val_int((int8_t)READ_BYTE())); break;
+        case OP_PUSH_DEC:   PUSH(val_dec(strtod(mod->strings[READ_U16()], NULL))); break;
         case OP_PUSH_TRUE:  PUSH(val_bool(true));  break;
         case OP_PUSH_FALSE: PUSH(val_bool(false)); break;
         case OP_PUSH_NONE:  PUSH(val_none());      break;
@@ -619,6 +702,8 @@ int vm_run(VM *vm) {
                 val_decref(&a); val_decref(&b);
                 PUSH(val_str(buf.data, buf.len));
                 free(buf.data);
+            } else if (a.type == VAL_DEC && b.type == VAL_DEC) {
+                PUSH(val_dec(checked_dec(a.as.d + b.as.d)));
             } else {
                 int64_t r;
                 if (a.type != VAL_INT || b.type != VAL_INT) type_error2("+", &a, &b);
@@ -632,6 +717,13 @@ int vm_run(VM *vm) {
             static const char *names[] = {"-", "*", "/", "%"};
             const char *name = names[op - OP_SUB];
             Value b = POP(), a = POP();
+            if (a.type == VAL_DEC && b.type == VAL_DEC) {
+                double x = a.as.d, y = b.as.d;
+                if ((op == OP_DIV || op == OP_MOD) && y == 0) die("division by zero");
+                PUSH(val_dec(checked_dec(op == OP_SUB ? x - y : op == OP_MUL ? x * y
+                                         : op == OP_DIV ? x / y : fmod(x, y))));
+                break;
+            }
             if (a.type != VAL_INT || b.type != VAL_INT) type_error2(name, &a, &b);
             int64_t x = a.as.i, y = b.as.i, r = 0;
             int overflow = 0;
@@ -649,6 +741,7 @@ int vm_run(VM *vm) {
 
         case OP_NEG: {
             Value a = POP();
+            if (a.type == VAL_DEC) { PUSH(val_dec(-a.as.d)); break; }
             int64_t x = need_int("-", &a);
             if (x == INT64_MIN) die("integer overflow");
             PUSH(val_int(-x));
@@ -697,7 +790,11 @@ int vm_run(VM *vm) {
         case OP_LOAD_GLOBAL: {
             uint16_t g = READ_U16();
             Value v = vm->globals[g];
-            if (v.type == VAL_NONE) die("'%s' is used before it is set", mod->strings[mod->global_names[g]]);
+            if (v.type == VAL_NONE) {
+                /* a module's names are stored as "<module>·<name>": name only the part written */
+                const char *name = mod->strings[mod->global_names[g]], *dot = strstr(name, "·");
+                die("'%s' is used before it is set", dot && dot != name ? dot + strlen("·") : name);
+            }
             val_incref(&v);
             PUSH(v);
             break;
@@ -727,6 +824,22 @@ int vm_run(VM *vm) {
                 die("invalid bytecode");
             vm->handler_count--;
             break;
+
+        case OP_ERR_LOC: PUSH(val_int(vm->throw_loc)); break;
+
+        case OP_RETHROW: {
+            Value loc = POP(), v = POP();
+            int at = loc.type == VAL_INT && loc.as.i > 0 && loc.as.i <= (int64_t)mod->line_count ? (int)loc.as.i : 0;
+            if (catching()) throw_value(v, at);
+            Value s = value_to_str(vm, &v);
+            fflush(stdout);
+            fputs("error: ", stderr);
+            print_loc(at);
+            fputs(s.as.str->data, stderr);
+            fputc('\n', stderr);
+            if (vm->abort_jmp) longjmp(*vm->abort_jmp, 1);
+            exit(1);
+        }
 
         case OP_JMP_IF_FALSE: case OP_JMP_IF_TRUE: {
             int32_t off = READ_I32();
@@ -1099,7 +1212,7 @@ int vm_run(VM *vm) {
 
         case OP_ERROR: {
             Value v = POP();
-            if (catching()) throw_value(v);
+            if (catching()) throw_value(v, 0);
             /* a program's own error message is printed as given, with no location */
             Value s = value_to_str(vm, &v);
             fail_uncaught(s.as.str->data, 0);
@@ -1173,6 +1286,33 @@ int vm_run(VM *vm) {
         }
 
         case OP_DEVA_DIGITS: vm->deva_digits = 1; break;
+
+        case OP_TIMES:
+            if (vm->sp <= 0) die("invalid bytecode");
+            if (vm->stack[vm->sp - 1].type != VAL_INT) die("'वारम्' needs int, got %s", EN(vm->stack[vm->sp - 1]));
+            break;
+
+        case OP_TO_DEC: {
+            Value v = POP();
+            double r = 0;
+            if (v.type == VAL_DEC) r = v.as.d;
+            else if (v.type == VAL_INT) r = (double)v.as.i;
+            else if (v.type == VAL_STR) {
+                if (!parse_decimal(v.as.str, &r)) die("'%s' is not a decimal", v.as.str->data);
+            } else type_error1("दशमलव", &v);
+            val_decref(&v);
+            PUSH(val_dec(r));
+            break;
+        }
+
+        case OP_TO_WHOLE: {
+            Value v = POP();
+            if (v.type == VAL_INT) { PUSH(v); break; }
+            if (v.type != VAL_DEC) type_error1("पूर्णम्", &v);
+            if (!(v.as.d >= -9223372036854775808.0 && v.as.d < 9223372036854775808.0)) die("integer overflow");
+            PUSH(val_int((int64_t)v.as.d));
+            break;
+        }
 
         case OP_HALT:
             fflush(stdout);

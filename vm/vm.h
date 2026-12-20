@@ -38,6 +38,7 @@ typedef struct {
     int deva_digits;    /* print integers with Devanagari digits */
     Handler handlers[HANDLERS_MAX];
     int handler_count;
+    int throw_loc;       /* where the error last thrown began (see current_loc in vm.c) */
     jmp_buf *catch_jmp;  /* inside vm_run: where a caught error resumes */
     jmp_buf *abort_jmp;  /* set by an embedder: an uncaught error jumps here instead of exit(1) */
 } VM;

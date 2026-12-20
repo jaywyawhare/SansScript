@@ -11,6 +11,7 @@ typedef enum {
     OP_PUSH_NONE     = 0x06,
     OP_POP           = 0x07,
     OP_DUP           = 0x08,
+    OP_PUSH_DEC      = 0x09,  /* u16 string index of the decimal's digits */
 
     OP_ADD           = 0x10,
     OP_SUB           = 0x11,
@@ -38,6 +39,8 @@ typedef enum {
     OP_LOOP          = 0x43,
     OP_TRY_BEGIN     = 0x44,  /* i32 offset of the विफले handler */
     OP_TRY_END       = 0x45,
+    OP_RETHROW       = 0x46,  /* pops location, error value: throws it again from where it began */
+    OP_ERR_LOC       = 0x47,  /* pushes where the error just caught was thrown */
 
     OP_CALL          = 0x50,
     OP_RETURN        = 0x51,
@@ -78,6 +81,9 @@ typedef enum {
     OP_VERB_FORM     = 0x8A,
     OP_SAMASA        = 0x8B,
     OP_DEVA_DIGITS   = 0x8C,
+    OP_TIMES         = 0x8D,  /* वारम्: checks the count is an int */
+    OP_TO_DEC        = 0x8E,
+    OP_TO_WHOLE      = 0x8F,
 
     OP_HALT          = 0xFF,
 } Opcode;

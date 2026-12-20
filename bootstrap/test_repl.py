@@ -44,7 +44,21 @@ class SessionTest(unittest.TestCase):
     def test_imports_from_the_standard_library(self):
         s = Session()
         self.feed(s, '"गणित.sans" आनीयताम् ।')
-        self.assertEqual(self.feed(s, 'घातः(२, १०)'), '1024\n')
+        self.assertEqual(self.feed(s, 'गणित स्य घातः(२, १०)'), '1024\n')
+
+    def test_constants_stay_constant(self):
+        s = Session()
+        self.feed(s, 'नित्य सीमा १० भवतु ।')
+        with self.assertRaises(StaticError) as cm:
+            self.feed(s, 'सीमा ← ११ ।')
+        self.assertIn("cannot assign to constant 'सीमा'", str(cm.exception))
+        self.assertEqual(self.feed(s, '"सीमा {सीमा}, आधा {दशमलव(सीमा) / २.०}"'), 'सीमा 10, आधा 5.0\n')
+
+    def test_a_module_stays_reachable_by_name(self):
+        s = Session()
+        self.feed(s, '"सूची" आनीयताम् ।')
+        self.feed(s, 'मान य सूची स्य योगः([१, २]) भवतु ।')
+        self.assertEqual(self.feed(s, 'य + सूची स्य योगः([३])'), '6\n')
 
 
 if __name__ == '__main__':

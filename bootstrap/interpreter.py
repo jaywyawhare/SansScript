@@ -3,9 +3,12 @@
 import sys
 from ast_nodes import *
 from resolver import resolve
+import math
+
+from resolver import split_storage
 from sans_builtins import (BUILTINS, INT_MIN, Output, SansError, SansFunction, SansList, SansMap,
-                           arity_error, checked, kind, format_value, is_int, need_index, prop_get,
-                           range_error, type_error1, type_error2, values_equal)
+                           arity_error, checked, checked_dec, kind, format_value, is_dec, is_int,
+                           need_index, prop_get, range_error, type_error1, type_error2, values_equal)
 
 FRAMES_MAX = 1024   # same call-depth limit as the VM, counting the main program
 
@@ -188,16 +191,30 @@ class Interpreter:
 
         elif isinstance(stmt, TryStmt):
             try:
-                self.exec_block(stmt.body.stmts, Environment(env))
-            except SansError as e:
-                handler_env = Environment(env)
-                handler_env.define(stmt.var_name, e.value)
-                self.exec_block(stmt.handler.stmts, handler_env)
+                try:
+                    self.exec_block(stmt.body.stmts, Environment(env))
+                except SansError as e:
+                    if stmt.handler is None:
+                        raise
+                    handler_env = Environment(env)
+                    handler_env.define(stmt.var_name, e.value)
+                    self.exec_block(stmt.handler.stmts, handler_env)
+            except (SansError, ReturnSignal, BreakSignal, ContinueSignal):
+                # सर्वथा runs however the block is left, except by निर्गम्यताम्
+                if stmt.finally_body is not None:
+                    self.exec_block(stmt.finally_body.stmts, Environment(env))
+                raise
+            if stmt.finally_body is not None:
+                self.exec_block(stmt.finally_body.stmts, Environment(env))
+
+        elif isinstance(stmt, TestBlock):
+            pass   # run only by `sans परीक्षा`
 
         elif isinstance(stmt, FuncDef):
             params = [p.binding for p in stmt.params]
             if env is self.global_env:
-                env.define(stmt.name, SansFunction(stmt.name, params, stmt.body, env))
+                display = split_storage(stmt.name)[1]
+                env.define(stmt.name, SansFunction(display, params, stmt.body, env))
             else:
                 # Nested functions capture the values visible here, read-only.
                 snapshot = Environment(self.global_env)
@@ -216,7 +233,7 @@ class Interpreter:
             self.eval(stmt.expr, env)
 
     def eval(self, expr, env):
-        if isinstance(expr, (IntLit, StrLit, BoolLit)):
+        if isinstance(expr, (IntLit, StrLit, BoolLit, DecLit)):
             return expr.value
 
         if isinstance(expr, Ident):
@@ -239,6 +256,8 @@ class Interpreter:
             val = self.eval(expr.operand, env)
             if expr.op == 'न':
                 return not truthy(val)
+            if is_dec(val):
+                return -val
             if not is_int(val):
                 raise type_error1('-', val)
             return checked(-val)
@@ -283,11 +302,14 @@ class Interpreter:
         if op == '!=':
             return not values_equal(a, b)
         if op in ('<', '>', '<=', '>='):
-            if not ((is_int(a) and is_int(b)) or (isinstance(a, str) and isinstance(b, str))):
+            if not ((is_int(a) and is_int(b)) or (is_dec(a) and is_dec(b))
+                    or (isinstance(a, str) and isinstance(b, str))):
                 raise type_error2(op, a, b)
             return {'<': a < b, '>': a > b, '<=': a <= b, '>=': a >= b}[op]
         if op == '+' and (isinstance(a, str) or isinstance(b, str)):
             return format_value(a) + format_value(b)
+        if is_dec(a) and is_dec(b):
+            return dec_arith(op, a, b)
         if not (is_int(a) and is_int(b)):
             raise type_error2(op, a, b)
         if op == '+':
@@ -328,6 +350,18 @@ class Interpreter:
         finally:
             self.depth -= 1
         return 0
+
+
+def dec_arith(op, a, b):
+    if op == '+':
+        return checked_dec(a + b)
+    if op == '-':
+        return checked_dec(a - b)
+    if op == '*':
+        return checked_dec(a * b)
+    if b == 0:
+        raise SansError("division by zero")
+    return checked_dec(a / b if op == '/' else math.fmod(a, b))
 
 
 def truthy(val):

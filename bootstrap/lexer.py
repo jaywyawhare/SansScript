@@ -10,6 +10,7 @@ from sans_builtins import located
 class TT(Enum):
     # Literals
     INT = auto()
+    DECIMAL = auto()
     STRING = auto()
     TRUE = auto()
     FALSE = auto()
@@ -38,6 +39,14 @@ class TT(Enum):
     VIBHAJYATAAM = auto()  # विभज्यताम् (split)
     SANCHIKA = auto()      # सञ्चिका (file)
     PATHYATAAM = auto()    # पठ्यताम् (read)
+    NITYA = auto()         # नित्य (constant declaration)
+    ANUSARAM = auto()      # अनुसारम् (match)
+    CHET = auto()          # चेत् (a match case)
+    VAARAM = auto()        # वारम् (repeat N times)
+    APEKSHYATAAM = auto()  # अपेक्ष्यताम् (expect / assert)
+    ANTE = auto()          # अन्ते (run at the end of the block)
+    SARVATHA = auto()      # सर्वथा (finally)
+    PARIKSHA = auto()      # परीक्षा (test block)
     SYA = auto()           # स्य (genitive, "of")
     PRAYATNAH = auto()     # प्रयत्नः (try)
     VIPHALE = auto()       # विफले (on failure)
@@ -130,6 +139,14 @@ KEYWORDS = {
     'विफले': TT.VIPHALE,
     'अपनयतु': TT.APANAYATU,
     'आनीयताम्': TT.ANIYATAAM,
+    'नित्य': TT.NITYA,
+    'अनुसारम्': TT.ANUSARAM,
+    'चेत्': TT.CHET,
+    'वारम्': TT.VAARAM,
+    'अपेक्ष्यताम्': TT.APEKSHYATAAM,
+    'अन्ते': TT.ANTE,
+    'सर्वथा': TT.SARVATHA,
+    'परीक्षा': TT.PARIKSHA,
     # Sanskrit operator words
     'योजितम्': TT.YOJITAM,
     'ऊनितम्': TT.UNITAM,
@@ -164,6 +181,7 @@ VERB_FORM_ALIASES = {
     'पठ्यते': TT.PATHYATAAM,         # present indicative → read
     'अपनयति': TT.APANAYATU,          # present indicative → remove
     'आनीयते': TT.ANIYATAAM,          # present indicative → import
+    'अपेक्ष्यते': TT.APEKSHYATAAM,    # present indicative → expect
 }
 # Merge into KEYWORDS for lookup
 KEYWORDS.update(VERB_FORM_ALIASES)
@@ -224,10 +242,31 @@ def preprocess_sandhi(source: str) -> str:
     return apply_sandhi_to_source(source)
 
 
-def tokenize(source: str) -> List[Token]:
+def _interpolation_end(source, i, line, col):
+    """Index of the } closing the {…} that starts at source[i]; text inside it is skipped."""
+    depth, j = 0, i
+    while j < len(source) and source[j] != '\n':
+        ch = source[j]
+        if ch == '"':
+            j += 1
+            while j < len(source) and source[j] not in '"\n':
+                j += 2 if source[j] == '\\' else 1
+            if j >= len(source) or source[j] != '"':
+                break
+        elif ch == '{':
+            depth += 1
+        elif ch == '}':
+            depth -= 1
+            if depth == 0:
+                return j
+        j += 1
+    raise LexerError("unterminated {…} in text; write \\{ for a brace", line, col)
+
+
+def tokenize(source: str, first_line: int = 1) -> List[Token]:
     tokens: List[Token] = []
     i = 0
-    line = 1
+    line = first_line
     col = 1
 
     while i < len(source):
@@ -321,6 +360,7 @@ def tokenize(source: str) -> List[Token]:
             i += 1
             col += 1
             s = []
+            parts = []     # for "…{expr}…": text pieces and the tokens of each {expr}
             while i < len(source) and source[i] != '"':
                 if source[i] == '\\' and i + 1 < len(source):
                     nxt = source[i + 1]
@@ -328,15 +368,23 @@ def tokenize(source: str) -> List[Token]:
                         s.append('\n')
                     elif nxt == 't':
                         s.append('\t')
-                    elif nxt == '\\':
-                        s.append('\\')
-                    elif nxt == '"':
-                        s.append('"')
+                    elif nxt in '\\"{}':
+                        s.append(nxt)
                     else:
                         s.append('\\')
                         s.append(nxt)
                     i += 2
                     col += 2
+                elif source[i] == '{':
+                    end = _interpolation_end(source, i, line, col)
+                    inner = source[i + 1:end]
+                    if not inner.strip():
+                        raise LexerError("empty {} in text; write \\{ for a brace", line, col)
+                    parts.append(''.join(s))
+                    s = []
+                    parts.append(tokenize(inner, line)[:-1])
+                    col += end + 1 - i
+                    i = end + 1
                 elif source[i] == '\n':
                     raise LexerError("unterminated text", line, start_col)
                 else:
@@ -347,7 +395,24 @@ def tokenize(source: str) -> List[Token]:
                 raise LexerError("unterminated text", line, start_col)
             i += 1  # closing quote
             col += 1
-            tokens.append(Token(TT.STRING, ''.join(s), line, start_col))
+            if not parts:
+                tokens.append(Token(TT.STRING, ''.join(s), line, start_col))
+                continue
+            # "a{x}b" is ("a" + (x) + "b"): + with text on the left writes x as text.
+            parts.append(''.join(s))
+            tokens.append(Token(TT.LPAREN, '(', line, start_col))
+            for k, part in enumerate(parts):
+                if isinstance(part, str):
+                    if part or k == 0:
+                        if k:
+                            tokens.append(Token(TT.PLUS, '+', line, start_col))
+                        tokens.append(Token(TT.STRING, part, line, start_col))
+                else:
+                    tokens.append(Token(TT.PLUS, '+', line, start_col))
+                    tokens.append(Token(TT.LPAREN, '(', line, start_col))
+                    tokens.extend(part)
+                    tokens.append(Token(TT.RPAREN, ')', line, start_col))
+            tokens.append(Token(TT.RPAREN, ')', line, start_col))
             continue
 
         if ch.isascii() and ch.isalnum():
@@ -361,6 +426,17 @@ def tokenize(source: str) -> List[Token]:
                 num.append(str(ord(source[i]) - 0x0966))
                 i += 1
                 col += 1
+            # ३.१४ — a decimal: digits on both sides of the point
+            if (i + 1 < len(source) and source[i] == '.' and '\u0966' <= source[i + 1] <= '\u096F'):
+                num.append('.')
+                i += 1
+                col += 1
+                while i < len(source) and '\u0966' <= source[i] <= '\u096F':
+                    num.append(str(ord(source[i]) - 0x0966))
+                    i += 1
+                    col += 1
+                tokens.append(Token(TT.DECIMAL, ''.join(num), line, start_col))
+                continue
             tokens.append(Token(TT.INT, ''.join(num), line, start_col))
             continue
 

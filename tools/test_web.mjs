@@ -13,8 +13,8 @@ const play = await globalThis.createPlayground(SansVM);
 
 const dir = path.join(root, 'tests/conformance');
 const modules = {};
-for (const name of readdirSync(path.join(dir, 'modules'))) {
-  modules['modules/' + name] = readFileSync(path.join(dir, 'modules', name), 'utf8');
+for (const name of readdirSync(path.join(dir, 'modules'), { recursive: true })) {
+  if (name.endsWith('.sans')) modules['modules/' + name] = readFileSync(path.join(dir, 'modules', name), 'utf8');
 }
 
 function expectedOut(base) {

@@ -3,7 +3,7 @@
 import struct
 from ast_nodes import *
 from bytecode import NO_FILE, Op, FuncInfo, SanbFile
-from resolver import resolve
+from resolver import resolve, split_storage
 
 BUILTIN_OPS = {
     'सञ्चिका_पढ़': Op.FILE_READ, 'सञ्चिका_लिख': Op.FILE_WRITE, 'प्रकार': Op.TYPE_OF,
@@ -11,7 +11,7 @@ BUILTIN_OPS = {
     'तर्काः': Op.ARGV, 'त्रुटि': Op.ERROR, 'वर्ण': Op.STR_CHAR, 'अंकवर्ण': Op.FROMCHARCODE,
     'वर्णाङ्क': Op.CHARCODE, 'पाठ_अभि': Op.TO_STR, 'अभि_पाठ': Op.TO_INT,
     'विभक्ति': Op.VIBHAKTI, 'सन्धि': Op.SANDHI, 'क्रियारूप': Op.VERB_FORM, 'समास': Op.SAMASA,
-    '__split__': Op.SPLIT,
+    '__split__': Op.SPLIT, '__वारम्__': Op.TIMES, 'दशमलव': Op.TO_DEC, 'पूर्णम्': Op.TO_WHOLE,
 }
 
 BINARY_OPS = {
@@ -44,6 +44,7 @@ class FuncState:
         self.scope_depth = 0
         self.loops = []
         self.try_depth = 0    # प्रयत्नः blocks open at this point
+        self.finallies = []   # (सर्वथा body, try_depth outside its प्रयत्नः), innermost last
         self.captures = []  # (name, kind, index): kind is 'local', 'capture' or 'self'
 
     def resolve_local(self, name):
@@ -247,18 +248,29 @@ class Compiler:
 
         elif isinstance(stmt, ReturnStmt):
             self.compile_expr(stmt.value)
+            if self.fs.finallies:
+                # run the open सर्वथा blocks first, keeping the value in a slot meanwhile
+                fs = self.fs
+                slot = self.add_local(' ret')
+                self.run_finallies(0)
+                fs.locals.pop()
+                fs.local_count -= 1
+                self.emit(Op.LOAD_LOCAL)
+                self.emit_u16(slot)
             self.emit(Op.RETURN)
 
         elif isinstance(stmt, BreakStmt):
             loop = self.fs.loops[-1]
+            closed = self.run_finallies(loop.try_depth)
             self.emit_scope_pops(loop.depth)
-            self.emit_try_ends(loop)
+            self.emit_try_ends(loop, closed)
             loop.breaks.append(self.emit_jump(Op.JMP))
 
         elif isinstance(stmt, ContinueStmt):
             loop = self.fs.loops[-1]
+            closed = self.run_finallies(loop.try_depth)
             self.emit_scope_pops(loop.depth)
-            self.emit_try_ends(loop)
+            self.emit_try_ends(loop, closed)
             if loop.start is not None:
                 self.emit_loop(loop.start)
             else:
@@ -288,6 +300,9 @@ class Compiler:
 
         elif isinstance(stmt, FuncDef):
             self.compile_funcdef(stmt)
+
+        elif isinstance(stmt, TestBlock):
+            pass   # run only by `sans परीक्षा`
 
         elif isinstance(stmt, ExprStmt):
             self.compile_expr(stmt.expr)
@@ -367,26 +382,75 @@ class Compiler:
         self.fs.loops.pop()
         self.end_scope()
 
-    def emit_try_ends(self, loop):
-        for _ in range(self.fs.try_depth - loop.try_depth):
+    def emit_try_ends(self, loop, closed=0):
+        for _ in range(self.fs.try_depth - loop.try_depth - closed):
             self.emit(Op.TRY_END)
 
+    def run_finallies(self, try_depth):
+        """Before a jump out of प्रयत्नः blocks opened above try_depth: close them, innermost
+        first, running each one's सर्वथा body on the way."""
+        fs = self.fs
+        saved_depth, saved = fs.try_depth, fs.finallies
+        for body, outside in reversed(saved):
+            if outside < try_depth:
+                break
+            while fs.try_depth > outside:
+                self.emit(Op.TRY_END)
+                fs.try_depth -= 1
+            fs.finallies = [f for f in saved if f[1] < outside]
+            self.compile_block(body.stmts)
+        closed = saved_depth - fs.try_depth
+        fs.try_depth, fs.finallies = saved_depth, saved
+        return closed
+
     def compile_try(self, stmt: TryStmt):
-        handler = self.emit_jump(Op.TRY_BEGIN)
-        self.fs.try_depth += 1
-        self.compile_block(stmt.body.stmts)
-        self.fs.try_depth -= 1
+        fs = self.fs
+        final = stmt.finally_body
+        if final is not None:
+            # प्रयत्नः ॥ A इति । [विफले …] सर्वथा ॥ C इति ।  is
+            #   TRY_BEGIN F; (A with its विफले); TRY_END; C; JMP end
+            #   F: C, then the error is thrown again from where it began.
+            on_error = self.emit_jump(Op.TRY_BEGIN)
+            fs.finallies.append((final, fs.try_depth))
+            fs.try_depth += 1
+        if stmt.handler is None:
+            self.compile_block(stmt.body.stmts)
+        else:
+            handler = self.emit_jump(Op.TRY_BEGIN)
+            fs.try_depth += 1
+            self.compile_block(stmt.body.stmts)
+            fs.try_depth -= 1
+            self.emit(Op.TRY_END)
+            done = self.emit_jump(Op.JMP)
+            self.patch_jump(handler)
+            # The VM unwinds to this statement's stack height and pushes the error value,
+            # which becomes the handler's first local.
+            self.begin_scope()
+            self.add_local(stmt.var_name)
+            for s in stmt.handler.stmts:
+                self.compile_stmt(s)
+            self.end_scope()
+            self.patch_jump(done)
+        if final is None:
+            return
+        fs.try_depth -= 1
+        fs.finallies.pop()
         self.emit(Op.TRY_END)
-        done = self.emit_jump(Op.JMP)
-        self.patch_jump(handler)
-        # The VM unwinds to this statement's stack height and pushes the error value,
-        # which becomes the handler's first local.
+        self.compile_block(final.stmts)
+        end = self.emit_jump(Op.JMP)
+        self.patch_jump(on_error)
         self.begin_scope()
-        self.add_local(stmt.var_name)
-        for s in stmt.handler.stmts:
-            self.compile_stmt(s)
+        err = self.add_local(' err')
+        self.emit(Op.ERR_LOC)
+        loc = self.add_local(' loc')
+        self.compile_block(final.stmts)
+        self.emit(Op.LOAD_LOCAL)
+        self.emit_u16(err)
+        self.emit(Op.LOAD_LOCAL)
+        self.emit_u16(loc)
+        self.emit(Op.RETHROW)
         self.end_scope()
-        self.patch_jump(done)
+        self.patch_jump(end)
 
     def compile_funcdef(self, stmt: FuncDef):
         top_level = self.at_top_level()
@@ -409,7 +473,7 @@ class Compiler:
         self.patch_jump(skip)
 
         self.sanb.functions.append(FuncInfo(
-            name_idx=self.sanb.add_string(stmt.name), arity=len(stmt.params),
+            name_idx=self.sanb.add_string(split_storage(stmt.name)[1]), arity=len(stmt.params),
             locals_count=inner.max_local_count, code_offset=start,
             code_length=end - start))
         fn_idx = len(self.sanb.functions) - 1
@@ -442,6 +506,10 @@ class Compiler:
             else:
                 self.emit(Op.PUSH_INT)
                 self.emit_i64(expr.value)
+
+        elif isinstance(expr, DecLit):
+            self.emit(Op.PUSH_DEC)
+            self.emit_u16(self.sanb.add_string(expr.text))
 
         elif isinstance(expr, StrLit):
             self.emit(Op.PUSH_STR)
