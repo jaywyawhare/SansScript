@@ -19,8 +19,11 @@ jobs:
       - name: Build VM
         run: make -C vm
 
-      - name: Frontend unit tests (lexer/parser/compiler/interpreter)
-        run: python3 -m unittest bootstrap.test_frontend
+      - name: Unit tests (frontend, REPL, formatter)
+        run: python3 -m unittest bootstrap.test_frontend bootstrap.test_repl tools.test_fmt
+
+      - name: Source is formatted
+        run: python3 tools/fmt.py --check examples/*.sans lib/*.sans compiler/*.sans tests/conformance/*.sans tests/conformance/modules/*.sans
 
       - name: Panini engine unit tests
         run: python3 -m unittest discover -s panini -t .
