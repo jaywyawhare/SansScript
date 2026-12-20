@@ -2,30 +2,26 @@
 
 import sys
 from ast_nodes import *
-from sans_builtins import (SansList, builtin_print, prop_get, builtin_split,
-                           builtin_file_read, BUILTINS)
+from resolver import resolve
+from sans_builtins import (BUILTINS, INT_MIN, Output, SansError, SansFunction, SansList,
+                           arity_error, checked, format_value, is_int, need_index, prop_get,
+                           range_error, type_error1, type_error2, type_name, values_equal)
 
-try:
-    from panini_bridge import (
-        validate_params_karaka, format_compound_suggestion,
-        validate_call_frame, PANINI_AVAILABLE
-    )
-except ImportError:
-    PANINI_AVAILABLE = False
-    validate_params_karaka = None
-    format_compound_suggestion = None
-    validate_call_frame = None
+FRAMES_MAX = 1024   # same call-depth limit as the VM, counting the main program
 
 
 class ReturnSignal(Exception):
     def __init__(self, value):
         self.value = value
 
+
 class BreakSignal(Exception):
     pass
 
+
 class ContinueSignal(Exception):
     pass
+
 
 class ExitSignal(Exception):
     def __init__(self, code):
@@ -38,89 +34,75 @@ class Environment:
         self.parent = parent
 
     def get(self, name):
-        if name in self.vars:
-            return self.vars[name]
-        if self.parent:
-            return self.parent.get(name)
-        msg = f"अज्ञात चर: '{name}'"
-        # Samāsa compound analysis diagnostics
-        if format_compound_suggestion:
-            suggestion = format_compound_suggestion(name)
-            if suggestion:
-                msg += f"\n{suggestion}"
-        raise RuntimeError(msg)
+        env = self
+        while env is not None:
+            if name in env.vars:
+                return env.vars[name]
+            env = env.parent
+        raise SansError(f"'{name}' अद्यापि अनिर्धारितम्")
 
     def set(self, name, value):
-        """Set in the scope where the variable exists, or raise."""
-        if name in self.vars:
-            self.vars[name] = value
-            return
-        if self.parent:
-            self.parent.set(name, value)
-            return
-        raise RuntimeError(f"Undefined variable: {name}")
+        env = self
+        while env.parent is not None and name not in env.vars:
+            env = env.parent
+        env.vars[name] = value
 
     def define(self, name, value):
         self.vars[name] = value
 
 
-class SansFunction:
-    def __init__(self, name, params, body, closure_env):
-        self.name = name
-        self.params = params
-        self.body = body
-        self.closure_env = closure_env
-
-    def __repr__(self):
-        return f"<क्रिया {self.name}>"
+def truncdiv(a, b):
+    q = abs(a) // abs(b)
+    return q if (a < 0) == (b < 0) else -q
 
 
 class Interpreter:
     def __init__(self):
         self.global_env = Environment()
-        self.pragmas: list = []
+        self.depth = 1
 
     def run(self, program: Program):
-        self.pragmas = getattr(program, 'pragmas', [])
+        resolve(program)
+        Output.deva_digits = 'देवाङ्काः' in getattr(program, 'pragmas', [])
         try:
-            self.exec_block_stmts(program.stmts, self.global_env)
+            self.exec_block(program.stmts, self.global_env)
         except ExitSignal as e:
+            sys.stdout.flush()
             sys.exit(e.code)
 
-    def exec_block_stmts(self, stmts, env):
+    def exec_block(self, stmts, env):
         for stmt in stmts:
             self.exec_stmt(stmt, env)
 
     def exec_stmt(self, stmt, env):
         if isinstance(stmt, DeclStmt):
-            val = self.eval_expr(stmt.value, env)
-            env.define(stmt.name, val)
+            env.define(stmt.name, self.eval(stmt.value, env))
 
         elif isinstance(stmt, AssignStmt):
-            val = self.eval_expr(stmt.value, env)
+            val = self.eval(stmt.value, env)
             if isinstance(stmt.target, Ident):
                 env.set(stmt.target.name, val)
-            elif isinstance(stmt.target, IndexExpr):
-                obj = self.eval_expr(stmt.target.obj, env)
-                idx = self.eval_expr(stmt.target.index, env)
-                if isinstance(obj, SansList):
-                    obj.elements[idx] = val
-                else:
-                    raise RuntimeError(f"Cannot index-assign to {type(obj).__name__}")
             else:
-                raise RuntimeError("Invalid assignment target")
+                obj = self.eval(stmt.target.obj, env)
+                idx = self.eval(stmt.target.index, env)
+                if not isinstance(obj, SansList):
+                    raise SansError(f"'{type_name(obj)}' इत्यस्य सूचकाङ्कनं न शक्यम्")
+                i = need_index(idx)
+                if not 0 <= i < len(obj.elements):
+                    raise range_error(i)
+                obj.elements[i] = val
 
         elif isinstance(stmt, PrintStmt):
-            val = self.eval_expr(stmt.value, env)
-            builtin_print(val)
+            print(format_value(self.eval(stmt.value, env)))
 
         elif isinstance(stmt, ExitStmt):
-            val = self.eval_expr(stmt.value, env)
-            raise ExitSignal(int(val))
+            val = self.eval(stmt.value, env)
+            if not is_int(val):
+                raise type_error1('निर्गम्यताम्', val)
+            raise ExitSignal(val & 0xFF)
 
         elif isinstance(stmt, ReturnStmt):
-            val = self.eval_expr(stmt.value, env)
-            raise ReturnSignal(val)
+            raise ReturnSignal(self.eval(stmt.value, env))
 
         elif isinstance(stmt, BreakStmt):
             raise BreakSignal()
@@ -129,202 +111,193 @@ class Interpreter:
             raise ContinueSignal()
 
         elif isinstance(stmt, AppendStmt):
-            lst = self.eval_expr(stmt.lst, env)
-            val = self.eval_expr(stmt.value, env)
+            lst = self.eval(stmt.lst, env)
+            val = self.eval(stmt.value, env)
             if not isinstance(lst, SansList):
-                raise RuntimeError("योजयतु requires a list")
+                raise SansError("'योजयतु' सूचीम् अपेक्षते")
             lst.elements.append(val)
 
         elif isinstance(stmt, IfStmt):
-            cond = self.eval_expr(stmt.condition, env)
-            if self._truthy(cond):
-                self.exec_block_stmts(stmt.body.stmts, Environment(env))
-            else:
-                done = False
-                for econd, ebody in stmt.elif_clauses:
-                    if self._truthy(self.eval_expr(econd, env)):
-                        self.exec_block_stmts(ebody.stmts, Environment(env))
-                        done = True
-                        break
-                if not done and stmt.else_body:
-                    self.exec_block_stmts(stmt.else_body.stmts, Environment(env))
+            for cond, body in [(stmt.condition, stmt.body)] + list(stmt.elif_clauses):
+                if truthy(self.eval(cond, env)):
+                    self.exec_block(body.stmts, Environment(env))
+                    return
+            if stmt.else_body:
+                self.exec_block(stmt.else_body.stmts, Environment(env))
 
         elif isinstance(stmt, WhileStmt):
-            while self._truthy(self.eval_expr(stmt.condition, env)):
+            while truthy(self.eval(stmt.condition, env)):
                 try:
-                    self.exec_block_stmts(stmt.body.stmts, Environment(env))
+                    self.exec_block(stmt.body.stmts, Environment(env))
                 except BreakSignal:
                     break
                 except ContinueSignal:
                     continue
 
         elif isinstance(stmt, ForEachStmt):
-            iterable = self.eval_expr(stmt.iterable, env)
-            if isinstance(iterable, SansList):
-                items = iterable.elements
-            elif isinstance(iterable, str):
-                items = list(iterable)
-            elif isinstance(iterable, int):
-                items = list(range(iterable))
-            else:
-                raise RuntimeError(f"Cannot iterate over {type(iterable).__name__}")
-            for item in items:
+            iterable = self.eval(stmt.iterable, env)
+            i = 0
+            while i < iter_len(iterable):
+                if isinstance(iterable, SansList):
+                    item = iterable.elements[i]
+                elif isinstance(iterable, str):
+                    item = iterable[i]
+                else:
+                    item = i
                 loop_env = Environment(env)
                 loop_env.define(stmt.var_name, item)
                 try:
-                    self.exec_block_stmts(stmt.body.stmts, loop_env)
+                    self.exec_block(stmt.body.stmts, loop_env)
                 except BreakSignal:
                     break
                 except ContinueSignal:
-                    continue
+                    pass
+                i += 1
 
         elif isinstance(stmt, FuncDef):
-            # Validate kāraka-vibhakti consistency
-            if validate_params_karaka and PANINI_AVAILABLE:
-                if stmt.params:
-                    warnings = validate_params_karaka(stmt.params)
-                    is_strict = 'strict' in self.pragmas
-                    for w in warnings:
-                        if is_strict:
-                            raise RuntimeError(w)
-                        else:
-                            print(f"चेतावनी: {w}", file=sys.stderr)
-            # Valency frame validation (Phase 5)
-            if validate_call_frame and PANINI_AVAILABLE and 'strict' in self.pragmas:
-                if stmt.params:
-                    valency_warnings = validate_call_frame(stmt.name, stmt.params)
-                    for w in valency_warnings:
-                        print(f"वैधता चेतावनी: {w}", file=sys.stderr)
-            param_names = [p.stem for p in stmt.params]
-            fn = SansFunction(stmt.name, param_names, stmt.body, env)
-            env.define(stmt.name, fn)
+            params = [p.binding for p in stmt.params]
+            if env is self.global_env:
+                env.define(stmt.name, SansFunction(stmt.name, params, stmt.body, env))
+            else:
+                # Nested functions capture the values visible here, read-only.
+                snapshot = Environment(self.global_env)
+                chain = []
+                e = env
+                while e is not self.global_env:
+                    chain.append(e)
+                    e = e.parent
+                for e in reversed(chain):
+                    snapshot.vars.update(e.vars)
+                fn = SansFunction(stmt.name, params, stmt.body, snapshot)
+                snapshot.define(stmt.name, fn)
+                env.define(stmt.name, fn)
 
         elif isinstance(stmt, ExprStmt):
-            self.eval_expr(stmt.expr, env)
+            self.eval(stmt.expr, env)
 
-        else:
-            raise RuntimeError(f"Unknown statement type: {type(stmt).__name__}")
-
-    def eval_expr(self, expr, env):
-        if isinstance(expr, IntLit):
-            return expr.value
-
-        if isinstance(expr, StrLit):
-            return expr.value
-
-        if isinstance(expr, BoolLit):
+    def eval(self, expr, env):
+        if isinstance(expr, (IntLit, StrLit, BoolLit)):
             return expr.value
 
         if isinstance(expr, Ident):
             return env.get(expr.name)
 
         if isinstance(expr, ListExpr):
-            return SansList([self.eval_expr(e, env) for e in expr.elements])
+            return SansList([self.eval(e, env) for e in expr.elements])
 
         if isinstance(expr, BinOp):
-            return self._eval_binop(expr, env)
+            return self.eval_binop(expr, env)
 
         if isinstance(expr, UnaryOp):
-            val = self.eval_expr(expr.operand, env)
-            if expr.op == '-':
-                return -val
+            val = self.eval(expr.operand, env)
             if expr.op == 'न':
-                return not self._truthy(val)
-            raise RuntimeError(f"Unknown unary op: {expr.op}")
+                return not truthy(val)
+            if not is_int(val):
+                raise type_error1('-', val)
+            return checked(-val)
 
         if isinstance(expr, CallExpr):
-            return self._eval_call(expr, env)
+            return self.eval_call(expr, env)
 
         if isinstance(expr, IndexExpr):
-            obj = self.eval_expr(expr.obj, env)
-            idx = self.eval_expr(expr.index, env)
-            if isinstance(obj, SansList):
-                return obj.elements[idx]
-            if isinstance(obj, str):
-                return obj[idx]
-            raise RuntimeError(f"Cannot index {type(obj).__name__}")
+            obj = self.eval(expr.obj, env)
+            idx = self.eval(expr.index, env)
+            if not isinstance(obj, (SansList, str)):
+                raise SansError(f"'{type_name(obj)}' इत्यस्य सूचकाङ्कनं न शक्यम्")
+            i = need_index(idx)
+            items = obj.elements if isinstance(obj, SansList) else obj
+            if not 0 <= i < len(items):
+                raise range_error(i)
+            return items[i]
 
         if isinstance(expr, PropExpr):
-            obj = self.eval_expr(expr.obj, env)
-            args = [self.eval_expr(a, env) for a in expr.args] if expr.args is not None else None
+            obj = self.eval(expr.obj, env)
+            args = [self.eval(a, env) for a in expr.args or []]
             return prop_get(obj, expr.prop, args)
 
         if isinstance(expr, FileReadExpr):
-            path = self.eval_expr(expr.path, env)
-            return builtin_file_read(path)
+            return BUILTINS['सञ्चिका_पढ़'](self.eval(expr.path, env))
 
-        raise RuntimeError(f"Unknown expression type: {type(expr).__name__}")
+        raise SansError(f"Unknown expression type: {type(expr).__name__}")
 
-    def _eval_binop(self, expr: BinOp, env):
-        # Short-circuit for logical ops
-        if expr.op == 'च':
-            left = self.eval_expr(expr.left, env)
-            if not self._truthy(left):
-                return left
-            return self.eval_expr(expr.right, env)
-        if expr.op == 'वा':
-            left = self.eval_expr(expr.left, env)
-            if self._truthy(left):
-                return left
-            return self.eval_expr(expr.right, env)
-
-        left = self.eval_expr(expr.left, env)
-        right = self.eval_expr(expr.right, env)
-
+    def eval_binop(self, expr: BinOp, env):
         op = expr.op
+        if op == 'च':
+            return truthy(self.eval(expr.left, env)) and truthy(self.eval(expr.right, env))
+        if op == 'वा':
+            return truthy(self.eval(expr.left, env)) or truthy(self.eval(expr.right, env))
+
+        a = self.eval(expr.left, env)
+        b = self.eval(expr.right, env)
+        if op == '==':
+            return values_equal(a, b)
+        if op == '!=':
+            return not values_equal(a, b)
+        if op in ('<', '>', '<=', '>='):
+            if not ((is_int(a) and is_int(b)) or (isinstance(a, str) and isinstance(b, str))):
+                raise type_error2(op, a, b)
+            return {'<': a < b, '>': a > b, '<=': a <= b, '>=': a >= b}[op]
+        if op == '+' and (isinstance(a, str) or isinstance(b, str)):
+            return format_value(a) + format_value(b)
+        if not (is_int(a) and is_int(b)):
+            raise type_error2(op, a, b)
         if op == '+':
-            if isinstance(left, str) or isinstance(right, str):
-                return str(left) + str(right)
-            return left + right
-        if op == '-': return left - right
-        if op == '*': return left * right
-        if op == '/': return left // right if isinstance(left, int) and isinstance(right, int) else left / right
-        if op == '%': return left % right
-        if op == '==': return left == right
-        if op == '!=': return left != right
-        if op == '<': return left < right
-        if op == '>': return left > right
-        if op == '<=': return left <= right
-        if op == '>=': return left >= right
+            return checked(a + b)
+        if op == '-':
+            return checked(a - b)
+        if op == '*':
+            return checked(a * b)
+        if b == 0:
+            raise SansError("शून्येन भागः")
+        if a == INT_MIN and b == -1:
+            if op == '/':
+                raise SansError("पूर्णाङ्क-सीमा अतिक्रान्ता")
+            return 0
+        q = truncdiv(a, b)
+        return q if op == '/' else a - b * q
 
-        raise RuntimeError(f"Unknown operator: {op}")
-
-    def _eval_call(self, expr: CallExpr, env):
-        # Check for built-in __split__
-        if isinstance(expr.func, Ident) and expr.func.name == '__split__':
-            args = [self.eval_expr(a, env) for a in expr.args]
-            return builtin_split(*args)
-
-        # Built-in functions by name
+    def eval_call(self, expr: CallExpr, env):
+        args = [self.eval(a, env) for a in expr.args]
         if isinstance(expr.func, Ident) and expr.func.name in BUILTINS:
-            args = [self.eval_expr(a, env) for a in expr.args]
             return BUILTINS[expr.func.name](*args)
 
-        func = self.eval_expr(expr.func, env)
-        args = [self.eval_expr(a, env) for a in expr.args]
+        func = self.eval(expr.func, env)
+        if not isinstance(func, SansFunction):
+            raise SansError(f"'{type_name(func)}' आह्वातुं न शक्यते")
+        if len(args) != len(func.params):
+            raise arity_error(func.name, len(func.params), len(args))
+        if self.depth >= FRAMES_MAX:
+            raise SansError("आह्वान-सीमा अतिक्रान्ता")
+        call_env = Environment(func.env)
+        for name, val in zip(func.params, args):
+            call_env.define(name, val)
+        self.depth += 1
+        try:
+            self.exec_block(func.body.stmts, call_env)
+        except ReturnSignal as r:
+            return r.value
+        finally:
+            self.depth -= 1
+        return 0
 
-        if isinstance(func, SansFunction):
-            if len(args) != len(func.params):
-                raise RuntimeError(
-                    f"{func.name}: expected {len(func.params)} args, got {len(args)}")
-            call_env = Environment(func.closure_env)
-            for name, val in zip(func.params, args):
-                call_env.define(name, val)
-            try:
-                self.exec_block_stmts(func.body.stmts, call_env)
-            except ReturnSignal as r:
-                return r.value
-            return 0  # default return value
-        else:
-            raise RuntimeError(f"Not callable: {func!r}")
 
-    def _truthy(self, val):
-        if isinstance(val, bool):
-            return val
-        if isinstance(val, int):
-            return val != 0
-        if isinstance(val, str):
-            return len(val) > 0
-        if isinstance(val, SansList):
-            return len(val.elements) > 0
-        return val is not None
+def truthy(val):
+    if isinstance(val, bool):
+        return val
+    if isinstance(val, int):
+        return val != 0
+    if isinstance(val, str):
+        return val != ''
+    if isinstance(val, SansList):
+        return bool(val.elements)
+    return val is not None
+
+
+def iter_len(v):
+    if isinstance(v, SansList):
+        return len(v.elements)
+    if isinstance(v, str):
+        return len(v)
+    if is_int(v):
+        return max(v, 0)
+    raise SansError(f"'{type_name(v)}' इत्यस्य पुनरावृत्तिः न शक्या")

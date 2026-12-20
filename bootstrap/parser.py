@@ -4,16 +4,24 @@ from typing import List, Optional, Tuple
 from lexer import Token, TT, LexerError
 from ast_nodes import *
 
-try:
-    from panini_bridge import extract_vibhakti
-except ImportError:
-    extract_vibhakti = None
+from sans_builtins import split_vibhakti
+
+KARAKA_VIBHAKTI = {
+    'कर्तृ': 'प्रथमा', 'कर्म': 'द्वितीया', 'करण': 'तृतीया', 'सम्प्रदान': 'चतुर्थी',
+    'अपादान': 'पञ्चमी', 'सम्बन्ध': 'षष्ठी', 'अधिकरण': 'सप्तमी',
+}
+
+# Verb frames checked under #!strict: a function named after a root must declare these kārakas.
+VALENCY = {
+    'पठ्': ['कर्म'], 'दा': ['कर्म', 'सम्प्रदान'], 'कृ': ['कर्म'], 'वद्': ['कर्म'], 'दृश्': ['कर्म'],
+    'श्रु': ['कर्म'], 'मुद्र्': ['कर्म'], 'युज्': ['कर्म'], 'भज्': ['कर्म'], 'लिख्': ['कर्म'],
+    'नी': ['कर्म'], 'ज्ञा': ['कर्म'],
+}
 
 
 class ParseError(Exception):
     def __init__(self, msg, token=None):
-        loc = f"L{token.line}:{token.col}" if token else "?"
-        super().__init__(f"{loc}: {msg}")
+        super().__init__(f"पङ्क्ति {token.line if token else '?'}: {msg}")
         self.token = token
 
 
@@ -21,6 +29,7 @@ class Parser:
     def __init__(self, tokens: List[Token]):
         self.tokens = tokens
         self.pos = 0
+        self.strict = False
 
     def peek(self) -> Token:
         return self.tokens[self.pos]
@@ -49,13 +58,11 @@ class Parser:
     def parse(self) -> Program:
         pragmas = []
         # Collect leading pragmas
-        while self.at(TT.PRAGMA):
-            pragmas.append(self.advance().value)
         stmts = []
         while not self.at(TT.EOF):
-            # Pragmas can also appear mid-file
             if self.at(TT.PRAGMA):
                 pragmas.append(self.advance().value)
+                self.strict = self.strict or pragmas[-1] == 'strict'
                 continue
             stmts.append(self.parse_stmt())
         return Program(stmts=stmts, pragmas=pragmas, line=1)
@@ -162,6 +169,12 @@ class Parser:
             while self.match(TT.COMMA):
                 params.append(self.parse_param())
         self.expect(TT.RPAREN)
+        if self.strict:
+            declared = {p.karaka for p in params}
+            if declared - {''}:
+                for need in VALENCY.get(name_tok.value, []):
+                    if need not in declared:
+                        raise ParseError(f"'{name_tok.value}' क्रियायै '{need}' कारकः आवश्यकः", name_tok)
         self.expect(TT.DOUBLE_DANDA)
         body = self.parse_block()
         self.expect(TT.ITI)
@@ -176,22 +189,16 @@ class Parser:
         """
         name_tok = self.expect(TT.IDENT, "Expected parameter name")
         name = name_tok.value
-
-        # Extract vibhakti from the identifier
-        stem = name
-        vibhakti = ''
-        if extract_vibhakti is not None:
-            result = extract_vibhakti(name)
-            stem = result.stem or name
-            vibhakti = result.vibhakti
-
-        # Check for @karaka annotation
+        stem, vibhakti = split_vibhakti(name)
         karaka = ''
-        if self.at(TT.AT):
-            self.advance()
+        if self.match(TT.AT):
             karaka_tok = self.expect(TT.IDENT, "Expected kāraka name after @")
             karaka = karaka_tok.value
-
+            if karaka not in KARAKA_VIBHAKTI:
+                raise ParseError(f"अज्ञातः कारकः '{karaka}'", karaka_tok)
+            if vibhakti and vibhakti != KARAKA_VIBHAKTI[karaka]:
+                raise ParseError(f"'{name}' इत्यस्य '{karaka}' कारकाय {KARAKA_VIBHAKTI[karaka]} "
+                                 f"विभक्तिः अपेक्षिता, {vibhakti} प्राप्ता", karaka_tok)
         return Param(name=name, stem=stem, vibhakti=vibhakti,
                      karaka=karaka, line=name_tok.line)
 
@@ -359,15 +366,14 @@ class Parser:
         expr = self.parse_primary()
         while True:
             if self.at(TT.LPAREN):
-                # Function call
                 self.advance()
-                args = []
+                args, karakas = [], []
                 if not self.at(TT.RPAREN):
-                    args.append(self.parse_expr())
+                    self.parse_call_arg(args, karakas)
                     while self.match(TT.COMMA):
-                        args.append(self.parse_expr())
+                        self.parse_call_arg(args, karakas)
                 self.expect(TT.RPAREN)
-                expr = CallExpr(func=expr, args=args, line=expr.line)
+                expr = CallExpr(func=expr, args=args, karakas=karakas, line=expr.line)
             elif self.at(TT.LBRACKET):
                 # Index access
                 self.advance()
@@ -391,6 +397,14 @@ class Parser:
             else:
                 break
         return expr
+
+    def parse_call_arg(self, args, karakas):
+        """<expr> or <expr>@<kāraka>: the label names the parameter role it fills."""
+        args.append(self.parse_expr())
+        karaka = ''
+        if self.match(TT.AT):
+            karaka = self.expect(TT.IDENT, "Expected kāraka name after @").value
+        karakas.append(karaka)
 
     def parse_primary(self):
         tok = self.peek()

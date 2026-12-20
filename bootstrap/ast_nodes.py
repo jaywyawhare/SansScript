@@ -42,6 +42,7 @@ class UnaryOp(Node):
 class CallExpr(Node):
     func: Any = None
     args: List[Any] = field(default_factory=list)
+    karakas: List[str] = field(default_factory=list)  # per-argument @kāraka label, '' if none
 
 @dataclass
 class IndexExpr(Node):
@@ -140,6 +141,11 @@ class Param(Node):
     stem: str = ''       # stripped: "सूची"
     vibhakti: str = ''   # "प्रथमा" (detected from suffix)
     karaka: str = ''     # "कर्तृ" (from @annotation)
+
+    @property
+    def binding(self) -> str:
+        """Name the body sees: the stem when a kāraka is declared, else the word as written."""
+        return self.stem if self.karaka else self.name
 
 
 @dataclass

@@ -1,232 +1,159 @@
-"""SansScript built-in functions and property dispatch."""
+"""SansScript runtime values, built-in functions and properties for the interpreter.
 
-
-class SansList:
-    """Runtime list wrapper."""
-    def __init__(self, elements=None):
-        self.elements = list(elements) if elements else []
-
-    def __repr__(self):
-        return f"[{', '.join(repr(e) for e in self.elements)}]"
-
-    def __len__(self):
-        return len(self.elements)
-
-    def __iter__(self):
-        return iter(self.elements)
-
-
-def builtin_print(value):
-    if isinstance(value, bool):
-        print("सत्य" if value else "असत्य")
-    elif isinstance(value, SansList):
-        print(format_value(value))
-    else:
-        print(value)
-
-
-def format_value(value):
-    if isinstance(value, bool):
-        return "सत्य" if value else "असत्य"
-    if isinstance(value, SansList):
-        inner = ', '.join(format_value(e) for e in value.elements)
-        return f"[{inner}]"
-    return str(value)
-
-
-# ── Property dispatch for स्य ──
-
-PROP_DISPATCH = {}
-
-
-def _str_props():
-    return {
-        'दीर्घता': lambda s: len(s),
-        'उपपाठः': lambda s, start, end: s[start:end],
-        'अन्वेषय': lambda s, sub: s.find(sub),
-        'वर्णाङ्कः': lambda s: ord(s[0]) if s else 0,
-        'पाठरूपम्': lambda s: s,  # already a string
-    }
-
-
-def _int_props():
-    return {
-        'पाठरूपम्': lambda n: str(n),
-    }
-
-
-def _list_props():
-    return {
-        'दीर्घता': lambda lst: len(lst.elements),
-    }
-
-
-def prop_get(obj, prop_name, args=None):
-    """Dispatch property access: obj स्य prop or obj स्य prop(args)."""
-    if isinstance(obj, str):
-        props = _str_props()
-    elif isinstance(obj, int) and not isinstance(obj, bool):
-        props = _int_props()
-    elif isinstance(obj, SansList):
-        props = _list_props()
-    else:
-        raise RuntimeError(f"Cannot access property '{prop_name}' on {type(obj).__name__}")
-
-    if prop_name not in props:
-        raise RuntimeError(f"Unknown property '{prop_name}' for {type(obj).__name__}")
-
-    fn = props[prop_name]
-    if args is not None:
-        return fn(obj, *args)
-    return fn(obj)
-
-
-def builtin_split(string, delimiter):
-    parts = string.split(delimiter)
-    return SansList(parts)
-
-
-def builtin_file_read(path):
-    with open(path, 'r', encoding='utf-8') as f:
-        return f.read()
-
-
-def builtin_int_to_str(n):
-    return str(n)
-
-
-def builtin_str_to_int(s):
-    return int(s)
-
-
-def builtin_charcode(s):
-    return ord(s[0]) if s else 0
-
-
-def builtin_fromcharcode(n):
-    return chr(n)
-
-
-# ── New builtins for self-hosting compiler ──
+Every rule here has a twin in the C VM (vm/vm.c, vm/panini.c); the conformance
+suite runs both and compares their output and error messages.
+"""
 
 import sys
 
-def _builtin_file_write(path, data):
-    """Write string data to file. If data is a list of ints, write as raw bytes."""
-    if isinstance(data, SansList):
-        with open(path, 'wb') as f:
-            f.write(bytes(int(x) & 0xFF for x in data.elements))
-    else:
-        with open(path, 'w', encoding='utf-8') as f:
-            f.write(str(data))
-    return 0
+from panini_bridge import forward_sandhi
+
+INT_MIN, INT_MAX = -(1 << 63), (1 << 63) - 1
 
 
-def _builtin_fromcharcode(n):
-    """Build single-character string from Unicode codepoint."""
-    return chr(int(n))
+class SansError(Exception):
+    """A runtime error, reported as 'त्रुटि: <message>'."""
 
 
-def _builtin_charcode(s):
-    """Get Unicode codepoint of first character."""
-    return ord(s[0]) if s else 0
+class SansList:
+    def __init__(self, elements=None):
+        self.elements = list(elements) if elements else []
 
 
-def _builtin_type_of(v):
-    """Return type name as string."""
+class SansFunction:
+    def __init__(self, name, params, body, env):
+        self.name = name
+        self.params = params
+        self.body = body
+        self.env = env
+
+
+def type_name(v):
     if isinstance(v, bool):
-        return "bool"
+        return 'सत्यता'
     if isinstance(v, int):
-        return "int"
+        return 'पूर्णाङ्कः'
     if isinstance(v, str):
-        return "str"
+        return 'पाठः'
     if isinstance(v, SansList):
-        return "list"
-    return "unknown"
+        return 'सूची'
+    if isinstance(v, SansFunction):
+        return 'क्रिया'
+    return 'शून्यम्'
 
 
-def _builtin_str_byte(s, i):
-    """Get byte value at byte index i in UTF-8 encoded string."""
-    b = s.encode('utf-8')
-    if i < 0 or i >= len(b):
-        return -1
-    return b[i]
+def is_int(v):
+    return isinstance(v, int) and not isinstance(v, bool)
 
 
-def _builtin_str_byte_len(s):
-    """Get byte length of string in UTF-8."""
-    return len(s.encode('utf-8'))
+def type_error2(op, a, b):
+    return SansError(f"'{op}' इत्यस्य अयोग्यौ प्रकारौ: {type_name(a)}, {type_name(b)}")
 
 
-def _builtin_bytes_to_str(lst):
-    """Build string from list of byte values."""
-    return bytes(int(x) & 0xFF for x in lst.elements).decode('utf-8', errors='replace')
+def type_error1(op, a):
+    return SansError(f"'{op}' इत्यस्य अयोग्यः प्रकारः: {type_name(a)}")
 
 
-def _builtin_argv():
-    """Return command-line arguments as a list (excluding interpreter/script args)."""
-    # sys.argv[0] is sans.py, sys.argv[1] is the .sans file
-    # Return args starting from index 2
-    return SansList(sys.argv[2:] if len(sys.argv) > 2 else [])
+def range_error(i):
+    return SansError(f"सूचकाङ्कः {i} सीमातः बहिः")
 
 
-def _builtin_str_to_int(s):
-    """Convert string to integer."""
-    return int(s)
+def arity_error(name, want, got):
+    return SansError(f"'{name}' {want} तर्कान् अपेक्षते, {got} दत्ताः")
 
 
-def _builtin_int_to_str(n):
-    """Convert integer to string."""
-    return str(int(n))
+def checked(n):
+    if n < INT_MIN or n > INT_MAX:
+        raise SansError("पूर्णाङ्क-सीमा अतिक्रान्ता")
+    return n
 
 
-def _builtin_error(msg):
-    """Print error message to stderr and exit."""
-    print(str(msg), file=sys.stderr)
-    sys.exit(1)
-    return 0
+def need_int(op, v):
+    if not is_int(v):
+        raise type_error1(op, v)
+    return v
 
 
-def _builtin_str_char(s, i):
-    """Get the i-th Unicode character of string as a single-char string."""
-    if i < 0 or i >= len(s):
-        return ""
-    return s[i]
+def need_index(v):
+    if not is_int(v):
+        raise SansError("सूचकाङ्कः पूर्णाङ्कः भवेत्")
+    return v
 
 
-# ── Panini grammar builtins ──
+def need_str(op, v):
+    if not isinstance(v, str):
+        raise type_error1(op, v)
+    return v
 
-try:
-    from panini_bridge import (
-        extract_vibhakti, forward_sandhi, recognize_verb_form,
-        PANINI_AVAILABLE as _panini_ok
-    )
-except ImportError:
-    _panini_ok = False
 
-def _builtin_vibhakti(word):
-    """Extract vibhakti (case suffix) from a word. Returns [stem, vibhakti_name]."""
-    if not _panini_ok:
-        return SansList([word, ""])
-    result = extract_vibhakti(word)
-    return SansList([result.stem, result.vibhakti])
+# ── Text form ──
 
-def _builtin_sandhi(word1, word2):
-    """Apply forward sandhi to combine two words."""
-    if not _panini_ok:
-        return str(word1) + str(word2)
-    return forward_sandhi(str(word1), str(word2))
+DEVA_DIGITS = str.maketrans('0123456789', '०१२३४५६७८९')
 
-def _builtin_verb_form(word):
-    """Recognize a conjugated verb form. Returns [lemma, lakara] or empty list."""
-    if not _panini_ok:
-        return SansList([])
-    result = recognize_verb_form(str(word))
-    if result is None:
-        return SansList([])
-    return SansList([result.get('lemma', ''), result.get('lakara', '')])
 
-_COMPOUNDS = {
+class Output:
+    deva_digits = False
+
+
+def format_value(v, depth=0):
+    if isinstance(v, bool):
+        return 'सत्य' if v else 'असत्य'
+    if isinstance(v, int):
+        return str(v).translate(DEVA_DIGITS) if Output.deva_digits else str(v)
+    if isinstance(v, str):
+        return v
+    if isinstance(v, SansList):
+        if depth > 64:
+            return '[...]'
+        return '[' + ', '.join(format_value(e, depth + 1) for e in v.elements) + ']'
+    if isinstance(v, SansFunction):
+        return f'<क्रिया {v.name}>'
+    return 'शून्यम्'
+
+
+def values_equal(a, b):
+    if type_name(a) != type_name(b):
+        return False
+    if isinstance(a, SansList):
+        return a is b or (len(a.elements) == len(b.elements) and
+                          all(values_equal(x, y) for x, y in zip(a.elements, b.elements)))
+    if isinstance(a, SansFunction):
+        return a is b
+    return a == b
+
+
+def parse_int(s):
+    """Integer from ASCII or Devanagari digits with an optional leading '-', else None."""
+    body = s[1:] if s.startswith('-') else s
+    if not body:
+        return None
+    digits = []
+    for ch in body:
+        if '0' <= ch <= '9':
+            digits.append(ch)
+        elif '०' <= ch <= '९':
+            digits.append(chr(ord(ch) - ord('०') + ord('0')))
+        else:
+            return None
+    n = int(''.join(digits)) * (-1 if s.startswith('-') else 1)
+    return n if INT_MIN <= n <= INT_MAX else None
+
+
+# ── Devanagari grammar tables (twins of vm/panini.c) ──
+
+VIBHAKTI_SUFFIXES = [
+    ('ेन', 'तृतीया'), ('ना', 'तृतीया'), ('ाय', 'चतुर्थी'), ('ात्', 'पञ्चमी'),
+    ('स्य', 'षष्ठी'), ('ः', 'प्रथमा'), ('म्', 'द्वितीया'), ('े', 'सप्तमी'), ('ि', 'सप्तमी'),
+]
+
+VERB_FORMS = {
+    'भवति': ('भू', 'लट्'), 'भवतः': ('भू', 'लट्'), 'भवन्ति': ('भू', 'लट्'),
+    'गच्छति': ('गम्', 'लट्'), 'पठति': ('पठ्', 'लट्'), 'करोति': ('कृ', 'लट्'),
+    'ददाति': ('दा', 'लट्'), 'नयति': ('नी', 'लट्'), 'वदति': ('वद्', 'लट्'),
+    'लिखति': ('लिख्', 'लट्'), 'पश्यति': ('दृश्', 'लट्'),
+}
+
+COMPOUNDS = {
     'राजपुत्रः': ('राज', 'पुत्र', 'तत्पुरुष'),
     'महात्मा': ('महा', 'आत्मा', 'कर्मधारय'),
     'विद्यालयः': ('विद्या', 'आलय', 'तत्पुरुष'),
@@ -235,32 +162,182 @@ _COMPOUNDS = {
     'नीलकमलम्': ('नील', 'कमल', 'कर्मधारय'),
 }
 
-def _builtin_samasa(word):
-    """Look up a known compound; mirrors the VM's OP_SAMASA table. Returns [left, right, type] or empty."""
-    parts = _COMPOUNDS.get(word) if isinstance(word, str) else None
-    return SansList(list(parts) if parts else [])
+
+def split_vibhakti(word):
+    """(stem, vibhakti name); the name is '' when no case ending is recognised."""
+    for suffix, name in VIBHAKTI_SUFFIXES:
+        if word.endswith(suffix) and len(word) > len(suffix):
+            return word[:-len(suffix)], name
+    return word, ''
 
 
-# ── Builtin dispatch table ──
-# These are called by name from the interpreter's _eval_call
+def _is_combining(cp):
+    return (0x0900 <= cp <= 0x0903 or 0x093A <= cp <= 0x093C or 0x093E <= cp <= 0x094F or
+            0x0951 <= cp <= 0x0957 or 0x0962 <= cp <= 0x0963 or cp in (0x200C, 0x200D))
+
+
+def aksharas(s):
+    """Written syllables: a new one starts at every code point except a combining
+    sign or a consonant after a virāma."""
+    out = []
+    prev = 0
+    for ch in s:
+        cp = ord(ch)
+        joins = _is_combining(cp) or (prev == 0x094D and (0x0915 <= cp <= 0x0939 or 0x0958 <= cp <= 0x095F))
+        if joins and out:
+            out[-1] += ch
+        else:
+            out.append(ch)
+        prev = cp
+    return out
+
+
+# ── Properties (obj स्य name) ──
+
+def prop_get(obj, prop, args):
+    argc = len(args)
+    if prop == 'पाठरूपम्':
+        if argc != 0:
+            raise arity_error(prop, 0, argc)
+        return format_value(obj)
+    if prop == 'दीर्घता' and isinstance(obj, (str, SansList)):
+        if argc != 0:
+            raise arity_error(prop, 0, argc)
+        return len(obj) if isinstance(obj, str) else len(obj.elements)
+    if isinstance(obj, str):
+        if prop == 'उपपाठः':
+            if argc != 2:
+                raise arity_error(prop, 2, argc)
+            a, b = need_index(args[0]), need_index(args[1])
+            if a < 0 or a > len(obj):
+                raise range_error(a)
+            if b < a or b > len(obj):
+                raise range_error(b)
+            return obj[a:b]
+        if prop == 'अन्वेषय':
+            if argc != 1:
+                raise arity_error(prop, 1, argc)
+            return obj.find(need_str(prop, args[0]))
+        if prop == 'वर्णाङ्कः':
+            if argc != 0:
+                raise arity_error(prop, 0, argc)
+            if not obj:
+                raise range_error(0)
+            return ord(obj[0])
+        if prop == 'अक्षराणि':
+            if argc != 0:
+                raise arity_error(prop, 0, argc)
+            return SansList(aksharas(obj))
+    raise SansError(f"'{type_name(obj)}' इत्यस्य गुणः '{prop}' नास्ति")
+
+
+# ── Built-in functions ──
+
+def _file_read(path):
+    try:
+        with open(need_str('सञ्चिका_पढ़', path), encoding='utf-8', errors='replace', newline='') as f:
+            return f.read()
+    except OSError:
+        raise SansError(f"सञ्चिका पठितुं न शक्यते: {path}")
+
+
+def _file_write(path, data):
+    need_str('सञ्चिका_लिख', path)
+    try:
+        if isinstance(data, SansList):
+            with open(path, 'wb') as f:
+                f.write(bytes(need_int('सञ्चिका_लिख', x) & 0xFF for x in data.elements))
+        else:
+            with open(path, 'w', encoding='utf-8', newline='') as f:
+                f.write(format_value(data))
+    except OSError:
+        raise SansError(f"सञ्चिकां लेखितुं न शक्यते: {path}")
+    return 0
+
+
+def _fromcharcode(n):
+    cp = need_int('अंकवर्ण', n)
+    if cp < 0 or cp > 0x10FFFF or 0xD800 <= cp <= 0xDFFF:
+        raise SansError(f"'अंकवर्ण' अयोग्यः वर्णाङ्कः {cp}")
+    return chr(cp)
+
+
+def _charcode(s):
+    s = need_str('वर्णाङ्क', s)
+    return ord(s[0]) if s else 0
+
+
+def _str_byte(s, i):
+    b = need_str('बाइट_मान', s).encode('utf-8')
+    i = need_index(i)
+    return b[i] if 0 <= i < len(b) else -1
+
+
+def _bytes_to_str(lst):
+    if not isinstance(lst, SansList):
+        raise type_error1('बाइट_पाठ', lst)
+    return bytes(need_int('बाइट_पाठ', x) & 0xFF for x in lst.elements).decode('utf-8', errors='replace')
+
+
+def _to_int(v):
+    if is_int(v):
+        return v
+    if not isinstance(v, str):
+        raise type_error1('अभि_पाठ', v)
+    n = parse_int(v)
+    if n is None:
+        raise SansError(f"'{v}' पूर्णाङ्कः नास्ति")
+    return n
+
+
+def _error(msg):
+    raise SansError(format_value(msg))
+
+
+def _str_char(s, i):
+    s = need_str('वर्ण', s)
+    i = need_index(i)
+    return s[i] if 0 <= i < len(s) else ''
+
+
+def _split(s, delim):
+    s, d = need_str('विभज्यताम्', s), need_str('विभज्यताम्', delim)
+    return SansList(list(s) if d == '' else s.split(d))
+
+
+def _vibhakti(word):
+    return SansList(split_vibhakti(need_str('विभक्ति', word)))
+
+
+def _sandhi(a, b):
+    return forward_sandhi(need_str('सन्धि', a), need_str('सन्धि', b))
+
+
+def _verb_form(word):
+    return SansList(VERB_FORMS.get(need_str('क्रियारूप', word), ()))
+
+
+def _samasa(word):
+    return SansList(COMPOUNDS.get(need_str('समास', word), ()))
+
 
 BUILTINS = {
-    'सञ्चिका_पढ़': builtin_file_read,           # file_read(path)
-    'सञ्चिका_लिख': _builtin_file_write,      # file_write(path, data)
-    'अंकवर्ण': _builtin_fromcharcode,          # chr(n)
-    'वर्णाङ्क': _builtin_charcode,             # ord(s)
-    'प्रकार': _builtin_type_of,                # type_of(v)
-    'बाइट_मान': _builtin_str_byte,             # str_byte(s, i)
-    'बाइट_दीर्घता': _builtin_str_byte_len,     # str_byte_len(s)
-    'बाइट_पाठ': _builtin_bytes_to_str,         # bytes_to_str(list)
-    'तर्काः': _builtin_argv,                    # argv()
-    'पाठ_अभि': _builtin_int_to_str,           # int_to_str(n)
-    'अभि_पाठ': _builtin_str_to_int,           # str_to_int(s)
-    'त्रुटि': _builtin_error,                   # error(msg)
-    'वर्ण': _builtin_str_char,                  # str_char(s, i)
-    # Panini grammar builtins
-    'विभक्ति': _builtin_vibhakti,              # vibhakti(word) → [stem, case]
-    'सन्धि': _builtin_sandhi,                  # sandhi(w1, w2) → combined
-    'क्रियारूप': _builtin_verb_form,            # verb_form(word) → [lemma, lakara]
-    'समास': _builtin_samasa,                    # samasa(word) → [left, right, type]
+    'सञ्चिका_पढ़': _file_read,
+    'सञ्चिका_लिख': _file_write,
+    'अंकवर्ण': _fromcharcode,
+    'वर्णाङ्क': _charcode,
+    'प्रकार': lambda v: type_name(v),
+    'बाइट_मान': _str_byte,
+    'बाइट_दीर्घता': lambda s: len(need_str('बाइट_दीर्घता', s).encode('utf-8')),
+    'बाइट_पाठ': _bytes_to_str,
+    'तर्काः': lambda: SansList(sys.argv[2:]),
+    'पाठ_अभि': lambda v: format_value(v),
+    'अभि_पाठ': _to_int,
+    'त्रुटि': _error,
+    'वर्ण': _str_char,
+    'विभक्ति': _vibhakti,
+    'सन्धि': _sandhi,
+    'क्रियारूप': _verb_form,
+    'समास': _samasa,
+    '__split__': _split,
 }

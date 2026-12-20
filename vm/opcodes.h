@@ -25,8 +25,6 @@ typedef enum {
     OP_GT            = 0x23,
     OP_LTE           = 0x24,
     OP_GTE           = 0x25,
-    OP_AND           = 0x26,
-    OP_OR            = 0x27,
     OP_NOT           = 0x28,
 
     OP_LOAD_LOCAL    = 0x30,
@@ -41,25 +39,26 @@ typedef enum {
 
     OP_CALL          = 0x50,
     OP_RETURN        = 0x51,
+    OP_MAKE_FUNC     = 0x52,  /* u16 func index, u8 capture count */
+    OP_LOAD_CAPTURE  = 0x53,  /* u8 capture index */
+    OP_LOAD_SELF     = 0x54,
 
     OP_PRINT         = 0x60,
     OP_EXIT          = 0x61,
-    OP_LEN           = 0x62,
     OP_APPEND        = 0x63,
-    OP_SUBSTR        = 0x64,
-    OP_FIND          = 0x65,
     OP_CHARCODE      = 0x66,
     OP_FROMCHARCODE  = 0x67,
     OP_TO_STR        = 0x68,
     OP_TO_INT        = 0x69,
     OP_SPLIT         = 0x6A,
     OP_FILE_READ     = 0x6B,
-    OP_STR_CONCAT    = 0x6C,
 
     OP_INDEX_GET     = 0x70,
     OP_INDEX_SET     = 0x71,
     OP_LIST_NEW      = 0x72,
     OP_PROP_GET      = 0x73,
+    OP_ITER_LEN      = 0x74,
+    OP_ITER_GET      = 0x75,
 
     OP_FILE_WRITE    = 0x80,
     OP_TYPE_OF       = 0x81,
@@ -74,6 +73,7 @@ typedef enum {
     OP_SANDHI        = 0x89,
     OP_VERB_FORM     = 0x8A,
     OP_SAMASA        = 0x8B,
+    OP_DEVA_DIGITS   = 0x8C,
 
     OP_HALT          = 0xFF,
 } Opcode;

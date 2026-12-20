@@ -169,7 +169,7 @@ def _is_ident_char(ch: str) -> bool:
 
 class LexerError(Exception):
     def __init__(self, msg, line, col):
-        super().__init__(f"L{line}:{col}: {msg}")
+        super().__init__(f"पङ्क्ति {line}: {msg}")
         self.line = line
         self.col = col
 

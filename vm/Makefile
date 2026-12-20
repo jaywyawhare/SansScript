@@ -1,8 +1,8 @@
 CC = gcc
 CFLAGS = -O2 -Wall -Wextra -std=c11 -D_GNU_SOURCE
 ASAN_FLAGS = -O1 -g -fsanitize=address,undefined -Wall -Wextra -std=c11 -D_GNU_SOURCE
-SRCS = main.c vm.c value.c loader.c
-HDRS = vm.h value.h loader.h opcodes.h
+SRCS = main.c vm.c value.c loader.c panini.c
+HDRS = vm.h value.h loader.h opcodes.h panini.h
 TARGET = sansvm
 ASAN_TARGET = sansvm_asan
 
@@ -18,6 +18,6 @@ asan: $(ASAN_TARGET)
 all: $(TARGET) $(ASAN_TARGET)
 
 clean:
-	rm -f $(TARGET) $(ASAN_TARGET)
+	rm -rf $(TARGET) $(ASAN_TARGET) $(ASAN_TARGET).dSYM
 
 .PHONY: asan all clean

@@ -7,7 +7,7 @@ from typing import List, Optional
 
 # Magic: "सं" in UTF-8 = E0 A4 B8 E0 A4 82 (6 bytes)
 MAGIC = 'सं'.encode('utf-8')
-VERSION = 1
+VERSION = 2
 
 
 class Op(IntEnum):
@@ -33,8 +33,6 @@ class Op(IntEnum):
     GT = 0x23
     LTE = 0x24
     GTE = 0x25
-    AND = 0x26
-    OR = 0x27
     NOT = 0x28
 
     LOAD_LOCAL = 0x30
@@ -49,25 +47,26 @@ class Op(IntEnum):
 
     CALL = 0x50
     RETURN = 0x51
+    MAKE_FUNC = 0x52
+    LOAD_CAPTURE = 0x53
+    LOAD_SELF = 0x54
 
     PRINT = 0x60
     EXIT = 0x61
-    LEN = 0x62
     APPEND = 0x63
-    SUBSTR = 0x64
-    FIND = 0x65
     CHARCODE = 0x66
     FROMCHARCODE = 0x67
     TO_STR = 0x68
     TO_INT = 0x69
     SPLIT = 0x6A
     FILE_READ = 0x6B
-    STR_CONCAT = 0x6C
 
     INDEX_GET = 0x70
     INDEX_SET = 0x71
     LIST_NEW = 0x72
     PROP_GET = 0x73
+    ITER_LEN = 0x74
+    ITER_GET = 0x75
 
     FILE_WRITE = 0x80
     TYPE_OF = 0x81
@@ -82,6 +81,7 @@ class Op(IntEnum):
     SANDHI = 0x89
     VERB_FORM = 0x8A
     SAMASA = 0x8B
+    DEVA_DIGITS = 0x8C
 
     HALT = 0xFF
 

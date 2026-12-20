@@ -11,28 +11,22 @@
 
 typedef struct {
     FuncInfo *func;
-    uint8_t *ip;        /* instruction pointer into code */
-    Value *slots;       /* pointer into stack where locals begin */
+    SansFunc *fn;       /* the function value being run; NULL for the entry frame */
+    uint8_t *ip;
+    Value *slots;       /* first argument/local of this frame */
 } CallFrame;
 
 typedef struct {
     SanbModule *module;
-
-    /* Value stack */
     Value stack[STACK_MAX];
-    int sp;  /* stack pointer (index of next free slot) */
-
-    /* Call frames */
+    int sp;
     CallFrame frames[FRAMES_MAX];
     int frame_count;
-
-    /* Globals */
     Value *globals;
     int global_count;
-
-    /* Command-line args */
     int argc;
     char **argv;
+    int deva_digits;    /* print integers with Devanagari digits */
 } VM;
 
 void vm_init(VM *vm, SanbModule *module, int argc, char **argv);
