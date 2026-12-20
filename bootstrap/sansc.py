@@ -10,7 +10,7 @@ from lexer import LexerError
 from parser import ParseError
 from resolver import StaticError
 from compiler import Compiler, CompileError
-from source import SourceError, load_program
+from source import SourceError, error_report, load_program
 
 
 def main():
@@ -24,7 +24,7 @@ def main():
     try:
         Compiler().compile(load_program(path)).write(out)
     except (SourceError, LexerError, ParseError, StaticError, CompileError) as e:
-        print(f"error: {e}", file=sys.stderr)
+        print(error_report(e), file=sys.stderr)
         sys.exit(1)
     print(f"Compiled: {path} -> {out}")
 

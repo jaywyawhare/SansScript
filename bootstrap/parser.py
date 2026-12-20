@@ -43,6 +43,7 @@ class ParseError(Exception):
     def __init__(self, msg, token=None, file=''):
         super().__init__(located(file, token.line if token else 0, msg))
         self.token = token
+        self.line, self.file = (token.line if token else 0), file
 
 
 class Parser:

@@ -17,8 +17,24 @@ from resolver import StaticError
 LIB_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'lib')
 
 
+# Text of every file read, by its name in error messages ('' for the main file).
+SOURCES = {}
+
+
 class SourceError(Exception):
     """A file that cannot be read."""
+
+
+def error_report(e):
+    """'error: <message>' and, when the error has a line, that line of the source."""
+    out = f"error: {e}"
+    line, file = getattr(e, 'line', None), getattr(e, 'file', '')
+    text = SOURCES.get(file)
+    if line and text is not None:
+        lines = text.split('\n')
+        if 0 < line <= len(lines) and lines[line - 1].strip():
+            out += f"\n  {line:>4} | {lines[line - 1].rstrip()}"
+    return out
 
 
 def directory(path):
@@ -45,19 +61,28 @@ def read_text(path):
             source = f.read()
     except OSError:
         raise SourceError(f"cannot read file: {path}")
+    return source
+
+
+def prepare(source):
+    """The text the lexer sees: #!sandhi splits fused words first."""
     if re.search(r'^\s*#!sandhi', source, re.MULTILINE):
         source = preprocess_sandhi(source)
     return source
 
 
-def parse_file(path, display=''):
-    """Program of one file; `display` is its name in error messages ('' for the main file)."""
-    source = read_text(path)
+def parse_text(source, display=''):
+    """Program of one file's text; `display` is its name in error messages ('' for the main file)."""
+    SOURCES[display] = source
     try:
-        tokens = tokenize(source)
+        tokens = tokenize(prepare(source))
     except LexerError as e:
         raise LexerError(e.msg, e.line, e.col, display)
     return parse(tokens, display)
+
+
+def parse_file(path, display=''):
+    return parse_text(read_text(path), display)
 
 
 def find_import(importer, rel, lib_dir):
@@ -69,25 +94,27 @@ def find_import(importer, rel, lib_dir):
     return None
 
 
+def expand_imports(program, file_path, seen, lib_dir=LIB_DIR):
+    """program's statements with each import replaced by the imported file's, skipping
+    files whose normalized path is already in `seen`."""
+    stmts = []
+    for s in program.stmts:
+        if not isinstance(s, ImportStmt):
+            stmts.append(s)
+            continue
+        target = find_import(file_path, s.path, lib_dir)
+        if target is None:
+            raise StaticError(s.line, f"cannot import '{s.path}': file not found", s.file)
+        key = normalize(target)
+        if key in seen:
+            continue
+        seen.add(key)
+        stmts.extend(expand_imports(parse_file(target, s.path), target, seen, lib_dir))
+    return stmts
+
+
 def load_program(path, lib_dir=LIB_DIR):
     """The main file's program with every import replaced by the imported statements."""
-    seen = {normalize(path)}
-
-    def expand(program, file_path):
-        stmts = []
-        for s in program.stmts:
-            if not isinstance(s, ImportStmt):
-                stmts.append(s)
-                continue
-            target = find_import(file_path, s.path, lib_dir)
-            if target is None:
-                raise StaticError(s.line, f"cannot import '{s.path}': file not found", s.file)
-            key = normalize(target)
-            if key in seen:
-                continue
-            seen.add(key)
-            stmts.extend(expand(parse_file(target, s.path), target))
-        return stmts
-
     main = parse_file(path)
-    return Program(stmts=expand(main, path), pragmas=main.pragmas, line=1)
+    stmts = expand_imports(main, path, {normalize(path)}, lib_dir)
+    return Program(stmts=stmts, pragmas=main.pragmas, line=1)

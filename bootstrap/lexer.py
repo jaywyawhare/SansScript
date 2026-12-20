@@ -201,6 +201,7 @@ class LexerError(Exception):
         self.msg = msg
         self.line = line
         self.col = col
+        self.file = file
 
 
 def preprocess_sandhi(source: str) -> str:

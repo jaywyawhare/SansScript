@@ -21,6 +21,7 @@ BUILTIN_ARITY = {
 class StaticError(Exception):
     def __init__(self, line, msg, file=''):
         super().__init__(located(file, line, msg))
+        self.line, self.file = line, file
 
 
 
@@ -41,17 +42,17 @@ class _Func:
 
 
 class Resolver:
-    def __init__(self, program):
+    def __init__(self, program, known_functions=None, known_globals=()):
         self.program = program
-        self.functions = {}
-        self.all_globals = set()
+        self.functions = dict(known_functions or {})
+        self.all_globals = set(known_globals)
         for s in program.stmts:
             if isinstance(s, DeclStmt):
                 self.all_globals.add(s.name)
             elif isinstance(s, FuncDef):
                 self.all_globals.add(s.name)
                 self.functions[s.name] = s
-        self.declared = set()
+        self.declared = set(known_globals)
         self.file = ''
 
     def error(self, line, msg):
@@ -222,5 +223,6 @@ class Resolver:
         e.karakas = [''] * len(slots)
 
 
-def resolve(program):
-    Resolver(program).run()
+def resolve(program, known_functions=None, known_globals=()):
+    """Check program; the REPL passes the functions and globals earlier inputs defined."""
+    Resolver(program, known_functions, known_globals).run()

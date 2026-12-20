@@ -12,12 +12,12 @@ from parser import ParseError
 from resolver import StaticError
 from interpreter import Interpreter
 from sans_builtins import SansError
-from source import SourceError, load_program
+from source import SourceError, error_report, load_program
 
 
-def fail(msg):
+def fail(e):
     sys.stdout.flush()
-    print(f"error: {msg}", file=sys.stderr)
+    print(error_report(e), file=sys.stderr)
     os._exit(1)
 
 
@@ -33,15 +33,24 @@ def run(path):
     os._exit(0)
 
 
+def repl():
+    from repl import main as repl_main
+    sys.stdout.flush()
+    os._exit(repl_main() or 0)
+
+
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: sans.py <file.sans>", file=sys.stderr)
-        sys.exit(1)
+    if len(sys.argv) > 1 and sys.argv[1] in ('-h', '--help'):
+        print("Usage: sans.py [file.sans [args...]]   (no file: interactive)")
+        sys.exit(0)
     # A SansScript call costs several Python frames; give the interpreter room
     # for the same 1024-deep call stack the VM allows.
     sys.setrecursionlimit(100000)
     threading.stack_size(512 * 1024 * 1024)
-    t = threading.Thread(target=run, args=(sys.argv[1],))
+    if len(sys.argv) < 2:
+        t = threading.Thread(target=repl)
+    else:
+        t = threading.Thread(target=run, args=(sys.argv[1],))
     t.start()
     t.join()
 

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Run a SansScript program with the interpreter, or start the REPL with no file.
+exec python3 "$(cd "$(dirname "$0")" && pwd)/bootstrap/sans.py" "$@"
