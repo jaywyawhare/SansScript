@@ -74,11 +74,11 @@ What sets it apart:
   दा("सीतायै"@सम्प्रदान, "फलम्"@कर्म, "रामः"@कर्तृ) ।    # रामः सीतायै फलम् ददाति
   ```
 
-- **Strict values.** 64-bit integers that error on overflow, no implicit conversions (`"क" * 3` and `1 < "2"` are errors, `1 == सत्य` is `असत्य`), no negative indexing, no truthiness (`यदि 0` and `न ""` are errors; conditions must be सत्य/असत्य).
+- **Strict values.** 64-bit integers that error on overflow, no implicit conversions (`"क" * ३` and `१ < "2"` are errors, `१ == सत्य` is `असत्य`), no negative indexing, no truthiness (`यदि ०` and `न ""` are errors; conditions must be सत्य/असत्य).
 - **Checked before running.** Unknown names, loop exits outside loops and wrong builtin arity are reported before anything runs.
 - **Errors that say where.** `error: line 9: index 5 out of range`, with the source line shown, from the interpreter and the VM alike. Catch them with `प्रयत्नः ॥ … इति । विफले द ॥ … इति ।`; raise any value with `त्रुटि(v)`.
-- **Maps and modules.** `{"राम": 3}` maps keep insertion order; `"सूची" आनीयताम् ।` brings in the standard library (map, filter, fold, sort by key, padding, gcd …) or your own files.
-- **Script-aware text.** `स्य अक्षराणि` splits text into written syllables; `#!देवाङ्काः` prints numbers as `१२३`; `#!sandhi` reads fused words like `रामश्च`.
+- **Maps and modules.** `{"राम": ३}` maps keep insertion order; `"सूची" आनीयताम् ।` brings in the standard library (map, filter, fold, sort by key, padding, gcd …) or your own files.
+- **Script-aware text.** `स्य अक्षराणि` splits text into written syllables; `#!देवाङ्काः` prints numbers as `१२३`; `#!सन्धिः` reads fused words like `रामश्च`.
 
 See full grammar and semantics: [grammar/spec.md](grammar/spec.md).
 
@@ -99,9 +99,10 @@ See full grammar and semantics: [grammar/spec.md](grammar/spec.md).
 गणना मुद्र्यताम् ।        # {राम: १, वनं: २, गच्छति: २, सीता: १}
 ```
 
-Every keyword, operator and number has a Devanagari form: `योजितम्` for `+`,
-`न्यूनसमम्` for `<=`, `१०` for `10`, and `#!देवाङ्काः` prints numbers as `१०`.
-A program can be written with no Latin letters or digits at all.
+Code is Devanagari only: outside text and comments, a Latin letter or a digit
+`0-9` is an error (`digit '2': write numbers with ०-९`). Operators have word
+forms too (`योजितम्` for `+`, `न्यूनसमम्` for `<=`), and `#!देवाङ्काः` prints
+numbers as `१०`. `tools/devanagarify.py` rewrites older code.
 
 ## License
 

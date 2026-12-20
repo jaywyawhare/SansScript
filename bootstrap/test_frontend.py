@@ -16,7 +16,7 @@ from contextlib import redirect_stdout
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from lexer import tokenize, preprocess_sandhi, TT  # noqa: E402
+from lexer import tokenize, preprocess_sandhi, LexerError, TT  # noqa: E402
 from parser import parse, ParseError  # noqa: E402
 from ast_nodes import (  # noqa: E402
     Program, DeclStmt, WhileStmt, ForEachStmt, FuncDef,
@@ -47,12 +47,12 @@ def run_source(src):
 class LexerTests(unittest.TestCase):
     def test_declaration_token_stream(self):
         self.assertEqual(
-            token_types('मान x 1 भवतु ।'),
+            token_types('मान य १ भवतु ।'),
             [TT.MAAN, TT.IDENT, TT.INT, TT.BHAVATU, TT.DANDA],
         )
 
     def test_devanagari_digits(self):
-        toks = [t for t in tokenize('मान n ०९ भवतु ।') if t.type == TT.INT]
+        toks = [t for t in tokenize('मान न् ०९ भवतु ।') if t.type == TT.INT]
         self.assertEqual(len(toks), 1)
         # Devanagari digits must lex to their ASCII numeric value.
         self.assertEqual(int(toks[0].value), 9)
@@ -60,8 +60,8 @@ class LexerTests(unittest.TestCase):
     def test_sanskrit_and_ascii_operators_parse_equivalently(self):
         # योजितम् (Sanskrit +) and ASCII + are distinct tokens but must parse
         # to the same binary operation.
-        ascii_expr = parse_src('मान x 2 + 3 भवतु ।').stmts[0].value
-        sans_expr = parse_src('मान x 2 योजितम् 3 भवतु ।').stmts[0].value
+        ascii_expr = parse_src('मान य २ + ३ भवतु ।').stmts[0].value
+        sans_expr = parse_src('मान य २ योजितम् ३ भवतु ।').stmts[0].value
         self.assertIsInstance(ascii_expr, BinOp)
         self.assertIsInstance(sans_expr, BinOp)
         self.assertEqual(ascii_expr.op, sans_expr.op)
@@ -72,32 +72,41 @@ class LexerTests(unittest.TestCase):
         self.assertEqual(toks[0].value, 'नमस्ते')
 
     def test_block_delimiters(self):
-        types = token_types('यदि x तर्हि ॥ इति ।')
+        types = token_types('यदि य तर्हि ॥ इति ।')
         self.assertIn(TT.DOUBLE_DANDA, types)
         self.assertIn(TT.ITI, types)
         self.assertIn(TT.DANDA, types)
 
     def test_line_comment_skipped(self):
-        self.assertEqual(token_types('# a comment\nमान x 1 भवतु ।'),
+        self.assertEqual(token_types('# a comment\nमान य १ भवतु ।'),
                          [TT.MAAN, TT.IDENT, TT.INT, TT.BHAVATU, TT.DANDA])
 
+    def test_latin_letters_and_ascii_digits_are_rejected(self):
+        for src in ('मान count १ भवतु ।', 'मान य 1 भवतु ।', '#!strict\n'):
+            with self.assertRaises(LexerError):
+                tokenize(src)
+
+    def test_latin_and_digits_allowed_in_text_and_comments(self):
+        self.assertEqual(token_types('"abc 123" मुद्र्यताम् । # x = 1\n{- y 2 -}'),
+                         [TT.STRING, TT.MUDRYATAAM, TT.DANDA])
+
     def test_preprocess_sandhi_is_idempotent_on_plain_source(self):
-        src = 'मान x 1 भवतु ।'
+        src = 'मान य १ भवतु ।'
         # Plain source without fused tokens should survive preprocessing.
         self.assertIn('मान', preprocess_sandhi(src))
 
 
 class ParserTests(unittest.TestCase):
     def test_program_of_declaration(self):
-        prog = parse_src('मान x 1 भवतु ।')
+        prog = parse_src('मान य १ भवतु ।')
         self.assertIsInstance(prog, Program)
         self.assertEqual(len(prog.stmts), 1)
         self.assertIsInstance(prog.stmts[0], DeclStmt)
-        self.assertEqual(prog.stmts[0].name, 'x')
+        self.assertEqual(prog.stmts[0].name, 'य')
 
     def test_operator_precedence(self):
         # 1 + 2 * 3  →  BinOp(+, 1, BinOp(*, 2, 3))
-        prog = parse_src('मान x 1 + 2 * 3 भवतु ।')
+        prog = parse_src('मान य १ + २ * ३ भवतु ।')
         expr = prog.stmts[0].value
         self.assertIsInstance(expr, BinOp)
         self.assertEqual(expr.op, '+')
@@ -107,14 +116,14 @@ class ParserTests(unittest.TestCase):
 
     def test_while_and_if_and_func(self):
         prog = parse_src(
-            'क्रिया f (n) ॥\n'
-            '    यदि n तर्हि ॥ n प्रतिददातु । इति ।\n'
-            '    n प्रतिददातु ।\n'
+            'क्रिया फ (न्) ॥\n'
+            '    यदि न् तर्हि ॥ न् प्रतिददातु । इति ।\n'
+            '    न् प्रतिददातु ।\n'
             'इति ।\n'
-            'मान i 0 भवतु ।\n'
-            'यावत् i < 3 ॥\n'
-            '    i मुद्र्यताम् ।\n'
-            '    i ← i + 1 ।\n'
+            'मान इ ० भवतु ।\n'
+            'यावत् इ < ३ ॥\n'
+            '    इ मुद्र्यताम् ।\n'
+            '    इ ← इ + १ ।\n'
             'इति ।\n'
         )
         kinds = [type(s) for s in prog.stmts]
@@ -123,16 +132,16 @@ class ParserTests(unittest.TestCase):
 
     def test_foreach(self):
         prog = parse_src(
-            'मान xs [1, 2] भवतु ।\n'
-            'प्रत्येकम् xs ए t ॥\n'
-            '    t मुद्र्यताम् ।\n'
+            'मान सू [१, २] भवतु ।\n'
+            'प्रत्येकम् सू ए त ॥\n'
+            '    त मुद्र्यताम् ।\n'
             'इति ।\n'
         )
         self.assertTrue(any(isinstance(s, ForEachStmt) for s in prog.stmts))
 
     def test_syntax_error_raises(self):
         with self.assertRaises(ParseError):
-            parse_src('मान x भवतु ।')  # missing value expression
+            parse_src('मान य भवतु ।')  # missing value expression
 
 
 class CompilerTests(unittest.TestCase):
@@ -140,7 +149,7 @@ class CompilerTests(unittest.TestCase):
         return Compiler().compile(parse_src(src))
 
     def test_produces_sanbfile(self):
-        sanb = self.compile_src('मान x 1 भवतु ।')
+        sanb = self.compile_src('मान य १ भवतु ।')
         self.assertIsInstance(sanb, SanbFile)
         self.assertIsInstance(sanb.entry_point, int)
         self.assertGreaterEqual(len(sanb.functions), 1)
@@ -170,50 +179,50 @@ class CompilerTests(unittest.TestCase):
 
 class InterpreterTests(unittest.TestCase):
     def test_arithmetic_and_print(self):
-        self.assertEqual(run_source('(2 + 3 * 4) मुद्र्यताम् ।'), '14\n')
+        self.assertEqual(run_source('(२ + ३ * ४) मुद्र्यताम् ।'), '14\n')
 
     def test_sanskrit_operators(self):
         # गुणितम् = *, योजितम् = +
-        self.assertEqual(run_source('(2 योजितम् 3 गुणितम् 4) मुद्र्यताम् ।'), '14\n')
+        self.assertEqual(run_source('(२ योजितम् ३ गुणितम् ४) मुद्र्यताम् ।'), '14\n')
 
     def test_boolean_output(self):
-        self.assertEqual(run_source('(1 < 2) मुद्र्यताम् ।'), 'सत्य\n')
-        self.assertEqual(run_source('(1 > 2) मुद्र्यताम् ।'), 'असत्य\n')
+        self.assertEqual(run_source('(१ < २) मुद्र्यताम् ।'), 'सत्य\n')
+        self.assertEqual(run_source('(१ > २) मुद्र्यताम् ।'), 'असत्य\n')
 
     def test_while_loop(self):
         out = run_source(
-            'मान i 0 भवतु ।\n'
-            'यावत् i < 3 ॥\n'
-            '    i मुद्र्यताम् ।\n'
-            '    i ← i + 1 ।\n'
+            'मान इ ० भवतु ।\n'
+            'यावत् इ < ३ ॥\n'
+            '    इ मुद्र्यताम् ।\n'
+            '    इ ← इ + १ ।\n'
             'इति ।\n'
         )
         self.assertEqual(out, '0\n1\n2\n')
 
     def test_if_elif_else(self):
         src = (
-            'मान x 5 भवतु ।\n'
-            'यदि x < 0 तर्हि ॥ "neg" इति मुद्र्यताम् । इति ।\n'
-            'अथवा यदि x समम् 5 तर्हि ॥ "five" इति मुद्र्यताम् । इति ।\n'
+            'मान य ५ भवतु ।\n'
+            'यदि य < ० तर्हि ॥ "neg" इति मुद्र्यताम् । इति ।\n'
+            'अथवा यदि य समम् ५ तर्हि ॥ "five" इति मुद्र्यताम् । इति ।\n'
             'अन्यथा ॥ "other" इति मुद्र्यताम् । इति ।\n'
         )
         self.assertEqual(run_source(src), 'five\n')
 
     def test_recursion(self):
         src = (
-            'क्रिया fact (n) ॥\n'
-            '    यदि n <= 1 तर्हि ॥ 1 प्रतिददातु । इति ।\n'
-            '    (n * fact(n - 1)) प्रतिददातु ।\n'
+            'क्रिया क्रमगुणितम् (न्) ॥\n'
+            '    यदि न् <= १ तर्हि ॥ १ प्रतिददातु । इति ।\n'
+            '    (न् * क्रमगुणितम्(न् - १)) प्रतिददातु ।\n'
             'इति ।\n'
-            'fact(5) मुद्र्यताम् ।\n'
+            'क्रमगुणितम्(५) मुद्र्यताम् ।\n'
         )
         self.assertEqual(run_source(src), '120\n')
 
     def test_list_and_foreach(self):
         src = (
-            'मान xs [10, 20, 30] भवतु ।\n'
-            'प्रत्येकम् xs ए t ॥\n'
-            '    t मुद्र्यताम् ।\n'
+            'मान सू [१०, २०, ३०] भवतु ।\n'
+            'प्रत्येकम् सू ए त ॥\n'
+            '    त मुद्र्यताम् ।\n'
             'इति ।\n'
         )
         self.assertEqual(run_source(src), '10\n20\n30\n')
@@ -224,11 +233,11 @@ class InterpreterTests(unittest.TestCase):
 
     def test_break_in_loop(self):
         src = (
-            'मान i 0 भवतु ।\n'
-            'यावत् i < 10 ॥\n'
-            '    यदि i समम् 2 तर्हि ॥ विरम्यताम् । इति ।\n'
-            '    i मुद्र्यताम् ।\n'
-            '    i ← i + 1 ।\n'
+            'मान इ ० भवतु ।\n'
+            'यावत् इ < १० ॥\n'
+            '    यदि इ समम् २ तर्हि ॥ विरम्यताम् । इति ।\n'
+            '    इ मुद्र्यताम् ।\n'
+            '    इ ← इ + १ ।\n'
             'इति ।\n'
         )
         self.assertEqual(run_source(src), '0\n1\n')

@@ -1,5 +1,5 @@
-#!sandhi
-# With #!sandhi, fused words in the source are split at their junction before
+#!सन्धिः
+# With #!सन्धिः, fused words in the source are split at their junction before
 # tokenizing, so a program may be written the way Sanskrit is written:
 # रामश्च is read as रामः च ("Rāma and"), देवोऽपि as देवः अपि.
 # The table of fused words is fixed and the same in every toolchain; a word not

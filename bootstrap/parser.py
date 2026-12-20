@@ -11,7 +11,7 @@ KARAKA_VIBHAKTI = {
     'अपादान': 'पञ्चमी', 'सम्बन्ध': 'षष्ठी', 'अधिकरण': 'सप्तमी',
 }
 
-# Verb frames checked under #!strict: a function named after a root must declare these kārakas.
+# Verb frames checked under #!कठोरम्: a function named after a root must declare these kārakas.
 VALENCY = {
     'पठ्': ['कर्म'], 'दा': ['कर्म', 'सम्प्रदान'], 'कृ': ['कर्म'], 'वद्': ['कर्म'], 'दृश्': ['कर्म'],
     'श्रु': ['कर्म'], 'मुद्र्': ['कर्म'], 'युज्': ['कर्म'], 'भज्': ['कर्म'], 'लिख्': ['कर्म'],
@@ -88,7 +88,7 @@ class Parser:
         while not self.at(TT.EOF):
             if self.at(TT.PRAGMA):
                 pragmas.append(self.advance().value)
-                self.strict = self.strict or pragmas[-1] == 'strict'
+                self.strict = self.strict or pragmas[-1] == 'कठोरम्'
                 continue
             stmts.append(self.parse_stmt())
         return Program(stmts=stmts, pragmas=pragmas, line=1)

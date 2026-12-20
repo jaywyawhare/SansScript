@@ -1,11 +1,11 @@
-"""Sandhi for SansScript: the #!sandhi source pass and the सन्धि() builtin.
+"""Sandhi for SansScript: the #!सन्धिः source pass and the सन्धि() builtin.
 
 Both are fixed algorithms with fixed tables, mirrored exactly by
 compiler/compiler.sans (source pass) and vm/panini.c (सन्धि), so every
 toolchain reads and computes the same thing.
 """
 
-# ── #!sandhi: split known fused words before tokenizing ──
+# ── #!सन्धिः: split known fused words before tokenizing ──
 
 # Same table, same order, as सन्धि_मिश्रित/सन्धि_विभक्त in compiler/compiler.sans.
 REVERSE_SANDHI = {

@@ -193,7 +193,7 @@ The tokenizer handles full UTF-8 Devanagari (U+0900–U+097F). It recognizes:
 - **13 Sanskrit operator words**: `योजितम्` (+), `ऊनितम्` (-), `गुणितम्` (*), `भक्तम्` (/), `शेषम्` (%), `समम्` (==), `विषमम्` (!=), `न्यूनम्` (<), `अधिकम्` (>), `न्यूनसमम्` (<=), `अधिकसमम्` (>=), `च` (and), `वा` (or), `न` (not)
 - **Boolean literals**: `सत्य` (true), `असत्य` (false)
 - **Verb form aliases**: Present indicative forms map to imperative keywords. e.g., `मुद्र्यते` → `मुद्र्यताम्` (print), `प्रतिददाति` → `प्रतिददातु` (return). This lets users write naturally without memorizing imperative forms.
-- **Pragmas**: `#!sandhi` activates Panini sandhi preprocessing
+- **Pragmas**: `#!सन्धिः` activates Panini sandhi preprocessing
 - **Multi-line comments**: `{- ... -}` with nesting support
 - **Devanagari digit literals**: `०` through `९` map to 0–9
 - **Both ASCII and Sanskrit operators** are valid: `+` and `योजितम्` mean the same thing
@@ -403,7 +403,7 @@ While building the language, I also implemented a **Panini-style declarative rul
 
 The `panini_bridge.py` connects all this to the SansScript toolchain:
 
-1. **Sandhi pragma**: `#!sandhi` at the top of a `.sans` file activates reverse sandhi preprocessing — fused Devanagari tokens get split before tokenization. `रामोऽत्र` → `रामः अत्र`, `तच्च` → `तत् च`
+1. **Sandhi pragma**: `#!सन्धिः` at the top of a `.sans` file activates reverse sandhi preprocessing — fused Devanagari tokens get split before tokenization. `रामोऽत्र` → `रामः अत्र`, `तच्च` → `तत् च`
 
 2. **Kāraka validation**: Function params can annotate their kāraka role:
    ```sanskrit
@@ -450,36 +450,36 @@ The full grammar is documented in `grammar/spec.md` (613 lines) with:
 ### Fibonacci (recursive):
 ```sanskrit
 क्रिया फिबोनाची (न्) ॥
-    यदि न् <= 1 तर्हि ॥
+    यदि न् <= १ तर्हि ॥
         न् प्रतिददातु ।
     इति ।
-    फिबोनाची(न् - 1) + फिबोनाची(न् - 2) प्रतिददातु ।
+    फिबोनाची(न् - १) + फिबोनाची(न् - २) प्रतिददातु ।
 इति ।
 
-मान अ 0 भवतु ।
-यावत् अ < 20 ॥
+मान अ ० भवतु ।
+यावत् अ < २० ॥
     फिबोनाची(अ) मुद्र्यताम् ।
-    अ ← अ + 1 ।
+    अ ← अ + १ ।
 इति ।
 ```
 
 ### FizzBuzz:
 ```sanskrit
 मान अ १ भवतु ।
-यावत् अ <= 100 ॥
-    यदि (अ % 15) == 0 तर्हि ॥
+यावत् अ <= १०० ॥
+    यदि (अ % १५) == ० तर्हि ॥
         "FizzBuzz" इति मुद्र्यताम् ।
     इति ।
-    अथवा यदि (अ % 3) == 0 तर्हि ॥
+    अथवा यदि (अ % ३) == ० तर्हि ॥
         "Fizz" इति मुद्र्यताम् ।
     इति ।
-    अथवा यदि (अ % 5) == 0 तर्हि ॥
+    अथवा यदि (अ % ५) == ० तर्हि ॥
         "Buzz" इति मुद्र्यताम् ।
     इति ।
     अन्यथा ॥
         अ मुद्र्यताम् ।
     इति ।
-    अ ← अ + 1 ।
+    अ ← अ + १ ।
 इति ।
 ```
 
@@ -487,15 +487,15 @@ The full grammar is documented in `grammar/spec.md` (613 lines) with:
 ```sanskrit
 मान नाम "संस्कृतम्" भवतु ।
 नाम स्य दीर्घता मुद्र्यताम् ।       # length: 9
-नाम स्य उपपाठः(0, 4) मुद्र्यताम् ।  # substring: "संस्"
+नाम स्य उपपाठः(०, ४) मुद्र्यताम् ।  # substring: "संस्"
 नाम स्य अन्वेषय("कृत") मुद्र्यताम् । # find: 4
 ```
 
 ### List operations:
 ```sanskrit
-मान सूची [10, 20, 30] भवतु ।
-सूची[1] ← 99 ।                    # index assignment
-सूची 40 योजयतु ।                  # append
+मान सूची [१०, २०, ३०] भवतु ।
+सूची[१] ← ९९ ।                    # index assignment
+सूची ४० योजयतु ।                  # append
 प्रत्येकम् सूची ए तत्त्व ॥         # for-each
     तत्त्व मुद्र्यताम् ।
 इति ।

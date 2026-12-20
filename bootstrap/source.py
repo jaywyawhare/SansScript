@@ -1,4 +1,4 @@
-"""Reading a program from disk: its text, #!sandhi, and the files it imports.
+"""Reading a program from disk: its text, #!सन्धिः, and the files it imports.
 
 `"<path>" आनीयताम् ।` is replaced by the statements of that file, each file
 once. A path is taken relative to the importing file; a bare file name that is
@@ -65,8 +65,8 @@ def read_text(path):
 
 
 def prepare(source):
-    """The text the lexer sees: #!sandhi splits fused words first."""
-    if re.search(r'^\s*#!sandhi', source, re.MULTILINE):
+    """The text the lexer sees: #!सन्धिः splits fused words first."""
+    if re.search(r'^\s*#!सन्धिः', source, re.MULTILINE):
         source = preprocess_sandhi(source)
     return source
 

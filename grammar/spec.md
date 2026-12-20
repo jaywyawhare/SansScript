@@ -9,7 +9,7 @@ SansScript is designed with authentic Panini-inspired grammar:
 - **Block Closers**: `इति ।` closes every block (if, while, for, function)
 - **Vibhakti Case Markers**: `स्य` (genitive) for property access
 - **Dhatu-based Keywords**: All keywords derived from Sanskrit verbal roots
-- **Devanagari-native**: Identifiers use Devanagari script; ASCII digits also allowed
+- **Devanagari only**: Names and numbers are written in Devanagari. Latin letters and the digits `0-9` may appear only inside text and comments
 - **Roles, not positions**: Parameters carry kārakas, and arguments can be passed by role (`"फलम्"@कर्म`)
 - **Strict values**: 64-bit integers that never wrap, no implicit type conversion, no negative indexing; mistakes are errors, not surprises
 - **Checked before running**: Unknown names, misplaced loop exits and wrong builtin arity are reported before the first statement runs
@@ -209,7 +209,7 @@ primary     = INT_LIT
             | "{" [ expr ":" expr { "," expr ":" expr } ] "}" ;   (* map *)
 ```
 
-Write `{ -1: …}` with a space: `{-` opens a comment.
+Write `{ -१: …}` with a space: `{-` opens a comment.
 
 ---
 
@@ -322,22 +322,28 @@ Write `{ -1: …}` with a space: `{-` opens a comment.
 
 ```
 ident_start = devanagari_char | "_" ;
-ident_char  = devanagari_char | "_" | digit ;
+ident_char  = devanagari_char | "_" ;
 IDENT       = ident_start { ident_char } ;
 ```
 
-Devanagari range: U+0900–U+097F (includes ZWJ U+200D for conjunct consonants).
+Devanagari range: U+0900–U+097F (includes ZWJ U+200D for conjunct consonants,
+and the digits `०-९` after the first character).
+
+Code is written in Devanagari. Outside text and comments, a Latin letter or a
+digit `0-9` is an error: `मान count १ भवतु ।` gives
+`Latin letter 'c': write names in Devanagari`, and `अ योजितम् 2` gives
+`digit '2': write numbers with ०-९`. Every operator also has a word form
+(`योजितम्` for `+`, `न्यूनसमम्` for `<=`), so a program needs nothing outside
+Devanagari except punctuation. `tools/devanagarify.py` rewrites older code.
 
 ### Number Literals
 
 ```
-INT_LIT     = digit { digit }
-            | deva_digit { deva_digit } ;
-digit       = "0" | "1" | ... | "9" ;
+INT_LIT     = deva_digit { deva_digit } ;
 deva_digit  = "०" | "१" | ... | "९" ;
 ```
 
-Both `42` and `४२` are valid integer literals with value 42.
+`४२` is the integer 42. Output uses `0-9` unless the program has `#!देवाङ्काः`.
 
 ### String Literals
 
@@ -417,21 +423,21 @@ says which types it takes, and anything else stops the program with an error.
 | `कोशः` | Maps from पूर्णाङ्कः or पाठः keys to any value, in insertion order (shared when assigned) |
 | `क्रिया` | Functions and closures |
 
-There is no truthiness. Conditions (`यदि`, `यावत्`) and the operands of `च`, `वा`, `न` must be a सत्यता; anything else is an error (`condition must be a bool, got int`). Write `स स्य दीर्घता > 0`, not `स`.
+There is no truthiness. Conditions (`यदि`, `यावत्`) and the operands of `च`, `वा`, `न` must be a सत्यता; anything else is an error (`condition must be a bool, got int`). Write `स स्य दीर्घता > ०`, not `स`.
 
 ### Arithmetic
 
 - `+ - * / %` take two पूर्णाङ्कः; `-x` takes one.
 - A result outside the 64-bit range is an error (`integer overflow`), not a wrap or a bignum.
-- `/` truncates toward zero: `-7 / 2` is `-3`. `%` takes the sign of the dividend: `-7 % 2` is `-1`.
+- `/` truncates toward zero: `-७ / २` is `-3`. `%` takes the sign of the dividend: `-७ % २` is `-1`.
 - Dividing by zero is an error (`division by zero`).
-- `+` with a पाठः on either side joins the two as text, formatting the other side as `मुद्र्यताम्` would. No other operator accepts text: `"क" * 3` is an error.
+- `+` with a पाठः on either side joins the two as text, formatting the other side as `मुद्र्यताम्` would. No other operator accepts text: `"क" * ३` is an error.
 
 ### Comparison and Logic
 
 - `< > <= >=` compare पूर्णाङ्कः with पूर्णाङ्कः, or पाठः with पाठः (by code point). Anything else is an error.
-- `==` and `!=` never fail. Values of different types are unequal (`1 == सत्य` is `असत्य`, `3 == "3"` is `असत्य`); lists compare element by element, maps key by key in any order; functions are equal only to themselves.
-- `च`, `वा`, `न` take and give a सत्यता. `च` and `वा` evaluate their right side only when needed, so `असत्य च 5` is `असत्य` without an error.
+- `==` and `!=` never fail. Values of different types are unequal (`१ == सत्य` is `असत्य`, `३ == "3"` is `असत्य`); lists compare element by element, maps key by key in any order; functions are equal only to themselves.
+- `च`, `वा`, `न` take and give a सत्यता. `च` and `वा` evaluate their right side only when needed, so `असत्य च ५` is `असत्य` without an error.
 
 ### Indexing and Iteration
 
@@ -442,7 +448,7 @@ There is no truthiness. Conditions (`यदि`, `यावत्`) and the oper
 
 ### Integers in Devanagari
 
-Integer literals may use `०-९` or `0-9`. `अभि_पाठ` reads either, and nothing
+Integer literals use `०-९`. `अभि_पाठ` reads text with either `०-९` or `0-9`, and nothing
 else: `"१२"` gives 12, `"12क"` is an error. With the pragma `#!देवाङ्काः`, every
 integer the program turns into text (printing, `+` with text, `पाठ_अभि`,
 `पाठरूपम्`) is written with Devanagari digits.
@@ -581,12 +587,13 @@ the roles of arguments are checked by the parser.
 ### Pragmas
 
 ```
-#!strict       # Check verb frames (valency) of kāraka functions
-#!sandhi       # Split known fused words in the source before tokenizing
+#!कठोरम्       # Check verb frames (valency) of kāraka functions
+#!सन्धिः        # Split known fused words in the source before tokenizing
 #!देवाङ्काः     # Write integers with Devanagari digits
 ```
 
-Pragmas may appear anywhere in the file and apply to the whole program.
+Pragmas may appear anywhere in the file and apply to the whole program. Any other
+`#!` line is an error.
 
 ### Kāraka Parameters
 
@@ -645,9 +652,9 @@ Labels are allowed only when calling a top-level function by name, with exactly
 as many arguments as it has parameters. A label the function does not have, or
 the same label twice, is an error.
 
-### Verb Frames (`#!strict`)
+### Verb Frames (`#!कठोरम्`)
 
-Under `#!strict`, a function that declares any kāraka and is named after one of
+Under `#!कठोरम्`, a function that declares any kāraka and is named after one of
 these verb roots must declare the kārakas the root needs:
 
 | Root | Required |
@@ -655,7 +662,7 @@ these verb roots must declare the kārakas the root needs:
 | `दा` (give) | `कर्म`, `सम्प्रदान` |
 | `पठ्`, `कृ`, `वद्`, `दृश्`, `श्रु`, `मुद्र्`, `युज्`, `भज्`, `लिख्`, `नी`, `ज्ञा` | `कर्म` |
 
-### Sandhi Preprocessing (`#!sandhi`)
+### Sandhi Preprocessing (`#!सन्धिः`)
 
 Before tokenizing, each word found in a fixed table of fused forms is replaced
 by its parts, outside strings and comments: `रामश्च` → `रामः च`, `सोऽपि` → `सः अपि`,

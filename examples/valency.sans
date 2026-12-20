@@ -1,7 +1,7 @@
-#!strict
+#!कठोरम्
 # कारक-आह्वानम्: an argument is bound by its role, not by its position.
 #
-# Under #!strict a function named after a verb root must declare the roles of
+# Under #!कठोरम् a function named after a verb root must declare the roles of
 # that root's frame: दा (to give) needs कर्म (what is given) and सम्प्रदान (to whom).
 # Each parameter's case ending must agree with its role: फलम् is द्वितीया for
 # कर्म, मित्राय is चतुर्थी for सम्प्रदान. The body sees the stems फल and मित्र.
@@ -18,10 +18,10 @@
 
 # विभक्ति() reads a word's case ending.
 मान विभ विभक्ति("रामस्य") भवतु ।
-विभ[0] + " — " + विभ[1] मुद्र्यताम् ।
+विभ[०] + " — " + विभ[१] मुद्र्यताम् ।
 
 # क्रियारूप() finds the root and tense of a verb form.
 मान रूप क्रियारूप("भवति") भवतु ।
-यदि रूप स्य दीर्घता > 0 तर्हि ॥
-    "धातुः " + रूप[0] + ", लकारः " + रूप[1] मुद्र्यताम् ।
+यदि रूप स्य दीर्घता > ० तर्हि ॥
+    "धातुः " + रूप[०] + ", लकारः " + रूप[१] मुद्र्यताम् ।
 इति ।

@@ -188,11 +188,22 @@ def _is_devanagari(ch: str) -> bool:
 
 
 def _is_ident_start(ch: str) -> bool:
-    return _is_devanagari(ch) or ch == '_' or ch.isalpha()
+    return _is_devanagari(ch) or ch == '_'
 
 
 def _is_ident_char(ch: str) -> bool:
-    return _is_devanagari(ch) or ch == '_' or ch.isalnum()
+    return _is_devanagari(ch) or ch == '_'
+
+
+# Code is written in Devanagari: Latin letters and the digits 0-9 are allowed only
+# inside text and comments.
+PRAGMAS = ('कठोरम्', 'सन्धिः', 'देवाङ्काः')
+
+
+def _latin_error(ch, line, col):
+    if '0' <= ch <= '9':
+        return LexerError(f"digit '{ch}': write numbers with ०-९", line, col)
+    return LexerError(f"Latin letter '{ch}': write names in Devanagari", line, col)
 
 
 class LexerError(Exception):
@@ -205,7 +216,7 @@ class LexerError(Exception):
 
 
 def preprocess_sandhi(source: str) -> str:
-    """Apply reverse sandhi to source when #!sandhi pragma is active.
+    """Apply reverse sandhi to source when #!सन्धिः pragma is active.
 
     This is called externally by the parser/driver after detecting the pragma.
     """
@@ -247,7 +258,11 @@ def tokenize(source: str) -> List[Token]:
                     pragma.append(source[i])
                     i += 1
                     col += 1
-                tokens.append(Token(TT.PRAGMA, ''.join(pragma).strip(), line, start_col))
+                name = ''.join(pragma).strip()
+                if name not in PRAGMAS:
+                    raise LexerError(f"unknown pragma '#!{name}' (known: "
+                                     + ', '.join('#!' + p for p in PRAGMAS) + ")", line, start_col)
+                tokens.append(Token(TT.PRAGMA, name, line, start_col))
                 continue
             while i < len(source) and source[i] != '\n':
                 i += 1
@@ -335,16 +350,8 @@ def tokenize(source: str) -> List[Token]:
             tokens.append(Token(TT.STRING, ''.join(s), line, start_col))
             continue
 
-        # Numbers
-        if ch.isdigit():
-            start_col = col
-            num = []
-            while i < len(source) and source[i].isdigit():
-                num.append(source[i])
-                i += 1
-                col += 1
-            tokens.append(Token(TT.INT, ''.join(num), line, start_col))
-            continue
+        if ch.isascii() and ch.isalnum():
+            raise _latin_error(ch, line, col)
 
         # Devanagari digit literals (०-९)
         if '\u0966' <= ch <= '\u096F':

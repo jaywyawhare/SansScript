@@ -23,16 +23,16 @@ class SessionTest(unittest.TestCase):
 
     def test_definitions_persist_and_expressions_print(self):
         s = Session()
-        self.feed(s, 'मान क 20 भवतु ।')
-        self.feed(s, 'क्रिया द्वि (x) ॥ x * 2 प्रतिददातु । इति ।')
-        self.assertEqual(self.feed(s, 'द्वि(क) + 2'), '42\n')
+        self.feed(s, 'मान क २० भवतु ।')
+        self.feed(s, 'क्रिया द्वि (य) ॥ य * २ प्रतिददातु । इति ।')
+        self.assertEqual(self.feed(s, 'द्वि(क) + २'), '42\n')
 
     def test_errors_leave_the_session_usable(self):
         s = Session()
         with self.assertRaises(StaticError):
             self.feed(s, 'अज्ञात')
         with self.assertRaises(SansError):
-            self.feed(s, '1 / 0')
+            self.feed(s, '१ / ०')
         self.assertEqual(self.feed(s, '"ठीक"'), 'ठीक\n')
 
     def test_unfinished_input_is_detected(self):
@@ -44,7 +44,7 @@ class SessionTest(unittest.TestCase):
     def test_imports_from_the_standard_library(self):
         s = Session()
         self.feed(s, '"गणित.sans" आनीयताम् ।')
-        self.assertEqual(self.feed(s, 'घातः(2, 10)'), '1024\n')
+        self.assertEqual(self.feed(s, 'घातः(२, १०)'), '1024\n')
 
 
 if __name__ == '__main__':
