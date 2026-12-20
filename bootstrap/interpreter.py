@@ -284,13 +284,7 @@ class Interpreter:
 def truthy(val):
     if isinstance(val, bool):
         return val
-    if isinstance(val, int):
-        return val != 0
-    if isinstance(val, str):
-        return val != ''
-    if isinstance(val, SansList):
-        return bool(val.elements)
-    return val is not None
+    raise SansError(f"सत्यता अपेक्ष्यते, {type_name(val)} प्राप्तम्")
 
 
 def iter_len(v):

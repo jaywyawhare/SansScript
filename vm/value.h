@@ -68,7 +68,6 @@ SansList *sans_list_new(void);
 void sans_list_append(SansList *list, Value v);
 void sans_list_append_owned(SansList *list, Value v);
 
-bool val_truthy(Value *v);
 bool val_equal(Value *a, Value *b);
 const char *val_type_name(ValType t);
 

@@ -66,7 +66,7 @@ What sets it apart:
   दा("सीतायै"@सम्प्रदान, "फलम्"@कर्म, "रामः"@कर्तृ) ।    # रामः सीतायै फलम् ददाति
   ```
 
-- **Strict values.** 64-bit integers that error on overflow, no implicit conversions (`"क" * 3` and `1 < "2"` are errors, `1 == सत्य` is `असत्य`), no negative indexing.
+- **Strict values.** 64-bit integers that error on overflow, no implicit conversions (`"क" * 3` and `1 < "2"` are errors, `1 == सत्य` is `असत्य`), no negative indexing, no truthiness (`यदि 0` and `न ""` are errors; conditions must be सत्य/असत्य).
 - **Checked before running.** Unknown names, loop exits outside loops and wrong builtin arity are reported with a line number before anything runs.
 - **Script-aware text.** `स्य अक्षराणि` splits text into written syllables; `#!देवाङ्काः` prints numbers as `१२३`; `#!sandhi` reads fused words like `रामश्च`.
 

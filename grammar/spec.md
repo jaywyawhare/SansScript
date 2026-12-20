@@ -347,13 +347,15 @@ says which types it takes, and anything else stops the program with an error.
 
 `प्रकार(x)` names the type of a value:
 
-| Type | Values | False when |
-|---|---|---|
-| `पूर्णाङ्कः` | 64-bit signed integers | `0` |
-| `पाठः` | Unicode text | `""` |
-| `सत्यता` | `सत्य`, `असत्य` | `असत्य` |
-| `सूची` | Lists (shared when assigned) | `[]` |
-| `क्रिया` | Functions and closures | never |
+| Type | Values |
+|---|---|
+| `पूर्णाङ्कः` | 64-bit signed integers |
+| `पाठः` | Unicode text |
+| `सत्यता` | `सत्य`, `असत्य` |
+| `सूची` | Lists (shared when assigned) |
+| `क्रिया` | Functions and closures |
+
+There is no truthiness. Conditions (`यदि`, `यावत्`) and the operands of `च`, `वा`, `न` must be a सत्यता; anything else is an error (`सत्यता अपेक्ष्यते, पूर्णाङ्कः प्राप्तम्`). Write `स स्य दीर्घता > 0`, not `स`.
 
 ### Arithmetic
 
@@ -367,7 +369,7 @@ says which types it takes, and anything else stops the program with an error.
 
 - `< > <= >=` compare पूर्णाङ्कः with पूर्णाङ्कः, or पाठः with पाठः (by code point). Anything else is an error.
 - `==` and `!=` never fail. Values of different types are unequal (`1 == सत्य` is `असत्य`, `3 == "3"` is `असत्य`); lists compare element by element; functions are equal only to themselves.
-- `च`, `वा`, `न` always give a सत्यता, deciding by truthiness. `च` and `वा` evaluate their right side only when needed.
+- `च`, `वा`, `न` take and give a सत्यता. `च` and `वा` evaluate their right side only when needed, so `असत्य च 5` is `असत्य` without an error.
 
 ### Indexing and Iteration
 

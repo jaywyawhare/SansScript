@@ -97,18 +97,6 @@ void val_decref(Value *v) {
     v->type = VAL_NONE;
 }
 
-bool val_truthy(Value *v) {
-    switch (v->type) {
-    case VAL_INT:  return v->as.i != 0;
-    case VAL_BOOL: return v->as.b;
-    case VAL_STR:  return v->as.str->len > 0;
-    case VAL_LIST: return v->as.list->count > 0;
-    case VAL_FUNC: return true;
-    case VAL_NONE: return false;
-    }
-    return false;
-}
-
 bool val_equal(Value *a, Value *b) {
     if (a->type != b->type) return false;
     switch (a->type) {

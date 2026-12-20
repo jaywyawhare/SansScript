@@ -23,6 +23,11 @@ static void die(const char *fmt, ...) {
 
 #define TN(v) val_type_name((v).type)
 
+static bool need_bool(Value *v) {
+    if (v->type != VAL_BOOL) die("सत्यता अपेक्ष्यते, %s प्राप्तम्", TN(*v));
+    return v->as.b;
+}
+
 __attribute__((noreturn))
 static void type_error2(const char *op, Value *a, Value *b) {
     die("'%s' इत्यस्य अयोग्यौ प्रकारौ: %s, %s", op, TN(*a), TN(*b));
@@ -414,7 +419,7 @@ int vm_run(VM *vm) {
             break;
         }
 
-        case OP_NOT: { Value a = POP(); bool r = !val_truthy(&a); val_decref(&a); PUSH(val_bool(r)); break; }
+        case OP_NOT: { Value a = POP(); bool r = !need_bool(&a); val_decref(&a); PUSH(val_bool(r)); break; }
 
         /* ── Variables ── */
 
@@ -457,7 +462,7 @@ int vm_run(VM *vm) {
         case OP_JMP_IF_FALSE: case OP_JMP_IF_TRUE: {
             int32_t off = READ_I32();
             Value v = POP();
-            if (val_truthy(&v) == (op == OP_JMP_IF_TRUE)) frame->ip += off;
+            if (need_bool(&v) == (op == OP_JMP_IF_TRUE)) frame->ip += off;
             val_decref(&v);
             break;
         }

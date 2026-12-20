@@ -576,7 +576,7 @@ The full grammar is documented in `grammar/spec.md` (613 lines) with:
 | Lines of C (VM) | ~1,750 |
 | Lines of SansScript | ~2,200 (self-hosted compiler) |
 | Lines of SansScript examples | ~210 |
-| Conformance programs | 62, each checked on all three toolchains |
+| Conformance programs | 66, each checked on all three toolchains |
 | Lines of grammar spec | 613 |
 | Lines of Panini engine | ~4,000 |
 | Opcodes | 63 |
