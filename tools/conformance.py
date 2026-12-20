@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run every tests/conformance program through all three toolchains and compare.
 
+Modules the tests import live in tests/conformance/modules/.
 Each test is NAME.sans with NAME.out (expected stdout) and, for programs that
 must fail, NAME.err (expected first line of stderr; exit status must be 1).
 The toolchains are the interpreter, the bootstrap compiler + VM, and the
@@ -56,7 +57,7 @@ def main():
         paths = {
             "interpreter": via_interpreter,
             "bootstrap+vm": via_compiler(lambda s, o: [sys.executable, str(ROOT / "bootstrap" / "sansc.py"), str(s), "-o", str(o)]),
-            "selfhost+vm": via_compiler(lambda s, o: [str(VM), str(gen1), str(s), str(o)]),
+            "selfhost+vm": via_compiler(lambda s, o: [str(VM), str(gen1), str(s), str(o), str(ROOT / "lib")]),
         }
         passed = failed = 0
         for src in sorted(TESTS.glob("*.sans")):

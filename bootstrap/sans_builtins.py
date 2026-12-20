@@ -344,6 +344,9 @@ def prop_get(obj, prop, args):
             if not old:
                 raise SansError("'प्रतिस्थापय' cannot replace empty text")
             return obj.replace(old, new)
+        if prop == 'विभाजय':
+            arity(1)
+            return _split(obj, args[0], prop)
         if prop == 'रिक्तहीनम्':
             arity(0)
             return obj.strip(WHITESPACE)
@@ -450,8 +453,8 @@ def _str_char(s, i):
     return s[i] if 0 <= i < len(s) else ''
 
 
-def _split(s, delim):
-    s, d = need_str('विभज्यताम्', s), need_str('विभज्यताम्', delim)
+def _split(s, delim, op='विभज्यताम्'):
+    s, d = need_str(op, s), need_str(op, delim)
     return SansList(list(s) if d == '' else s.split(d))
 
 

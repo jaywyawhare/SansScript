@@ -378,6 +378,32 @@ static Value list_of_strs(const char *a, const char *b, const char *c) {
 
 /* ── Properties (obj स्य name) ── */
 
+/* s divided at every delim; an empty delim gives the characters. */
+static Value split_text(Value *str, Value *delim, const char *op) {
+    SansStr *s = need_str(op, str);
+    SansStr *d = need_str(op, delim);
+    SansList *l = sans_list_new();
+    if (d->len == 0) {
+        for (size_t off = 0; off < s->len; ) {
+            size_t n = (size_t)utf8_char_bytes((unsigned char)s->data[off]);
+            if (off + n > s->len) n = s->len - off;
+            sans_list_append_owned(l, val_str(s->data + off, n));
+            off += n;
+        }
+    } else {
+        size_t start = 0, i = 0;
+        while (i + d->len <= s->len) {
+            if (memcmp(s->data + i, d->data, d->len) == 0) {
+                sans_list_append_owned(l, val_str(s->data + start, i - start));
+                i += d->len;
+                start = i;
+            } else i++;
+        }
+        sans_list_append_owned(l, val_str(s->data + start, s->len - start));
+    }
+    return val_list_take(l);
+}
+
 #define IS(name) (strcmp(prop, name) == 0)
 #define ARITY(n) do { if (argc != (n)) arity_error(prop, (n), argc); } while (0)
 
@@ -469,6 +495,10 @@ static Value prop_get(VM *vm, Value *obj, const char *prop, Value *args, int arg
             if (n->len > s->len) return val_bool(false);
             size_t at = IS("आरभते") ? 0 : s->len - n->len;
             return val_bool(memcmp(s->data + at, n->data, n->len) == 0);
+        }
+        if (IS("विभाजय")) {
+            ARITY(1);
+            return split_text(obj, &args[0], prop);
         }
         if (IS("रिक्तहीनम्")) {
             ARITY(0);
@@ -933,29 +963,9 @@ int vm_run(VM *vm) {
 
         case OP_SPLIT: {
             Value delim = POP(), str = POP();
-            SansStr *s = need_str("विभज्यताम्", &str);
-            SansStr *d = need_str("विभज्यताम्", &delim);
-            SansList *l = sans_list_new();
-            if (d->len == 0) {
-                for (size_t off = 0; off < s->len; ) {
-                    size_t n = (size_t)utf8_char_bytes((unsigned char)s->data[off]);
-                    if (off + n > s->len) n = s->len - off;
-                    sans_list_append_owned(l, val_str(s->data + off, n));
-                    off += n;
-                }
-            } else {
-                size_t start = 0, i = 0;
-                while (i + d->len <= s->len) {
-                    if (memcmp(s->data + i, d->data, d->len) == 0) {
-                        sans_list_append_owned(l, val_str(s->data + start, i - start));
-                        i += d->len;
-                        start = i;
-                    } else i++;
-                }
-                sans_list_append_owned(l, val_str(s->data + start, s->len - start));
-            }
+            Value r = split_text(&str, &delim, "विभज्यताम्");
             val_decref(&str); val_decref(&delim);
-            PUSH(val_list_take(l));
+            PUSH(r);
             break;
         }
 

@@ -67,4 +67,4 @@ if [[ ! -f "$GEN1" || "$ROOT/compiler/compiler.sans" -nt "$GEN1" ]]; then
   python3 "$ROOT/bootstrap/sansc.py" "$ROOT/compiler/compiler.sans" -o "$GEN1" >/dev/null
 fi
 
-exec "$ROOT/vm/sansvm" "$GEN1" "$INPUT" "$OUT"
+exec "$ROOT/vm/sansvm" "$GEN1" "$INPUT" "$OUT" "$ROOT/lib"

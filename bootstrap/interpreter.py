@@ -5,7 +5,7 @@ from ast_nodes import *
 from resolver import resolve
 from sans_builtins import (BUILTINS, INT_MIN, Output, SansError, SansFunction, SansList, SansMap,
                            arity_error, checked, kind, format_value, is_int, need_index, prop_get,
-                           range_error, type_error1, type_error2, type_name, values_equal)
+                           range_error, type_error1, type_error2, values_equal)
 
 FRAMES_MAX = 1024   # same call-depth limit as the VM, counting the main program
 

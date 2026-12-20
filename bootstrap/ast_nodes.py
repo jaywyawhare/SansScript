@@ -123,6 +123,11 @@ class RemoveStmt(Node):
     key: Any = None
 
 @dataclass
+class ImportStmt(Node):
+    """"<path>" आनीयताम् ।  — replaced by the file's statements before checking"""
+    path: str = ''
+
+@dataclass
 class Block(Node):
     stmts: List[Any] = field(default_factory=list)
 

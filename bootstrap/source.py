@@ -1,0 +1,93 @@
+"""Reading a program from disk: its text, #!sandhi, and the files it imports.
+
+`"<path>" आनीयताम् ।` is replaced by the statements of that file, each file
+once. A path is taken relative to the importing file; a bare file name that is
+not there is looked up in the standard library (lib/). The self-hosted compiler
+resolves imports the same way (see आयात in compiler/compiler.sans).
+"""
+
+import os
+import re
+
+from ast_nodes import ImportStmt, Program
+from lexer import LexerError, preprocess_sandhi, tokenize
+from parser import parse
+from resolver import StaticError
+
+LIB_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'lib')
+
+
+class SourceError(Exception):
+    """A file that cannot be read."""
+
+
+def directory(path):
+    """Everything up to and including the last '/', or '' if there is none."""
+    return path[:path.rfind('/') + 1]
+
+
+def normalize(path):
+    """The path with '.' and 'x/..' segments removed, as a key for 'already imported'."""
+    out = []
+    for seg in path.split('/'):
+        if seg in ('', '.'):
+            continue
+        if seg == '..' and out and out[-1] != '..':
+            out.pop()
+        else:
+            out.append(seg)
+    return ('/' if path.startswith('/') else '') + '/'.join(out)
+
+
+def read_text(path):
+    try:
+        with open(path, encoding='utf-8') as f:
+            source = f.read()
+    except OSError:
+        raise SourceError(f"cannot read file: {path}")
+    if re.search(r'^\s*#!sandhi', source, re.MULTILINE):
+        source = preprocess_sandhi(source)
+    return source
+
+
+def parse_file(path, display=''):
+    """Program of one file; `display` is its name in error messages ('' for the main file)."""
+    source = read_text(path)
+    try:
+        tokens = tokenize(source)
+    except LexerError as e:
+        raise LexerError(e.msg, e.line, e.col, display)
+    return parse(tokens, display)
+
+
+def find_import(importer, rel, lib_dir):
+    joined = rel if rel.startswith('/') else directory(importer) + rel
+    if os.path.isfile(joined):
+        return joined
+    if '/' not in rel and lib_dir and os.path.isfile(os.path.join(lib_dir, rel)):
+        return lib_dir + '/' + rel
+    return None
+
+
+def load_program(path, lib_dir=LIB_DIR):
+    """The main file's program with every import replaced by the imported statements."""
+    seen = {normalize(path)}
+
+    def expand(program, file_path):
+        stmts = []
+        for s in program.stmts:
+            if not isinstance(s, ImportStmt):
+                stmts.append(s)
+                continue
+            target = find_import(file_path, s.path, lib_dir)
+            if target is None:
+                raise StaticError(s.line, f"cannot import '{s.path}': file not found", s.file)
+            key = normalize(target)
+            if key in seen:
+                continue
+            seen.add(key)
+            stmts.extend(expand(parse_file(target, s.path), target))
+        return stmts
+
+    main = parse_file(path)
+    return Program(stmts=expand(main, path), pragmas=main.pragmas, line=1)

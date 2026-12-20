@@ -46,10 +46,15 @@ class ParseError(Exception):
 
 
 class Parser:
-    def __init__(self, tokens: List[Token]):
+    def __init__(self, tokens: List[Token], file=''):
         self.tokens = tokens
         self.pos = 0
         self.strict = False
+        self.file = file      # import path of this file, '' for the main program
+        self.depth = 0        # blocks open around the statement being parsed
+
+    def error(self, msg, tok):
+        return ParseError(msg, tok, self.file)
 
     def peek(self) -> Token:
         return self.tokens[self.pos]
@@ -65,7 +70,7 @@ class Parser:
     def expect(self, tt: TT, msg: str = '') -> Token:
         tok = self.peek()
         if tok.type != tt:
-            raise ParseError(f"expected {describe_expected(tt)}, found {describe_found(tok)}", tok)
+            raise self.error(f"expected {describe_expected(tt)}, found {describe_found(tok)}", tok)
         return self.advance()
 
     def match(self, *types) -> Optional[Token]:
@@ -90,6 +95,11 @@ class Parser:
     # ── Statements ──
 
     def parse_stmt(self):
+        stmt = self.parse_stmt_inner()
+        stmt.file = self.file
+        return stmt
+
+    def parse_stmt_inner(self):
         tok = self.peek()
 
         if tok.type == TT.MAAN:
@@ -207,7 +217,7 @@ class Parser:
             if declared - {''}:
                 for need in VALENCY.get(name_tok.value, []):
                     if need not in declared:
-                        raise ParseError(f"'{name_tok.value}' must declare a {need} parameter", name_tok)
+                        raise self.error(f"'{name_tok.value}' must declare a {need} parameter", name_tok)
         self.expect(TT.DOUBLE_DANDA)
         body = self.parse_block()
         self.expect(TT.ITI)
@@ -228,18 +238,20 @@ class Parser:
             karaka_tok = self.expect(TT.IDENT)
             karaka = karaka_tok.value
             if karaka not in KARAKA_VIBHAKTI:
-                raise ParseError(f"unknown kāraka '{karaka}'", karaka_tok)
+                raise self.error(f"unknown kāraka '{karaka}'", karaka_tok)
             if vibhakti and vibhakti != KARAKA_VIBHAKTI[karaka]:
                 need = KARAKA_VIBHAKTI[karaka]
-                raise ParseError(f"'{name}' is {VIBHAKTI_ENGLISH[vibhakti]} ({vibhakti}), but {karaka} "
+                raise self.error(f"'{name}' is {VIBHAKTI_ENGLISH[vibhakti]} ({vibhakti}), but {karaka} "
                                  f"needs {VIBHAKTI_ENGLISH[need]} ({need})", karaka_tok)
         return Param(name=name, stem=stem, vibhakti=vibhakti,
                      karaka=karaka, line=name_tok.line)
 
     def parse_block(self) -> Block:
         stmts = []
+        self.depth += 1
         while not self.at(TT.ITI, TT.EOF):
             stmts.append(self.parse_stmt())
+        self.depth -= 1
         return Block(stmts=stmts, line=self.peek().line)
 
     def parse_expr_stmt(self):
@@ -281,6 +293,16 @@ class Parser:
             self.expect(TT.DANDA)
             return ExitStmt(value=expr, line=line)
 
+        # "<path>" आनीयताम् ।
+        if self.at(TT.ANIYATAAM):
+            tok = self.advance()
+            if self.depth:
+                raise self.error("'आनीयताम्' only at the top level of a file", tok)
+            if not isinstance(expr, StrLit):
+                raise self.error("'आनीयताम्' needs a file name in quotes", tok)
+            self.expect(TT.DANDA)
+            return ImportStmt(path=expr.value, line=line)
+
         # <expr> प्रतिददातु ।
         if self.at(TT.PRATIDADAATU):
             self.advance()
@@ -307,7 +329,7 @@ class Parser:
                 return ExprStmt(expr=CallExpr(
                     func=Ident(name='__split__', line=line),
                     args=[expr, val2], line=line), line=line)
-            raise ParseError(f"expected a verb after two expressions, found {describe_found(self.peek())}", self.peek())
+            raise self.error(f"expected a verb after two expressions, found {describe_found(self.peek())}", self.peek())
 
         # <path> सञ्चिका पठ्यताम् ।
         if self.at(TT.SANCHIKA):
@@ -479,7 +501,7 @@ class Parser:
         if tok.type == TT.LBRACE:
             return self.parse_map_literal()
 
-        raise ParseError(f"unexpected {describe_found(tok)}", tok)
+        raise self.error(f"unexpected {describe_found(tok)}", tok)
 
     def parse_list_literal(self):
         tok = self.expect(TT.LBRACKET)
@@ -506,6 +528,5 @@ class Parser:
         return MapExpr(keys=keys, values=values, line=tok.line)
 
 
-def parse(tokens: List[Token]) -> Program:
-    p = Parser(tokens)
-    return p.parse()
+def parse(tokens: List[Token], file='') -> Program:
+    return Parser(tokens, file).parse()

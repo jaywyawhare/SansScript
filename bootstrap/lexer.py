@@ -42,6 +42,7 @@ class TT(Enum):
     PRAYATNAH = auto()     # प्रयत्नः (try)
     VIPHALE = auto()       # विफले (on failure)
     APANAYATU = auto()     # अपनयतु (remove)
+    ANIYATAAM = auto()     # आनीयताम् (import)
 
     # Sanskrit operator words
     YOJITAM = auto()       # योजितम् (+)
@@ -128,6 +129,7 @@ KEYWORDS = {
     'प्रयत्नः': TT.PRAYATNAH,
     'विफले': TT.VIPHALE,
     'अपनयतु': TT.APANAYATU,
+    'आनीयताम्': TT.ANIYATAAM,
     # Sanskrit operator words
     'योजितम्': TT.YOJITAM,
     'ऊनितम्': TT.UNITAM,
@@ -161,6 +163,7 @@ VERB_FORM_ALIASES = {
     'योजयति': TT.YOJAYATU,           # present indicative → append
     'पठ्यते': TT.PATHYATAAM,         # present indicative → read
     'अपनयति': TT.APANAYATU,          # present indicative → remove
+    'आनीयते': TT.ANIYATAAM,          # present indicative → import
 }
 # Merge into KEYWORDS for lookup
 KEYWORDS.update(VERB_FORM_ALIASES)
@@ -193,8 +196,9 @@ def _is_ident_char(ch: str) -> bool:
 
 
 class LexerError(Exception):
-    def __init__(self, msg, line, col):
-        super().__init__(located('', line, msg))
+    def __init__(self, msg, line, col, file=''):
+        super().__init__(located(file, line, msg))
+        self.msg = msg
         self.line = line
         self.col = col
 
