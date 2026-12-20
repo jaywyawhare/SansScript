@@ -1,7 +1,7 @@
 # SansScript for VS Code
 
 Highlights `.sans` files: keywords, verbs, built-ins, properties after `स्य`,
-strings, numbers (both digit scripts), `#` and nested `{- -}` comments, and
+strings with `{…}` interpolation, numbers (both digit scripts, and decimals), `#` and nested `{- -}` comments, and
 `#!` pragmas. `॥ … इति` counts as a bracket pair, and Enter after `॥` indents.
 
 Install it by linking this folder into your extensions directory:

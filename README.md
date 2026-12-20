@@ -74,10 +74,22 @@ What sets it apart:
   दा("सीतायै"@सम्प्रदान, "फलम्"@कर्म, "रामः"@कर्तृ) ।    # रामः सीतायै फलम् ददाति
   ```
 
-- **Strict values.** 64-bit integers that error on overflow, no implicit conversions (`"क" * ३` and `१ < "2"` are errors, `१ == सत्य` is `असत्य`), no negative indexing, no truthiness (`यदि ०` and `न ""` are errors; conditions must be सत्य/असत्य).
-- **Checked before running.** Unknown names, loop exits outside loops and wrong builtin arity are reported before anything runs.
-- **Errors that say where.** `error: line 9: index 5 out of range`, with the source line shown, from the interpreter and the VM alike. Catch them with `प्रयत्नः ॥ … इति । विफले द ॥ … इति ।`; raise any value with `त्रुटि(v)`.
-- **Maps and modules.** `{"राम": ३}` maps keep insertion order; `"सूची" आनीयताम् ।` brings in the standard library (map, filter, fold, sort by key, padding, gcd …) or your own files.
+- **Strict values.** 64-bit integers that error on overflow, decimals (`३.१४`) that never mix with them silently, no implicit conversions (`"क" * ३` and `१ < "2"` are errors, `१ == सत्य` is `असत्य`), no negative indexing, no truthiness (`यदि ०` and `न ""` are errors; conditions must be सत्य/असत्य).
+- **Checked before running.** Unknown names (with a guess: `unknown name 'गणन' (did you mean 'गणना'?)`), assignments to `नित्य` constants, loop exits outside loops and wrong builtin arity are reported before anything runs.
+- **Errors that say where.** `error: line 9: index 5 out of range`, with the source line shown, from the interpreter and the VM alike. Catch them with `प्रयत्नः ॥ … इति । विफले द ॥ … इति ।`; raise any value with `त्रुटि(v)`. Clean up with `सर्वथा ॥ … इति ।` after a `प्रयत्नः`, or `अन्ते ॥ … इति ।` anywhere in a block.
+- **Maps and modules.** `{"राम": ३}` maps keep insertion order; `"सूची" आनीयताम् ।` brings in the standard library (map, filter, fold, sort by key, padding, gcd …) or your own files, each as its own namespace: `सूची स्य योगः(अङ्काः)`.
+- **Patterns.** Unpack with `मान [क, ख] युग्म भवतु ।` or `[क, ख] ← [ख, क] ।`, loop with `प्रत्येकम् कोश ए कुञ्जी, मूल्य ॥`, and branch on shape:
+
+  ```
+  आकृति अनुसारम् ॥
+      १ वा २ चेत् ॥ "लघु" मुद्र्यताम् । इति ।
+      {"त्रिज्या": त्र} चेत् ॥ "वृत्त {त्र}" मुद्र्यताम् । इति ।
+      अन्यथा ॥ "अन्य" मुद्र्यताम् । इति ।
+  इति ।
+  ```
+
+- **Text that fills itself in.** `"नमः {नाम}, आयु {आयु + १}"`.
+- **Tests in the file.** `परीक्षा "नाम" ॥ (जोड़(२, ३) समम् ५) अपेक्ष्यताम् । इति ।` is skipped on a normal run; `./sans परीक्षा file.sans` runs only the tests.
 - **Script-aware text.** `स्य अक्षराणि` splits text into written syllables; `#!देवाङ्काः` prints numbers as `१२३`; `#!सन्धिः` reads fused words like `रामश्च`.
 
 See full grammar and semantics: [grammar/spec.md](grammar/spec.md).

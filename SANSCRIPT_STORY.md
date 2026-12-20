@@ -632,6 +632,31 @@ a screen:
   (`editors/vscode/`), and a browser playground (`web/`) running the VM and the
   self-hosted compiler in WebAssembly.
 
+### Borrowed, then made Sanskrit
+
+Then came a look at what Rust, Ruby, Python, C, C++ and Go do well, keeping
+only what fits a language that reads as sentences. Each one is written the
+SansScript way:
+
+| Idea | SansScript |
+|---|---|
+| String interpolation | `"नमः {नाम}"` |
+| Constants | `नित्य सीमा १० भवतु ।` |
+| Pattern matching | `म अनुसारम् ॥ [क, ख] चेत् ॥ … इति । इति ।` ("according to म … if it is") |
+| Unpacking | `मान [क, ख] युग्म भवतु ।`, `[क, ख] ← [ख, क] ।`, `प्रत्येकम् को ए कु, मू ॥` |
+| Repeat n times | `३ वारम् ॥ … इति ।` ("three turns") |
+| finally / defer | `सर्वथा ॥ … इति ।` ("in every case"), `अन्ते ॥ … इति ।` ("at the end") |
+| Tests next to the code | `परीक्षा "नाम" ॥ (क समम् ख) अपेक्ष्यताम् । इति ।` and `./sans परीक्षा file.sans` |
+| Get with a default | `को स्य प्राप्य("क", ०)` |
+| Modules as namespaces | `सूची स्य योगः(…)` |
+| Did-you-mean errors | `unknown name 'गणन' (did you mean 'गणना'?)` |
+| Decimals | `३.१४`, never mixed with integers silently |
+
+Most of these are rewrites in the parser into constructs that already
+existed, so the interpreter, the bootstrap compiler and the self-hosted
+compiler all gained them with little new machinery; only decimals, `वारम्`
+and `सर्वथा` needed new VM instructions.
+
 ## 16. What's Next?
 
 - **JIT compilation**: The bytecode is simple enough for a lightweight JIT

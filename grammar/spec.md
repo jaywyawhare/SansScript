@@ -21,15 +21,18 @@ SansScript is designed with authentic Panini-inspired grammar:
 ### Program Structure
 
 ```ebnf
-program     = { pragma | import_stmt | statement } EOF ;
+program     = { pragma | import_stmt | test_block | statement } EOF ;
 pragma      = "#!" IDENT ;
 import_stmt = STRING_LIT ( "आनीयताम्" | "आनीयते" ) "।" ;   (* top level only *)
 statement   = decl_stmt
             | if_stmt
             | while_stmt
             | foreach_stmt
+            | times_stmt
+            | match_stmt
             | func_def
             | try_stmt
+            | defer_stmt
             | break_stmt
             | continue_stmt
             | expr_stmt ;
@@ -37,7 +40,8 @@ statement   = decl_stmt
 
 ### Imports
 
-`"पथ" आनीयताम् ।` runs another file's top level in place, once: a file
+`"पथ" आनीयताम् ।` runs another file's top level once and makes it a
+**module**: its names are reached through the file's name with `स्य`. A file
 imported a second time, or in a cycle, is skipped. The `.sans` ending may be
 left off (`"सूची"` finds `सूची.sans`). The path is relative to the importing file; a bare name that is not found there comes from the standard
 library in `lib/`:
@@ -48,12 +52,31 @@ library in `lib/`:
 | `पाठ.sans` | `पुनरावर्तय` (repeat), `वामपूरय`, `दक्षिणपूरय` (pad), `पङ्क्तयः` (lines), `शब्दाः` (words) |
 | `गणित.sans` | `निरपेक्षम्` (abs), `अधिकः`, `न्यूनः`, `घातः` (power), `महत्तमापवर्तकः` (gcd), `वर्गमूलम्` (integer square root), `अभाज्यः` (is prime) |
 
+```
+"सूची" आनीयताम् ।
+सूची स्य योगः([१, २, ३]) मुद्र्यताम् ।        # 6
+```
+
+A module's name is its file name without `.sans`, so an imported file must be
+named in Devanagari (`modules/bad-name.sans` cannot be imported), and two
+imported files cannot share a name. Each module has its own top-level names:
+`मान क …` in two files makes two different `क`s. Inside a module, its own
+names are used bare. A name used bare that only a module has gets a hint:
+
+```
+error: line 2: unknown name 'योगः' (it is in 'सूची': write 'सूची स्य योगः')
+error: line 2: module 'सूची' has no 'जोड़'
+```
+
 An error inside an imported file names it: `error: सूची.sans: line 12: …`.
 
 ### Declarations
 
 ```ebnf
-decl_stmt   = "मान" IDENT expr "भवतु" "।" ;
+decl_stmt   = ( "मान" | "नित्य" ) pattern expr "भवतु" "।" ;
+pattern     = IDENT                                   (* "_" ignores the value *)
+            | "[" [ pattern { "," pattern } ] "]"     (* a list of exactly that length *)
+            | "{" expr ":" pattern { "," expr ":" pattern } "}" ;   (* a map with those keys *)
 ```
 
 **Example:**
@@ -63,16 +86,37 @@ decl_stmt   = "मान" IDENT expr "भवतु" "।" ;
 मान सूची [१, २, ३] भवतु ।
 ```
 
+`नित्य` declares a constant: assigning to it, or declaring it again in the
+same block, is an error found before running
+(`cannot assign to constant 'सीमा'`). The value itself is not frozen: a
+constant list can still be appended to.
+
+```
+नित्य सीमा १० भवतु ।
+```
+
+A pattern unpacks a list or map into several names at once. A list pattern
+needs a list of exactly its length; a map pattern needs every key it names
+(other keys are allowed). Anything else is an error (`cannot unpack [1, 2, 3]`).
+
+```
+मान [भागफल, शेष] [७ / २, ७ % २] भवतु ।
+मान [अ, [ब, _]] [१, [२, ३]] भवतु ।
+मान {"नाम": नाम, "आयु": _} व्यक्ति भवतु ।
+```
+
 ### Assignment
 
 ```ebnf
-assign_stmt = ( IDENT | index_expr ) "←" expr "।" ;
+assign_stmt = target "←" expr "।" ;
+target      = IDENT | index_expr | "[" target { "," target } "]" ;
 ```
 
 **Example:**
 ```
 संख्या ← ७ ।
 सूची[०] ← ९९ ।
+[क, ख] ← [ख, क] ।          # swap
 ```
 
 ### Conditionals
@@ -102,7 +146,8 @@ block       = { statement } ;
 ```ebnf
 while_stmt  = "यावत्" expr "॥" block "इति" "।" ;
 
-foreach_stmt= "प्रत्येकम्" expr "ए" IDENT "॥" block "इति" "।" ;
+foreach_stmt= "प्रत्येकम्" expr "ए" ( pattern | IDENT "," pattern ) "॥" block "इति" "।" ;
+times_stmt  = expr "वारम्" "॥" block "इति" "।" ;
 ```
 
 **While example:**
@@ -123,7 +168,49 @@ foreach_stmt= "प्रत्येकम्" expr "ए" IDENT "॥" block "इ
 For-each iterates over:
 - **Lists**: each element
 - **Strings**: each character
+- **Maps**: each key
 - **Integers**: range `[0, n)`
+
+The loop name can be a pattern: `प्रत्येकम् युग्माः ए [सं, अक्ष] ॥`. Two names
+separated by a comma take the position and the element of a list or text, or
+the key and the value of a map:
+
+```
+प्रत्येकम् ["अ", "ब"] ए स्था, मू ॥ "{स्था}={मू}" मुद्र्यताम् । इति ।     # 0=अ, 1=ब
+प्रत्येकम् कोश ए कु, मू ॥ "{कु} → {मू}" मुद्र्यताम् । इति ।
+```
+
+`स वारम् ॥ … इति ।` runs the block `स` times (none if `स` is 0 or less);
+`स` must be a पूर्णाङ्कः. `विरम्यताम्` and `अनुवर्त्यताम्` work inside it.
+
+```
+३ वारम् ॥ "नमः" मुद्र्यताम् । इति ।
+```
+
+### Matching: `अनुसारम्` … `चेत्`
+
+```ebnf
+match_stmt  = expr "अनुसारम्" "॥" { case } [ "अन्यथा" "॥" block "इति" "।" ] "इति" "।" ;
+case        = case_pattern "चेत्" "॥" block "इति" "।" ;
+case_pattern= literal { "वा" literal }        (* any of these values *)
+            | pattern ;                       (* with literals allowed inside *)
+literal     = [ "-" ] INT_LIT | [ "-" ] DEC_LIT | STRING_LIT | "सत्य" | "असत्य" ;
+```
+
+The value is compared with each case in order, and the first that fits runs.
+A literal fits an equal value; a name fits anything and is bound for that
+case's block only; list and map patterns fit as in `मान`, and nest. If no case
+fits and there is no `अन्यथा`, it is an error (`no case matches 4`).
+
+```
+आकृति अनुसारम् ॥
+    ० चेत् ॥ "शून्य" मुद्र्यताम् । इति ।
+    १ वा २ वा ३ चेत् ॥ "लघु" मुद्र्यताम् । इति ।
+    [अ, ब] चेत् ॥ "युग्म: {अ}, {ब}" मुद्र्यताम् । इति ।
+    {"प्रकार": "वृत्त", "त्रिज्या": त्र} चेत् ॥ "वृत्त {त्र}" मुद्र्यताम् । इति ।
+    अन्यथा ॥ "अन्य" मुद्र्यताम् । इति ।
+इति ।
+```
 
 ### Functions
 
@@ -143,10 +230,13 @@ param       = IDENT [ "@" IDENT ] ;
 इति ।
 ```
 
-### Errors: `प्रयत्नः` … `विफले`
+### Errors: `प्रयत्नः` … `विफले` … `सर्वथा`
 
 ```ebnf
-try_stmt    = "प्रयत्नः" "॥" block "इति" "।" "विफले" IDENT "॥" block "इति" "।" ;
+try_stmt    = "प्रयत्नः" "॥" block "इति" "।"
+              [ "विफले" IDENT "॥" block "इति" "।" ]
+              [ "सर्वथा" "॥" block "इति" "।" ] ;      (* at least one of the two *)
+defer_stmt  = "अन्ते" "॥" block "इति" "।" ;
 ```
 
 If anything in the first block fails, the rest of it is skipped and the second
@@ -162,6 +252,60 @@ a map. Errors found before running (unknown names and the like) cannot be caught
 इति ।
 ```
 
+The `सर्वथा` block ("in every case") runs last, however the `प्रयत्नः` part
+ends: normally, with an error (which, if not caught by `विफले`, carries on after
+`सर्वथा` finishes), or by `प्रतिददातु`, `विरम्यताम्` or `अनुवर्त्यताम्`. It does
+not run when the program ends with `निर्गम्यताम्`.
+
+```
+प्रयत्नः ॥
+    सञ्चिका_काम() ।
+इति । सर्वथा ॥
+    "साफ़ किया" मुद्र्यताम् ।
+इति ।
+```
+
+`अन्ते ॥ … इति ।` ("at the end") inside a block saves its body to run when that
+block ends, by any of the same routes. Several run last-first. It is shorthand
+for wrapping the rest of the block in `प्रयत्नः … सर्वथा`, so it is not allowed
+at the top level of a file.
+
+```
+क्रिया काम () ॥
+    "आरम्भ" मुद्र्यताम् ।
+    अन्ते ॥ "समापन" मुद्र्यताम् । इति ।
+    "मध्य" मुद्र्यताम् ।
+इति ।                     # आरम्भ, मध्य, समापन
+```
+
+### Tests: `परीक्षा` and `अपेक्ष्यताम्`
+
+```ebnf
+test_block  = "परीक्षा" STRING_LIT "॥" block "इति" "।" ;   (* top level only *)
+```
+
+`(शर्त) अपेक्ष्यताम् ।` ("let it be expected") is an error
+(`expectation failed`) unless the condition is `सत्य`. It works anywhere.
+
+A `परीक्षा` block is a named test. Running a file normally skips its tests;
+`sans परीक्षा फ़ाइल.sans` runs the file's top level once, then each test in
+order, and prints one line per test (`✓ name` or `✗ name: error`), then a count. It exits with 1 if any
+failed.
+
+```
+क्रिया जोड़ (क, ख) ॥ क + ख प्रतिददातु । इति ।
+परीक्षा "जोड़" ॥
+    (जोड़(२, ३) समम् ५) अपेक्ष्यताम् ।
+इति ।
+```
+```
+$ ./sans परीक्षा गणना.sans
+✓ जोड़
+1 passed, 0 failed
+```
+
+The standard library files in `lib/` carry their own tests.
+
 ### Expression-led Statements
 
 ```ebnf
@@ -174,6 +318,7 @@ expr_stmt   = expr "←" expr "।"                     (* assignment *)
             | expr expr "विभज्यताम्" "।"             (* split *)
             | expr "सञ्चिका" "पठ्यताम्" "।"          (* file read *)
             | expr expr "अपनयतु" "।"                 (* remove a map key or list index *)
+            | expr "अपेक्ष्यताम्" "।"                (* expect: error unless सत्य *)
             | expr "।" ;                             (* bare expression *)
 
 break_stmt  = "विरम्यताम्" "।" ;
@@ -200,10 +345,12 @@ prop_access = "स्य" IDENT [ "(" [ arg_list ] ")" ] ;
 arg_list    = expr { "," expr } ;
 
 primary     = INT_LIT
+            | DEC_LIT
             | STRING_LIT
             | "सत्य"
             | "असत्य"
             | IDENT
+            | IDENT "स्य" IDENT                     (* a module's name *)
             | "(" expr ")"
             | "[" [ expr { "," expr } ] "]"
             | "{" [ expr ":" expr { "," expr ":" expr } ] "}" ;   (* map *)
@@ -292,6 +439,14 @@ Write `{ -१: …}` with a space: `{-` opens a comment.
 | `विफले` | VIPHALE | on failure | वि + फल, locative |
 | `अपनयतु` | APANAYATU | remove (let take away) | अप + √नी (to lead), imperative |
 | `आनीयताम्` | ANIYATAAM | import (let be brought) | आ + √नी, passive imp. |
+| `नित्य` | NITYA | constant (declaration) | नित्य (eternal) |
+| `अनुसारम्` | ANUSAARAM | match (according to) | अनु + √सृ (to follow) |
+| `चेत्` | CHET | case (if it is) | conditional particle |
+| `वारम्` | VAARAM | times (repeat) | वार (a turn) |
+| `सर्वथा` | SARVATHAA | finally (in every case) | सर्व + था |
+| `अन्ते` | ANTE | defer (at the end) | अन्त, locative |
+| `परीक्षा` | PAREEKSHAA | test block | परि + √ईक्ष् (to examine) |
+| `अपेक्ष्यताम्` | APEKSHYATAAM | expect (let be expected) | अप + √ईक्ष्, passive imp. |
 
 #### Sanskrit Operator Words
 
@@ -343,14 +498,29 @@ INT_LIT     = deva_digit { deva_digit } ;
 deva_digit  = "०" | "१" | ... | "९" ;
 ```
 
-`४२` is the integer 42. Output uses `0-9` unless the program has `#!देवाङ्काः`.
+```
+DEC_LIT     = deva_digit { deva_digit } "." deva_digit { deva_digit } ;
+```
+
+`४२` is the integer 42; `३.१४` is a decimal. Both digits sides are needed: `१.`
+and `.५` are errors. Output uses `0-9` unless the program has `#!देवाङ्काः`.
 
 ### String Literals
 
 ```
 STRING_LIT  = '"' { string_char } '"' ;
 string_char = escape_seq | any_char_except_quote_or_newline ;
-escape_seq  = "\" ( "n" | "t" | "\" | '"' ) ;
+escape_seq  = "\" ( "n" | "t" | "\" | '"' | "{" | "}" ) ;
+```
+
+`{expr}` inside text puts the value of `expr` there, formatted as
+`मुद्र्यताम्` would. `"नमः {नाम}!"` is `("नमः " + (नाम) + "!")`, so any
+expression works, including one with its own text: `"{"[" + नाम + "]"}"`.
+Write `\{` for a literal brace; `{}` with nothing inside, or a `{` without
+its `}`, is an error.
+
+```
+"{सङ्ख्या} + {सङ्ख्या} = {सङ्ख्या + सङ्ख्या}" मुद्र्यताम् ।     # 3 + 3 = 6
 ```
 
 ### Comments
@@ -398,6 +568,7 @@ virāma, nukta, anusvāra, visarga, ZWJ/ZWNJ) or a consonant that follows a vir�
 | `संयोजय(वि)` | सूची | पाठः | Elements as text, joined with `वि` |
 | `कुञ्जिकाः` | कोशः | सूची | Keys, in insertion order |
 | `मूल्यानि` | कोशः | सूची | Values, in insertion order |
+| `प्राप्य(k, d)` | कोशः, सूची | any | The value at key or index `k`, or `d` if there is none |
 | `अस्ति(k)` | कोशः | सत्यता | Whether `k` is a key |
 | `पाठरूपम्` | any | पाठः | The value as `मुद्र्यताम्` prints it |
 
@@ -417,6 +588,7 @@ says which types it takes, and anything else stops the program with an error.
 | Type | Values |
 |---|---|
 | `पूर्णाङ्कः` | 64-bit signed integers |
+| `दशमलवः` | Decimals (64-bit floating point) |
 | `पाठः` | Unicode text |
 | `सत्यता` | `सत्य`, `असत्य` |
 | `सूची` | Lists (shared when assigned) |
@@ -432,10 +604,13 @@ There is no truthiness. Conditions (`यदि`, `यावत्`) and the oper
 - `/` truncates toward zero: `-७ / २` is `-3`. `%` takes the sign of the dividend: `-७ % २` is `-1`.
 - Dividing by zero is an error (`division by zero`).
 - `+` with a पाठः on either side joins the two as text, formatting the other side as `मुद्र्यताम्` would. No other operator accepts text: `"क" * ३` is an error.
+- The same operators take two दशमलवः. Integers and decimals never mix (`'+' cannot take decimal and int`): convert with `दशमलव(न)` or `पूर्णम्(द)`, which drops the fraction toward zero. `दशमलव` also reads text (`दशमलव("-१२.५")`).
+- A decimal division by zero is an error, and so is a result too large to hold (`decimal overflow`); there is no infinity or NaN.
+- Decimals print in the shortest form that reads back as the same number, with at least one digit after the point: `२.०` prints `2.0`, `०.१ + ०.२` prints `0.30000000000000004`, very large or small ones in exponent form (`1e+21`).
 
 ### Comparison and Logic
 
-- `< > <= >=` compare पूर्णाङ्कः with पूर्णाङ्कः, or पाठः with पाठः (by code point). Anything else is an error.
+- `< > <= >=` compare पूर्णाङ्कः with पूर्णाङ्कः, दशमलवः with दशमलवः, or पाठः with पाठः (by code point). Anything else is an error.
 - `==` and `!=` never fail. Values of different types are unequal (`१ == सत्य` is `असत्य`, `३ == "3"` is `असत्य`); lists compare element by element, maps key by key in any order; functions are equal only to themselves.
 - `च`, `वा`, `न` take and give a सत्यता. `च` and `वा` evaluate their right side only when needed, so `असत्य च ५` is `असत्य` without an error.
 
@@ -479,14 +654,14 @@ line (and the file, for an imported one) on standard error; the command-line
 tools also show the line itself:
 
 ```
-error: line 4: unknown name 'फलम'               (found before running)
+error: line 4: unknown name 'फलम' (did you mean 'फलम्'?)   (found before running)
      4 | फलम मुद्र्यताम् ।
 error: line 9: index 5 out of range             (found while running)
 error: सूची.sans: line 12: division by zero     (inside an imported file)
 ```
 
 The messages are in English; type names in them are `int`, `text`, `bool`,
-`list`, `map`, `function`. `त्रुटि(सन्देश)` raises an error with your own value,
+`decimal`, `list`, `map`, `function`. `त्रुटि(सन्देश)` raises an error with your own value,
 printed as given (`error: मेरा दोष`), and `प्रयत्नः` … `विफले` catches errors.
 
 ---
