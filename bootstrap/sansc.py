@@ -25,14 +25,14 @@ def main():
         with open(path, encoding='utf-8') as f:
             source = f.read()
     except OSError:
-        print(f"त्रुटि: सञ्चिका पठितुं न शक्यते: {path}", file=sys.stderr)
+        print(f"error: cannot read file: {path}", file=sys.stderr)
         sys.exit(1)
     try:
         if re.search(r'^\s*#!sandhi', source, re.MULTILINE):
             source = preprocess_sandhi(source)
         Compiler().compile(parse(tokenize(source))).write(out)
     except (LexerError, ParseError, StaticError, CompileError) as e:
-        print(f"त्रुटि: {e}", file=sys.stderr)
+        print(f"error: {e}", file=sys.stderr)
         sys.exit(1)
     print(f"Compiled: {path} -> {out}")
 

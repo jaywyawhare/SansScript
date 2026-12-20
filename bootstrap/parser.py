@@ -1,10 +1,10 @@
 """SansScript Parser — recursive descent, SOV word order."""
 
 from typing import List, Optional
-from lexer import Token, TT
+from lexer import KEYWORDS, SYMBOLS, Token, TT
 from ast_nodes import *
 
-from sans_builtins import split_vibhakti
+from sans_builtins import located, split_vibhakti
 
 KARAKA_VIBHAKTI = {
     'कर्तृ': 'प्रथमा', 'कर्म': 'द्वितीया', 'करण': 'तृतीया', 'सम्प्रदान': 'चतुर्थी',
@@ -19,9 +19,29 @@ VALENCY = {
 }
 
 
+# English names of the grammatical cases, for error messages.
+VIBHAKTI_ENGLISH = {
+    'प्रथमा': 'nominative', 'द्वितीया': 'accusative', 'तृतीया': 'instrumental', 'चतुर्थी': 'dative',
+    'पञ्चमी': 'ablative', 'षष्ठी': 'genitive', 'सप्तमी': 'locative',
+}
+
+TOKEN_NAMES = {TT.INT: 'a number', TT.STRING: 'text', TT.IDENT: 'a name', TT.EOF: 'end of file',
+               TT.PRAGMA: 'a pragma'}
+
+
+def describe_expected(tt):
+    if tt in TOKEN_NAMES:
+        return TOKEN_NAMES[tt]
+    return f"'{SYMBOLS.get(tt) or next(w for w, t in KEYWORDS.items() if t == tt)}'"
+
+
+def describe_found(tok):
+    return 'end of file' if tok.type == TT.EOF else f"'{tok.value}'"
+
+
 class ParseError(Exception):
-    def __init__(self, msg, token=None):
-        super().__init__(f"पङ्क्ति {token.line if token else '?'}: {msg}")
+    def __init__(self, msg, token=None, file=''):
+        super().__init__(located(file, token.line if token else 0, msg))
         self.token = token
 
 
@@ -45,7 +65,7 @@ class Parser:
     def expect(self, tt: TT, msg: str = '') -> Token:
         tok = self.peek()
         if tok.type != tt:
-            raise ParseError(msg or f"Expected {tt.name}, got {tok.type.name} ({tok.value!r})", tok)
+            raise ParseError(f"expected {describe_expected(tt)}, found {describe_found(tok)}", tok)
         return self.advance()
 
     def match(self, *types) -> Optional[Token]:
@@ -98,16 +118,16 @@ class Parser:
 
     def parse_decl(self):
         tok = self.expect(TT.MAAN)
-        name_tok = self.expect(TT.IDENT, "Expected variable name after मान")
+        name_tok = self.expect(TT.IDENT)
         expr = self.parse_expr()
-        self.expect(TT.BHAVATU, "Expected भवतु")
+        self.expect(TT.BHAVATU)
         self.expect(TT.DANDA)
         return DeclStmt(name=name_tok.value, value=expr, line=tok.line)
 
     def parse_if(self):
         tok = self.expect(TT.YADI)
         cond = self.parse_expr()
-        self.expect(TT.TARHI, "Expected तर्हि after condition")
+        self.expect(TT.TARHI)
         self.expect(TT.DOUBLE_DANDA)
         body = self.parse_block()
         self.expect(TT.ITI)
@@ -118,17 +138,14 @@ class Parser:
 
         while self.at(TT.ATHAVA):
             self.advance()
-            if self.at(TT.YADI):
-                self.advance()
-                econd = self.parse_expr()
-                self.expect(TT.TARHI)
-                self.expect(TT.DOUBLE_DANDA)
-                ebody = self.parse_block()
-                self.expect(TT.ITI)
-                self.expect(TT.DANDA)
-                elif_clauses.append((econd, ebody))
-            else:
-                raise ParseError("Expected यदि after अथवा", self.peek())
+            self.expect(TT.YADI)
+            econd = self.parse_expr()
+            self.expect(TT.TARHI)
+            self.expect(TT.DOUBLE_DANDA)
+            ebody = self.parse_block()
+            self.expect(TT.ITI)
+            self.expect(TT.DANDA)
+            elif_clauses.append((econd, ebody))
 
         if self.at(TT.ANYATHA):
             self.advance()
@@ -152,8 +169,8 @@ class Parser:
     def parse_foreach(self):
         tok = self.expect(TT.PRATYEKAM)
         iterable = self.parse_expr()
-        self.expect(TT.E, "Expected ए after iterable")
-        var_tok = self.expect(TT.IDENT, "Expected variable name after ए")
+        self.expect(TT.E)
+        var_tok = self.expect(TT.IDENT)
         self.expect(TT.DOUBLE_DANDA)
         body = self.parse_block()
         self.expect(TT.ITI)
@@ -167,8 +184,8 @@ class Parser:
         body = self.parse_block()
         self.expect(TT.ITI)
         self.expect(TT.DANDA)
-        self.expect(TT.VIPHALE, "Expected विफले after प्रयत्नः block")
-        var_tok = self.expect(TT.IDENT, "Expected variable name after विफले")
+        self.expect(TT.VIPHALE)
+        var_tok = self.expect(TT.IDENT)
         self.expect(TT.DOUBLE_DANDA)
         handler = self.parse_block()
         self.expect(TT.ITI)
@@ -177,7 +194,7 @@ class Parser:
 
     def parse_funcdef(self):
         tok = self.expect(TT.KRIYA)
-        name_tok = self.expect(TT.IDENT, "Expected function name")
+        name_tok = self.expect(TT.IDENT)
         self.expect(TT.LPAREN)
         params = []
         if not self.at(TT.RPAREN):
@@ -190,7 +207,7 @@ class Parser:
             if declared - {''}:
                 for need in VALENCY.get(name_tok.value, []):
                     if need not in declared:
-                        raise ParseError(f"'{name_tok.value}' क्रियायै '{need}' कारकः आवश्यकः", name_tok)
+                        raise ParseError(f"'{name_tok.value}' must declare a {need} parameter", name_tok)
         self.expect(TT.DOUBLE_DANDA)
         body = self.parse_block()
         self.expect(TT.ITI)
@@ -203,18 +220,19 @@ class Parser:
         Syntax: <ident> or <ident>@<karaka>
         Examples: सूची, सूचीः@कर्तृ, फलम्@कर्म
         """
-        name_tok = self.expect(TT.IDENT, "Expected parameter name")
+        name_tok = self.expect(TT.IDENT)
         name = name_tok.value
         stem, vibhakti = split_vibhakti(name)
         karaka = ''
         if self.match(TT.AT):
-            karaka_tok = self.expect(TT.IDENT, "Expected kāraka name after @")
+            karaka_tok = self.expect(TT.IDENT)
             karaka = karaka_tok.value
             if karaka not in KARAKA_VIBHAKTI:
-                raise ParseError(f"अज्ञातः कारकः '{karaka}'", karaka_tok)
+                raise ParseError(f"unknown kāraka '{karaka}'", karaka_tok)
             if vibhakti and vibhakti != KARAKA_VIBHAKTI[karaka]:
-                raise ParseError(f"'{name}' इत्यस्य '{karaka}' कारकाय {KARAKA_VIBHAKTI[karaka]} "
-                                 f"विभक्तिः अपेक्षिता, {vibhakti} प्राप्ता", karaka_tok)
+                need = KARAKA_VIBHAKTI[karaka]
+                raise ParseError(f"'{name}' is {VIBHAKTI_ENGLISH[vibhakti]} ({vibhakti}), but {karaka} "
+                                 f"needs {VIBHAKTI_ENGLISH[need]} ({need})", karaka_tok)
         return Param(name=name, stem=stem, vibhakti=vibhakti,
                      karaka=karaka, line=name_tok.line)
 
@@ -289,7 +307,7 @@ class Parser:
                 return ExprStmt(expr=CallExpr(
                     func=Ident(name='__split__', line=line),
                     args=[expr, val2], line=line), line=line)
-            raise ParseError("Expected verb after two expressions", self.peek())
+            raise ParseError(f"expected a verb after two expressions, found {describe_found(self.peek())}", self.peek())
 
         # <path> सञ्चिका पठ्यताम् ।
         if self.at(TT.SANCHIKA):
@@ -403,7 +421,7 @@ class Parser:
             elif self.at(TT.SYA):
                 # Genitive property access: expr स्य prop
                 self.advance()
-                prop_tok = self.expect(TT.IDENT, "Expected property name after स्य")
+                prop_tok = self.expect(TT.IDENT)
                 prop_args = None
                 if self.at(TT.LPAREN):
                     self.advance()
@@ -423,7 +441,7 @@ class Parser:
         args.append(self.parse_expr())
         karaka = ''
         if self.match(TT.AT):
-            karaka = self.expect(TT.IDENT, "Expected kāraka name after @").value
+            karaka = self.expect(TT.IDENT).value
         karakas.append(karaka)
 
     def parse_primary(self):
@@ -461,7 +479,7 @@ class Parser:
         if tok.type == TT.LBRACE:
             return self.parse_map_literal()
 
-        raise ParseError(f"Unexpected token: {tok.type.name} ({tok.value!r})", tok)
+        raise ParseError(f"unexpected {describe_found(tok)}", tok)
 
     def parse_list_literal(self):
         tok = self.expect(TT.LBRACKET)
@@ -480,7 +498,7 @@ class Parser:
         if not self.at(TT.RBRACE):
             while True:
                 keys.append(self.parse_expr())
-                self.expect(TT.COLON, "Expected : after map key")
+                self.expect(TT.COLON)
                 values.append(self.parse_expr())
                 if not self.match(TT.COMMA):
                     break

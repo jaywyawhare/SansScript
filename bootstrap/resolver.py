@@ -8,7 +8,7 @@ only ever see positional calls.
 """
 
 from ast_nodes import *
-from sans_builtins import located
+from sans_builtins import arity_message, located
 
 BUILTIN_ARITY = {
     'सञ्चिका_पढ़': 1, 'सञ्चिका_लिख': 2, 'प्रकार': 1, 'बाइट_मान': 2,
@@ -23,8 +23,6 @@ class StaticError(Exception):
         super().__init__(located(file, line, msg))
 
 
-def arity_message(name, want, got):
-    return f"'{name}' {want} तर्कान् अपेक्षते, {got} दत्ताः"
 
 
 class _Func:
@@ -106,9 +104,9 @@ class Resolver:
             if isinstance(s.target, Ident):
                 kind = self.lookup(s.target.name, fn)
                 if kind is None:
-                    raise self.error(s.line, f"अज्ञातं नाम '{s.target.name}'")
+                    raise self.error(s.line, f"unknown name '{s.target.name}'")
                 if kind in ('captured', 'self'):
-                    raise self.error(s.line, f"गृहीतं नाम '{s.target.name}' परिवर्तयितुं न शक्यते")
+                    raise self.error(s.line, f"cannot assign to '{s.target.name}': it belongs to an enclosing function")
             else:
                 self.expr(s.target, fn)
         elif isinstance(s, (PrintStmt, ExitStmt, ReturnStmt)):
@@ -116,7 +114,7 @@ class Resolver:
         elif isinstance(s, (BreakStmt, ContinueStmt)):
             if fn.loops == 0:
                 word = 'विरम्यताम्' if isinstance(s, BreakStmt) else 'अनुवर्त्यताम्'
-                raise self.error(s.line, f"'{word}' चक्रात् बहिः")
+                raise self.error(s.line, f"'{word}' outside a loop")
         elif isinstance(s, AppendStmt):
             self.expr(s.lst, fn)
             self.expr(s.value, fn)
@@ -162,7 +160,7 @@ class Resolver:
     def expr(self, e, fn):
         if isinstance(e, Ident):
             if self.lookup(e.name, fn) is None:
-                raise self.error(e.line, f"अज्ञातं नाम '{e.name}'")
+                raise self.error(e.line, f"unknown name '{e.name}'")
         elif isinstance(e, ListExpr):
             for x in e.elements:
                 self.expr(x, fn)
@@ -202,7 +200,7 @@ class Resolver:
     def order_karaka_args(self, e, fn):
         name = e.func.name if isinstance(e.func, Ident) else None
         if name is None or name not in self.functions or self.lookup(name, fn) != 'global':
-            raise self.error(e.line, "कारक-तर्काः केवलं ज्ञातायाः क्रियायाः")
+            raise self.error(e.line, "kāraka arguments need a top-level function called by name")
         params = self.functions[name].params
         if len(e.args) != len(params):
             raise self.error(e.line, arity_message(name, len(params), len(e.args)))
@@ -212,9 +210,9 @@ class Resolver:
                 continue
             matches = [i for i, p in enumerate(params) if p.karaka == karaka]
             if not matches:
-                raise self.error(e.line, f"'{name}' क्रियायाः '{karaka}' कारकः नास्ति")
+                raise self.error(e.line, f"'{name}' has no {karaka} parameter")
             if slots[matches[0]] is not None:
-                raise self.error(e.line, f"'{karaka}' कारकः द्विवारं दत्तः")
+                raise self.error(e.line, f"{karaka} given twice")
             slots[matches[0]] = arg
         free = iter(i for i, s in enumerate(slots) if s is None)
         for arg, karaka in zip(e.args, e.karakas):

@@ -116,7 +116,7 @@ static const char *verify_function(const SanbModule *m, const FuncInfo *f) {
 }
 
 static SanbModule *fail(SanbModule *m, uint8_t *buf, const char *path, const char *why) {
-    fprintf(stderr, "त्रुटि: '%s' अयोग्या .sanb सञ्चिका (%s)\n", path, why);
+    fprintf(stderr, "error: '%s' is not a valid .sanb file (%s)\n", path, why);
     sanb_free(m);
     free(buf);
     return NULL;
@@ -125,7 +125,7 @@ static SanbModule *fail(SanbModule *m, uint8_t *buf, const char *path, const cha
 SanbModule *sanb_load(const char *path) {
     FILE *f = fopen(path, "rb");
     if (!f) {
-        fprintf(stderr, "त्रुटि: सञ्चिका पठितुं न शक्यते: %s\n", path);
+        fprintf(stderr, "error: cannot read file: %s\n", path);
         return NULL;
     }
     fseek(f, 0, SEEK_END);

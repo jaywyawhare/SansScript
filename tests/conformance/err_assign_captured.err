@@ -1,1 +1,1 @@
-त्रुटि: पङ्क्ति 4: गृहीतं नाम 'क' परिवर्तयितुं न शक्यते
+error: line 4: cannot assign to 'क': it belongs to an enclosing function

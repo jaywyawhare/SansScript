@@ -235,7 +235,7 @@ class Compiler:
                 self.compile_expr(stmt.target.index)
                 self.emit(Op.INDEX_SET)
             else:
-                raise CompileError(f"पङ्क्ति {stmt.line}: अयोग्यं लक्ष्यम्")
+                raise CompileError(f"line {stmt.line}: cannot assign to this")
 
         elif isinstance(stmt, PrintStmt):
             self.compile_expr(stmt.value)

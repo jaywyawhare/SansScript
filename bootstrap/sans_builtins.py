@@ -12,8 +12,8 @@ INT_MIN, INT_MAX = -(1 << 63), (1 << 63) - 1
 
 
 def located(file, line, msg):
-    """'[file: ]पङ्क्ति N: msg', the one form every toolchain reports a located error in."""
-    return f"{file + ': ' if file else ''}पङ्क्ति {line}: {msg}"
+    """'[file: ]line N: msg', the one form every toolchain reports a located error in."""
+    return f"{file + ': ' if file else ''}line {line}: {msg}"
 
 
 class SansError(Exception):
@@ -67,12 +67,12 @@ class SansMap:
 
 def need_key(v):
     if not (is_int(v) or isinstance(v, str)):
-        raise SansError("कोशस्य कुञ्जिका पूर्णाङ्कः पाठः वा भवेत्")
+        raise SansError("map keys must be int or text")
     return v
 
 
 def missing_key(k):
-    return SansError(f"कुञ्जिका '{format_value(k)}' नास्ति")
+    return SansError(f"key '{format_value(k)}' not found")
 
 
 class SansFunction:
@@ -81,6 +81,15 @@ class SansFunction:
         self.params = params
         self.body = body
         self.env = env
+
+
+ENGLISH_TYPE = {'पूर्णाङ्कः': 'int', 'पाठः': 'text', 'सत्यता': 'bool', 'सूची': 'list',
+                'कोशः': 'map', 'क्रिया': 'function', 'शून्यम्': 'nothing'}
+
+
+def kind(v):
+    """English name of v's type, as error messages give it."""
+    return ENGLISH_TYPE[type_name(v)]
 
 
 def type_name(v):
@@ -104,24 +113,28 @@ def is_int(v):
 
 
 def type_error2(op, a, b):
-    return SansError(f"'{op}' इत्यस्य अयोग्यौ प्रकारौ: {type_name(a)}, {type_name(b)}")
+    return SansError(f"'{op}' cannot take {kind(a)} and {kind(b)}")
 
 
 def type_error1(op, a):
-    return SansError(f"'{op}' इत्यस्य अयोग्यः प्रकारः: {type_name(a)}")
+    return SansError(f"'{op}' cannot take {kind(a)}")
 
 
 def range_error(i):
-    return SansError(f"सूचकाङ्कः {i} सीमातः बहिः")
+    return SansError(f"index {i} out of range")
 
 
 def arity_error(name, want, got):
-    return SansError(f"'{name}' {want} तर्कान् अपेक्षते, {got} दत्ताः")
+    return SansError(arity_message(name, want, got))
+
+
+def arity_message(name, want, got):
+    return f"'{name}' takes {want} argument{'' if want == 1 else 's'}, got {got}"
 
 
 def checked(n):
     if n < INT_MIN or n > INT_MAX:
-        raise SansError("पूर्णाङ्क-सीमा अतिक्रान्ता")
+        raise SansError("integer overflow")
     return n
 
 
@@ -133,7 +146,7 @@ def need_int(op, v):
 
 def need_index(v):
     if not is_int(v):
-        raise SansError("सूचकाङ्कः पूर्णाङ्कः भवेत्")
+        raise SansError("index must be an int")
     return v
 
 
@@ -329,7 +342,7 @@ def prop_get(obj, prop, args):
             arity(2)
             old, new = need_str(prop, args[0]), need_str(prop, args[1])
             if not old:
-                raise SansError("'प्रतिस्थापय' रिक्तं पाठं न स्वीकरोति")
+                raise SansError("'प्रतिस्थापय' cannot replace empty text")
             return obj.replace(old, new)
         if prop == 'रिक्तहीनम्':
             arity(0)
@@ -363,7 +376,7 @@ def prop_get(obj, prop, args):
             if argc != 0:
                 raise arity_error(prop, 0, argc)
             return SansList(aksharas(obj))
-    raise SansError(f"'{type_name(obj)}' इत्यस्य गुणः '{prop}' नास्ति")
+    raise SansError(f"{kind(obj)} has no property '{prop}'")
 
 
 # ── Built-in functions ──
@@ -373,7 +386,7 @@ def _file_read(path):
         with open(need_str('सञ्चिका_पढ़', path), encoding='utf-8', errors='replace', newline='') as f:
             return f.read()
     except OSError:
-        raise SansError(f"सञ्चिका पठितुं न शक्यते: {path}")
+        raise SansError(f"cannot read file: {path}")
 
 
 def _file_write(path, data):
@@ -386,14 +399,14 @@ def _file_write(path, data):
             with open(path, 'w', encoding='utf-8', newline='') as f:
                 f.write(format_value(data))
     except OSError:
-        raise SansError(f"सञ्चिकां लेखितुं न शक्यते: {path}")
+        raise SansError(f"cannot write file: {path}")
     return 0
 
 
 def _fromcharcode(n):
     cp = need_int('अंकवर्ण', n)
     if cp < 0 or cp > 0x10FFFF or 0xD800 <= cp <= 0xDFFF:
-        raise SansError(f"'अंकवर्ण' अयोग्यः वर्णाङ्कः {cp}")
+        raise SansError(f"'अंकवर्ण': invalid code point {cp}")
     return chr(cp)
 
 
@@ -421,7 +434,7 @@ def _to_int(v):
         raise type_error1('अभि_पाठ', v)
     n = parse_int(v)
     if n is None:
-        raise SansError(f"'{v}' पूर्णाङ्कः नास्ति")
+        raise SansError(f"'{v}' is not an integer")
     return n
 
 

@@ -1,12 +1,12 @@
-दोषः: शून्येन भागः
+दोषः: division by zero
 404
 सूची
 210
 3
 बाह्य
-पुनः: शून्येन भागः
-आह्वान-सीमा अतिक्रान्ता
+पुनः: division by zero
+call depth limit (1024) exceeded
 42
-सूचकाङ्कः 5 सीमातः बहिः
-'<' इत्यस्य अयोग्यौ प्रकारौ: पाठः, पूर्णाङ्कः
+index 5 out of range
+'<' cannot take text and int
 ठीक

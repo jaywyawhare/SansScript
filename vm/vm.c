@@ -20,7 +20,7 @@ static void print_location(void) {
     const LineEntry *e = sanb_line_at(m, (uint32_t)(f->ip - 1 - m->code));
     if (!e) return;
     if (e->file != SANB_NO_FILE) fprintf(stderr, "%s: ", m->strings[e->file]);
-    fprintf(stderr, "पङ्क्ति %u: ", e->line);
+    fprintf(stderr, "line %u: ", e->line);
 }
 
 static void push(VM *vm, Value v);
@@ -45,7 +45,7 @@ static void throw_value(Value v) {
 __attribute__((noreturn))
 static void fail_uncaught(const char *msg, int located) {
     fflush(stdout);
-    fputs("त्रुटि: ", stderr);
+    fputs("error: ", stderr);
     if (located) print_location();
     fputs(msg, stderr);
     fputc('\n', stderr);
@@ -67,31 +67,46 @@ static void die(const char *fmt, ...) {
     fail_uncaught(msg, 1);
 }
 
+/* English name of a value's type, as error messages give it. */
+static const char *type_english(ValType t) {
+    switch (t) {
+    case VAL_INT:  return "int";
+    case VAL_BOOL: return "bool";
+    case VAL_STR:  return "text";
+    case VAL_LIST: return "list";
+    case VAL_MAP:  return "map";
+    case VAL_FUNC: return "function";
+    case VAL_NONE: return "nothing";
+    }
+    return "?";
+}
+
 #define TN(v) val_type_name((v).type)
+#define EN(v) type_english((v).type)
 
 static bool need_bool(Value *v) {
-    if (v->type != VAL_BOOL) die("सत्यता अपेक्ष्यते, %s प्राप्तम्", TN(*v));
+    if (v->type != VAL_BOOL) die("condition must be a bool, got %s", EN(*v));
     return v->as.b;
 }
 
 __attribute__((noreturn))
 static void type_error2(const char *op, Value *a, Value *b) {
-    die("'%s' इत्यस्य अयोग्यौ प्रकारौ: %s, %s", op, TN(*a), TN(*b));
+    die("'%s' cannot take %s and %s", op, EN(*a), EN(*b));
 }
 
 __attribute__((noreturn))
 static void type_error1(const char *op, Value *a) {
-    die("'%s' इत्यस्य अयोग्यः प्रकारः: %s", op, TN(*a));
+    die("'%s' cannot take %s", op, EN(*a));
 }
 
 __attribute__((noreturn))
 static void range_error(int64_t idx) {
-    die("सूचकाङ्कः %lld सीमातः बहिः", (long long)idx);
+    die("index %lld out of range", (long long)idx);
 }
 
 __attribute__((noreturn))
 static void arity_error(const char *name, int want, int got) {
-    die("'%s' %d तर्कान् अपेक्षते, %d दत्ताः", name, want, got);
+    die("'%s' takes %d argument%s, got %d", name, want, want == 1 ? "" : "s", got);
 }
 
 /* ── Text buffer ── */
@@ -254,12 +269,12 @@ void vm_free(VM *vm) {
 /* ── Stack ── */
 
 static void push(VM *vm, Value v) {
-    if (vm->sp >= STACK_MAX) die("ढेर-सीमा अतिक्रान्ता");
+    if (vm->sp >= STACK_MAX) die("stack overflow");
     vm->stack[vm->sp++] = v;
 }
 
 static Value pop(VM *vm) {
-    if (vm->sp <= 0) die("अयोग्यं bytecode");
+    if (vm->sp <= 0) die("invalid bytecode");
     Value v = vm->stack[--vm->sp];
     vm->stack[vm->sp] = val_none();
     return v;
@@ -285,7 +300,7 @@ static int64_t need_int(const char *op, Value *v) {
 }
 
 static int64_t need_index(Value *v) {
-    if (v->type != VAL_INT) die("सूचकाङ्कः पूर्णाङ्कः भवेत्");
+    if (v->type != VAL_INT) die("index must be an int");
     return v->as.i;
 }
 
@@ -295,13 +310,13 @@ static SansStr *need_str(const char *op, Value *v) {
 }
 
 static void need_key(Value *v) {
-    if (v->type != VAL_INT && v->type != VAL_STR) die("कोशस्य कुञ्जिका पूर्णाङ्कः पाठः वा भवेत्");
+    if (v->type != VAL_INT && v->type != VAL_STR) die("map keys must be int or text");
 }
 
-/* "कुञ्जिका 'k' नास्ति", built before the caller lets go of the key. */
+/* "key 'k' not found", built before the caller lets go of the key. */
 static void missing_key_msg(VM *vm, Value *key, char *out, size_t n) {
     Value s = value_to_str(vm, key);
-    snprintf(out, n, "कुञ्जिका '%s' नास्ति", s.as.str->data);
+    snprintf(out, n, "key '%s' not found", s.as.str->data);
     val_decref(&s);
 }
 
@@ -336,7 +351,7 @@ static int sort_cmp(const void *x, const void *y) {
 }
 
 static Value *slot_at(VM *vm, CallFrame *frame, uint16_t slot) {
-    if ((frame->slots - vm->stack) + slot >= STACK_MAX) die("अयोग्यं bytecode");
+    if ((frame->slots - vm->stack) + slot >= STACK_MAX) die("invalid bytecode");
     return &frame->slots[slot];
 }
 
@@ -465,7 +480,7 @@ static Value prop_get(VM *vm, Value *obj, const char *prop, Value *args, int arg
         if (IS("प्रतिस्थापय")) {
             ARITY(2);
             SansStr *o = need_str(prop, &args[0]), *n = need_str(prop, &args[1]);
-            if (o->len == 0) die("'प्रतिस्थापय' रिक्तं पाठं न स्वीकरोति");
+            if (o->len == 0) die("'प्रतिस्थापय' cannot replace empty text");
             Buf b = {0};
             buf_add(&b, "", 0);
             size_t i = 0;
@@ -515,7 +530,7 @@ static Value prop_get(VM *vm, Value *obj, const char *prop, Value *args, int arg
             return val_list_take(l);
         }
     }
-    die("'%s' इत्यस्य गुणः '%s' नास्ति", TN(*obj), prop);
+    die("%s has no property '%s'", EN(*obj), prop);
 }
 
 /* ── Main execution loop ── */
@@ -555,7 +570,7 @@ int vm_run(VM *vm) {
         case OP_POP: { Value v = POP(); val_decref(&v); break; }
 
         case OP_DUP: {
-            if (vm->sp <= 0) die("अयोग्यं bytecode");
+            if (vm->sp <= 0) die("invalid bytecode");
             Value v = vm->stack[vm->sp - 1];
             val_incref(&v);
             PUSH(v);
@@ -577,7 +592,7 @@ int vm_run(VM *vm) {
             } else {
                 int64_t r;
                 if (a.type != VAL_INT || b.type != VAL_INT) type_error2("+", &a, &b);
-                if (__builtin_add_overflow(a.as.i, b.as.i, &r)) die("पूर्णाङ्क-सीमा अतिक्रान्ता");
+                if (__builtin_add_overflow(a.as.i, b.as.i, &r)) die("integer overflow");
                 PUSH(val_int(r));
             }
             break;
@@ -593,11 +608,11 @@ int vm_run(VM *vm) {
             if (op == OP_SUB) overflow = __builtin_sub_overflow(x, y, &r);
             else if (op == OP_MUL) overflow = __builtin_mul_overflow(x, y, &r);
             else {
-                if (y == 0) die("शून्येन भागः");
+                if (y == 0) die("division by zero");
                 if (x == INT64_MIN && y == -1) { overflow = op == OP_DIV; r = 0; }
                 else r = op == OP_DIV ? x / y : x % y;
             }
-            if (overflow) die("पूर्णाङ्क-सीमा अतिक्रान्ता");
+            if (overflow) die("integer overflow");
             PUSH(val_int(r));
             break;
         }
@@ -605,7 +620,7 @@ int vm_run(VM *vm) {
         case OP_NEG: {
             Value a = POP();
             int64_t x = need_int("-", &a);
-            if (x == INT64_MIN) die("पूर्णाङ्क-सीमा अतिक्रान्ता");
+            if (x == INT64_MIN) die("integer overflow");
             PUSH(val_int(-x));
             break;
         }
@@ -652,7 +667,7 @@ int vm_run(VM *vm) {
         case OP_LOAD_GLOBAL: {
             uint16_t g = READ_U16();
             Value v = vm->globals[g];
-            if (v.type == VAL_NONE) die("'%s' अद्यापि अनिर्धारितम्", mod->strings[mod->global_names[g]]);
+            if (v.type == VAL_NONE) die("'%s' is used before it is set", mod->strings[mod->global_names[g]]);
             val_incref(&v);
             PUSH(v);
             break;
@@ -672,14 +687,14 @@ int vm_run(VM *vm) {
 
         case OP_TRY_BEGIN: {
             int32_t off = READ_I32();
-            if (vm->handler_count >= HANDLERS_MAX) die("प्रयत्न-सीमा अतिक्रान्ता");
+            if (vm->handler_count >= HANDLERS_MAX) die("too many nested प्रयत्नः blocks");
             vm->handlers[vm->handler_count++] = (Handler){vm->frame_count - 1, vm->sp, frame->ip + off};
             break;
         }
 
         case OP_TRY_END:
             if (vm->handler_count == 0 || vm->handlers[vm->handler_count - 1].frame != vm->frame_count - 1)
-                die("अयोग्यं bytecode");
+                die("invalid bytecode");
             vm->handler_count--;
             break;
 
@@ -696,7 +711,7 @@ int vm_run(VM *vm) {
         case OP_MAKE_FUNC: {
             uint16_t idx = READ_U16();
             uint8_t ncap = READ_BYTE();
-            if (vm->sp < ncap) die("अयोग्यं bytecode");
+            if (vm->sp < ncap) die("invalid bytecode");
             SansFunc *f = sans_func_new(idx, ncap);
             for (int i = ncap - 1; i >= 0; i--) f->caps[i] = POP();
             PUSH(((Value){.type = VAL_FUNC, .as.fn = f}));
@@ -705,7 +720,7 @@ int vm_run(VM *vm) {
 
         case OP_LOAD_CAPTURE: {
             uint8_t idx = READ_BYTE();
-            if (!frame->fn || idx >= frame->fn->ncap) die("अयोग्यं bytecode");
+            if (!frame->fn || idx >= frame->fn->ncap) die("invalid bytecode");
             Value v = frame->fn->caps[idx];
             val_incref(&v);
             PUSH(v);
@@ -713,7 +728,7 @@ int vm_run(VM *vm) {
         }
 
         case OP_LOAD_SELF: {
-            if (!frame->fn) die("अयोग्यं bytecode");
+            if (!frame->fn) die("invalid bytecode");
             Value v = {.type = VAL_FUNC, .as.fn = frame->fn};
             val_incref(&v);
             PUSH(v);
@@ -722,13 +737,13 @@ int vm_run(VM *vm) {
 
         case OP_CALL: {
             uint8_t argc = READ_BYTE();
-            if (vm->sp < argc + 1) die("अयोग्यं bytecode");
+            if (vm->sp < argc + 1) die("invalid bytecode");
             Value fn_val = POP();
-            if (fn_val.type != VAL_FUNC) die("'%s' आह्वातुं न शक्यते", TN(fn_val));
+            if (fn_val.type != VAL_FUNC) die("cannot call %s", EN(fn_val));
             FuncInfo *callee = &mod->functions[fn_val.as.fn->func_idx];
             if (argc != callee->arity)
                 arity_error(mod->strings[callee->name_idx], callee->arity, argc);
-            if (vm->frame_count >= FRAMES_MAX) die("आह्वान-सीमा अतिक्रान्ता");
+            if (vm->frame_count >= FRAMES_MAX) die("call depth limit (1024) exceeded");
             CallFrame *nf = &vm->frames[vm->frame_count++];
             nf->func = callee;
             nf->fn = fn_val.as.fn;   /* the frame owns this reference */
@@ -776,7 +791,7 @@ int vm_run(VM *vm) {
 
         case OP_APPEND: {
             Value val = POP(), lst = POP();
-            if (lst.type != VAL_LIST) die("'योजयतु' सूचीम् अपेक्षते");
+            if (lst.type != VAL_LIST) die("'योजयतु' needs a list");
             sans_list_append_owned(lst.as.list, val);
             val_decref(&lst);
             break;
@@ -791,7 +806,7 @@ int vm_run(VM *vm) {
                 PUSH(r);
                 break;
             }
-            if (obj.type != VAL_LIST && obj.type != VAL_STR) die("'%s' इत्यस्य सूचकाङ्कनं न शक्यम्", TN(obj));
+            if (obj.type != VAL_LIST && obj.type != VAL_STR) die("cannot index %s", EN(obj));
             int64_t i = need_index(&idx);
             size_t n = obj.type == VAL_LIST ? obj.as.list->count : obj.as.str->char_len;
             if (i < 0 || (size_t)i >= n) range_error(i);
@@ -811,7 +826,7 @@ int vm_run(VM *vm) {
                 val_decref(&obj);
                 break;
             }
-            if (obj.type != VAL_LIST) die("'%s' इत्यस्य सूचकाङ्कनं न शक्यम्", TN(obj));
+            if (obj.type != VAL_LIST) die("cannot index %s", EN(obj));
             int64_t i = need_index(&idx);
             if (i < 0 || (size_t)i >= obj.as.list->count) range_error(i);
             val_decref(&obj.as.list->items[i]);
@@ -822,7 +837,7 @@ int vm_run(VM *vm) {
 
         case OP_LIST_NEW: {
             uint16_t count = READ_U16();
-            if (vm->sp < count) die("अयोग्यं bytecode");
+            if (vm->sp < count) die("invalid bytecode");
             SansList *l = sans_list_new();
             int base = vm->sp - count;
             for (int i = 0; i < count; i++) {
@@ -836,7 +851,7 @@ int vm_run(VM *vm) {
 
         case OP_MAP_NEW: {
             uint16_t count = READ_U16();
-            if (vm->sp < 2 * count) die("अयोग्यं bytecode");
+            if (vm->sp < 2 * count) die("invalid bytecode");
             int base = vm->sp - 2 * count;
             SansMap *m = sans_map_new();
             Value mv = val_map_take(m);
@@ -866,7 +881,7 @@ int vm_run(VM *vm) {
                 l->count--;
             } else {
                 val_decref(&key); val_decref(&obj);
-                die("'अपनयतु' सूचीं कोशं वा अपेक्षते");
+                die("'अपनयतु' needs a list or a map");
             }
             val_decref(&obj);
             break;
@@ -879,7 +894,7 @@ int vm_run(VM *vm) {
             else if (v.type == VAL_MAP) n = (int64_t)v.as.map->count;
             else if (v.type == VAL_STR) n = (int64_t)v.as.str->char_len;
             else if (v.type == VAL_INT) n = v.as.i > 0 ? v.as.i : 0;
-            else die("'%s' इत्यस्य पुनरावृत्तिः न शक्या", TN(v));
+            else die("cannot iterate over %s", EN(v));
             val_decref(&v);
             PUSH(val_int(n));
             break;
@@ -888,11 +903,11 @@ int vm_run(VM *vm) {
         case OP_ITER_GET: {
             Value idx = POP(), obj = POP();
             Value r;
-            if (idx.type != VAL_INT || idx.as.i < 0) die("अयोग्यं bytecode");
-            if (obj.type == VAL_LIST && (size_t)idx.as.i >= obj.as.list->count) die("अयोग्यं bytecode");
-            if (obj.type == VAL_STR && (size_t)idx.as.i >= obj.as.str->char_len) die("अयोग्यं bytecode");
-            if (obj.type == VAL_MAP && (size_t)idx.as.i >= obj.as.map->count) die("अयोग्यं bytecode");
-            if (obj.type != VAL_INT && obj.type != VAL_LIST && obj.type != VAL_STR && obj.type != VAL_MAP) die("अयोग्यं bytecode");
+            if (idx.type != VAL_INT || idx.as.i < 0) die("invalid bytecode");
+            if (obj.type == VAL_LIST && (size_t)idx.as.i >= obj.as.list->count) die("invalid bytecode");
+            if (obj.type == VAL_STR && (size_t)idx.as.i >= obj.as.str->char_len) die("invalid bytecode");
+            if (obj.type == VAL_MAP && (size_t)idx.as.i >= obj.as.map->count) die("invalid bytecode");
+            if (obj.type != VAL_INT && obj.type != VAL_LIST && obj.type != VAL_STR && obj.type != VAL_MAP) die("invalid bytecode");
             if (obj.type == VAL_INT) r = idx;
             else if (obj.type == VAL_MAP) { r = obj.as.map->keys[idx.as.i]; val_incref(&r); }
             else if (obj.type == VAL_LIST) { r = obj.as.list->items[idx.as.i]; val_incref(&r); }
@@ -905,7 +920,7 @@ int vm_run(VM *vm) {
         case OP_PROP_GET: {
             uint16_t name_idx = READ_U16();
             uint8_t argc = READ_BYTE();
-            if (argc > 8 || vm->sp < argc + 1) die("अयोग्यं bytecode");
+            if (argc > 8 || vm->sp < argc + 1) die("invalid bytecode");
             Value args[8];
             for (int i = argc - 1; i >= 0; i--) args[i] = POP();
             Value obj = POP();
@@ -948,7 +963,7 @@ int vm_run(VM *vm) {
             Value path = POP();
             SansStr *p = need_str("सञ्चिका_पढ़", &path);
             FILE *fp = fopen(p->data, "rb");
-            if (!fp) die("सञ्चिका पठितुं न शक्यते: %s", p->data);
+            if (!fp) die("cannot read file: %s", p->data);
             Buf b = {0};
             buf_add(&b, "", 0);
             char chunk[65536];
@@ -965,7 +980,7 @@ int vm_run(VM *vm) {
             Value data = POP(), path = POP();
             SansStr *p = need_str("सञ्चिका_लिख", &path);
             FILE *fp = fopen(p->data, "wb");
-            if (!fp) die("सञ्चिकां लेखितुं न शक्यते: %s", p->data);
+            if (!fp) die("cannot write file: %s", p->data);
             if (data.type == VAL_LIST) {
                 for (size_t i = 0; i < data.as.list->count; i++) {
                     uint8_t byte = (uint8_t)(need_int("सञ्चिका_लिख", &data.as.list->items[i]) & 0xFF);
@@ -994,7 +1009,7 @@ int vm_run(VM *vm) {
         case OP_FROMCHARCODE: {
             Value v = POP();
             int64_t cp = need_int("अंकवर्ण", &v);
-            if (cp < 0 || cp > 0x10FFFF || (cp >= 0xD800 && cp <= 0xDFFF)) die("'अंकवर्ण' अयोग्यः वर्णाङ्कः %lld", (long long)cp);
+            if (cp < 0 || cp > 0x10FFFF || (cp >= 0xD800 && cp <= 0xDFFF)) die("'अंकवर्ण': invalid code point %lld", (long long)cp);
             char buf[4];
             int len;
             if (cp < 0x80) { buf[0] = (char)cp; len = 1; }
@@ -1018,7 +1033,7 @@ int vm_run(VM *vm) {
             int64_t r;
             if (v.type == VAL_INT) r = v.as.i;
             else if (v.type == VAL_STR) {
-                if (!parse_int(v.as.str, &r)) die("'%s' पूर्णाङ्कः नास्ति", v.as.str->data);
+                if (!parse_int(v.as.str, &r)) die("'%s' is not an integer", v.as.str->data);
             } else type_error1("अभि_पाठ", &v);
             val_decref(&v);
             PUSH(val_int(r));
@@ -1154,7 +1169,7 @@ int vm_run(VM *vm) {
             return 0;
 
         default:
-            die("अयोग्यं bytecode");
+            die("invalid bytecode");
         }
     }
 }

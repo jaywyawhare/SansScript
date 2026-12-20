@@ -17,7 +17,7 @@ from sans_builtins import SansError
 
 def fail(msg):
     sys.stdout.flush()
-    print(f"त्रुटि: {msg}", file=sys.stderr)
+    print(f"error: {msg}", file=sys.stderr)
     os._exit(1)
 
 
@@ -26,7 +26,7 @@ def run(path):
         with open(path, encoding='utf-8') as f:
             source = f.read()
     except OSError:
-        fail(f"सञ्चिका पठितुं न शक्यते: {path}")
+        fail(f"cannot read file: {path}")
     try:
         if re.search(r'^\s*#!sandhi', source, re.MULTILINE):
             source = preprocess_sandhi(source)

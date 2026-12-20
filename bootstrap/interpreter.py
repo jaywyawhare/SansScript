@@ -4,7 +4,7 @@ import sys
 from ast_nodes import *
 from resolver import resolve
 from sans_builtins import (BUILTINS, INT_MIN, Output, SansError, SansFunction, SansList, SansMap,
-                           arity_error, checked, format_value, is_int, need_index, prop_get,
+                           arity_error, checked, kind, format_value, is_int, need_index, prop_get,
                            range_error, type_error1, type_error2, type_name, values_equal)
 
 FRAMES_MAX = 1024   # same call-depth limit as the VM, counting the main program
@@ -39,7 +39,7 @@ class Environment:
             if name in env.vars:
                 return env.vars[name]
             env = env.parent
-        raise SansError(f"'{name}' अद्यापि अनिर्धारितम्")
+        raise SansError(f"'{name}' is used before it is set")
 
     def set(self, name, value):
         env = self
@@ -97,7 +97,7 @@ class Interpreter:
                     obj.set(idx, val)
                     return
                 if not isinstance(obj, SansList):
-                    raise SansError(f"'{type_name(obj)}' इत्यस्य सूचकाङ्कनं न शक्यम्")
+                    raise SansError(f"cannot index {kind(obj)}")
                 i = need_index(idx)
                 if not 0 <= i < len(obj.elements):
                     raise range_error(i)
@@ -125,7 +125,7 @@ class Interpreter:
             lst = self.eval(stmt.lst, env)
             val = self.eval(stmt.value, env)
             if not isinstance(lst, SansList):
-                raise SansError("'योजयतु' सूचीम् अपेक्षते")
+                raise SansError("'योजयतु' needs a list")
             lst.elements.append(val)
 
         elif isinstance(stmt, RemoveStmt):
@@ -139,7 +139,7 @@ class Interpreter:
                     raise range_error(i)
                 del obj.elements[i]
             else:
-                raise SansError("'अपनयतु' सूचीं कोशं वा अपेक्षते")
+                raise SansError("'अपनयतु' needs a list or a map")
 
         elif isinstance(stmt, IfStmt):
             for k, (cond, body) in enumerate([(stmt.condition, stmt.body)] + list(stmt.elif_clauses)):
@@ -252,7 +252,7 @@ class Interpreter:
             if isinstance(obj, SansMap):
                 return obj.get(idx)
             if not isinstance(obj, (SansList, str)):
-                raise SansError(f"'{type_name(obj)}' इत्यस्य सूचकाङ्कनं न शक्यम्")
+                raise SansError(f"cannot index {kind(obj)}")
             i = need_index(idx)
             items = obj.elements if isinstance(obj, SansList) else obj
             if not 0 <= i < len(items):
@@ -297,10 +297,10 @@ class Interpreter:
         if op == '*':
             return checked(a * b)
         if b == 0:
-            raise SansError("शून्येन भागः")
+            raise SansError("division by zero")
         if a == INT_MIN and b == -1:
             if op == '/':
-                raise SansError("पूर्णाङ्क-सीमा अतिक्रान्ता")
+                raise SansError("integer overflow")
             return 0
         q = truncdiv(a, b)
         return q if op == '/' else a - b * q
@@ -312,11 +312,11 @@ class Interpreter:
 
         func = self.eval(expr.func, env)
         if not isinstance(func, SansFunction):
-            raise SansError(f"'{type_name(func)}' आह्वातुं न शक्यते")
+            raise SansError(f"cannot call {kind(func)}")
         if len(args) != len(func.params):
             raise arity_error(func.name, len(func.params), len(args))
         if self.depth >= FRAMES_MAX:
-            raise SansError("आह्वान-सीमा अतिक्रान्ता")
+            raise SansError("call depth limit (1024) exceeded")
         call_env = Environment(func.env)
         for name, val in zip(func.params, args):
             call_env.define(name, val)
@@ -333,7 +333,7 @@ class Interpreter:
 def truthy(val):
     if isinstance(val, bool):
         return val
-    raise SansError(f"सत्यता अपेक्ष्यते, {type_name(val)} प्राप्तम्")
+    raise SansError(f"condition must be a bool, got {kind(val)}")
 
 
 def iter_len(v):
@@ -345,4 +345,4 @@ def iter_len(v):
         return len(v)
     if is_int(v):
         return max(v, 0)
-    raise SansError(f"'{type_name(v)}' इत्यस्य पुनरावृत्तिः न शक्या")
+    raise SansError(f"cannot iterate over {kind(v)}")

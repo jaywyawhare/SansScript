@@ -4,6 +4,8 @@ from enum import Enum, auto
 from dataclasses import dataclass
 from typing import List
 
+from sans_builtins import located
+
 
 class TT(Enum):
     # Literals
@@ -164,6 +166,19 @@ VERB_FORM_ALIASES = {
 KEYWORDS.update(VERB_FORM_ALIASES)
 
 
+SIMPLE = {
+    '(': TT.LPAREN, ')': TT.RPAREN, '[': TT.LBRACKET, ']': TT.RBRACKET,
+    '{': TT.LBRACE, '}': TT.RBRACE, ':': TT.COLON, ',': TT.COMMA,
+    '+': TT.PLUS, '-': TT.MINUS, '*': TT.STAR, '/': TT.SLASH, '%': TT.PERCENT,
+    '<': TT.LT, '>': TT.GT, '@': TT.AT,
+}
+
+# How each symbol token is written, for error messages.
+SYMBOLS = {tt: ch for ch, tt in SIMPLE.items()}
+SYMBOLS.update({TT.DANDA: '।', TT.DOUBLE_DANDA: '॥', TT.LARROW: '←', TT.EQ: '==', TT.NEQ: '!=',
+                TT.LTE: '<=', TT.GTE: '>='})
+
+
 def _is_devanagari(ch: str) -> bool:
     cp = ord(ch)
     return 0x0900 <= cp <= 0x097F or cp == 0x200D  # Devanagari block + ZWJ
@@ -179,7 +194,7 @@ def _is_ident_char(ch: str) -> bool:
 
 class LexerError(Exception):
     def __init__(self, msg, line, col):
-        super().__init__(f"पङ्क्ति {line}: {msg}")
+        super().__init__(located('', line, msg))
         self.line = line
         self.col = col
 
@@ -256,7 +271,7 @@ def tokenize(source: str) -> List[Token]:
                     i += 1
                     col += 1
             if depth > 0:
-                raise LexerError("Unterminated multi-line comment", start_line, 1)
+                raise LexerError("unterminated comment", start_line, 1)
             continue
 
         # Double danda ॥
@@ -303,13 +318,13 @@ def tokenize(source: str) -> List[Token]:
                     i += 2
                     col += 2
                 elif source[i] == '\n':
-                    raise LexerError("Unterminated string", line, start_col)
+                    raise LexerError("unterminated text", line, start_col)
                 else:
                     s.append(source[i])
                     i += 1
                     col += 1
             if i >= len(source):
-                raise LexerError("Unterminated string", line, start_col)
+                raise LexerError("unterminated text", line, start_col)
             i += 1  # closing quote
             col += 1
             tokens.append(Token(TT.STRING, ''.join(s), line, start_col))
@@ -373,23 +388,13 @@ def tokenize(source: str) -> List[Token]:
             continue
 
         # Single-character operators/symbols
-        simple = {
-            '(': TT.LPAREN, ')': TT.RPAREN,
-            '[': TT.LBRACKET, ']': TT.RBRACKET,
-            '{': TT.LBRACE, '}': TT.RBRACE, ':': TT.COLON,
-            ',': TT.COMMA,
-            '+': TT.PLUS, '-': TT.MINUS,
-            '*': TT.STAR, '/': TT.SLASH, '%': TT.PERCENT,
-            '<': TT.LT, '>': TT.GT,
-            '@': TT.AT,
-        }
-        if ch in simple:
-            tokens.append(Token(simple[ch], ch, line, col))
+        if ch in SIMPLE:
+            tokens.append(Token(SIMPLE[ch], ch, line, col))
             i += 1
             col += 1
             continue
 
-        raise LexerError(f"Unexpected character: {ch!r} (U+{ord(ch):04X})", line, col)
+        raise LexerError(f"unexpected character '{ch}'", line, col)
 
     tokens.append(Token(TT.EOF, '', line, col))
     return tokens

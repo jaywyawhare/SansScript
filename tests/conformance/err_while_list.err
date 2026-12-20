@@ -1,1 +1,1 @@
-त्रुटि: पङ्क्ति 2: सत्यता अपेक्ष्यते, सूची प्राप्तम्
+error: line 2: condition must be a bool, got list
