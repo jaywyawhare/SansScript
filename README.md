@@ -12,23 +12,30 @@ SansScript is a Devanagari-first programming language with:
 - `vm/`: `sansvm` runtime for `.sanb` bytecode
 - `compiler/compiler.sans`: self-hosted compiler source
 - `examples/*.sans`: runnable examples
+- `lib/`: the standard library, written in SansScript (`सूची.sans`, `पाठ.sans`, `गणित.sans`)
 - `grammar/spec.md`: grammar and language reference
+- `web/`: browser playground (the VM and self-hosted compiler in WebAssembly)
+- `editors/vscode/`: syntax highlighting for VS Code
 - `panini/`: Pāṇini-style declarative rule engine (sandhi, derivation, kāraka, samāsa research code)
 - `tests/conformance/`: programs every toolchain must agree on
-- `tools/`: conformance runner, regression script, `.sanb` fuzzer, disassembler
+- `tools/`: formatter, conformance runner, regression script, `.sanb` fuzzer, disassembler
 
 ## Quick Start
 
 ```bash
 make -C vm                                           # build the VM first
 
-python3 bootstrap/sans.py examples/namaste.sans      # run with the interpreter
+./sans examples/word_count.sans                      # run with the interpreter
+./sans                                               # or start the REPL
 
 ./sansc examples/fizzbuzz.sans -o /tmp/fizzbuzz.sanb # compile with the bootstrap compiler
 ./vm/sansvm /tmp/fizzbuzz.sanb
 
 ./sansc examples/fizzbuzz.sans -o /tmp/fizzbuzz.sanb --selfhost   # or with the self-hosted compiler
 ./vm/sansvm /tmp/fizzbuzz.sanb
+
+python3 tools/fmt.py examples/*.sans                 # format source in place (--check to only report)
+./web/build.sh && python3 -m http.server -d web      # browser playground (needs emscripten)
 ```
 
 ## Tests
@@ -36,7 +43,8 @@ python3 bootstrap/sans.py examples/namaste.sans      # run with the interpreter
 ```bash
 python3 tools/conformance.py          # every tests/conformance program on all three toolchains
 ./tools/regression.sh                 # examples, self-hosting fixed point (Gen2 == Gen3), interpreter/VM parity
-python3 -m unittest bootstrap.test_frontend
+python3 -m unittest bootstrap.test_frontend bootstrap.test_repl tools.test_fmt
+node tools/test_web.mjs               # the conformance programs through the WebAssembly build
 python3 -m unittest discover -s panini -t .
 make -C vm asan && python3 tools/fuzz_sanb.py --vm vm/sansvm_asan   # corrupted .sanb files must never crash the VM
 ```
@@ -67,26 +75,27 @@ What sets it apart:
   ```
 
 - **Strict values.** 64-bit integers that error on overflow, no implicit conversions (`"क" * 3` and `1 < "2"` are errors, `1 == सत्य` is `असत्य`), no negative indexing, no truthiness (`यदि 0` and `न ""` are errors; conditions must be सत्य/असत्य).
-- **Checked before running.** Unknown names, loop exits outside loops and wrong builtin arity are reported with a line number before anything runs.
+- **Checked before running.** Unknown names, loop exits outside loops and wrong builtin arity are reported before anything runs.
+- **Errors that say where.** `error: line 9: index 5 out of range`, with the source line shown, from the interpreter and the VM alike. Catch them with `प्रयत्नः ॥ … इति । विफले द ॥ … इति ।`; raise any value with `त्रुटि(v)`.
+- **Maps and modules.** `{"राम": 3}` maps keep insertion order; `"सूची.sans" आनीयताम् ।` brings in the standard library (map, filter, fold, sort by key, padding, gcd …) or your own files.
 - **Script-aware text.** `स्य अक्षराणि` splits text into written syllables; `#!देवाङ्काः` prints numbers as `१२३`; `#!sandhi` reads fused words like `रामश्च`.
 
 See full grammar and semantics: [grammar/spec.md](grammar/spec.md).
 
-## Fibonacci Example
+## Example: counting words
 
 ```sans
-मान n 20 भवतु ।
-मान अ 0 भवतु ।
-मान ब 1 भवतु ।
-मान i 0 भवतु ।
+"पाठ.sans" आनीयताम् ।
 
-यावत् i < n ॥
-    अ इति मुद्र्यताम् ।
-    मान अगला अ + ब भवतु ।
-    अ ← ब ।
-    ब ← अगला ।
-    i ← i + 1 ।
+मान गणना {} भवतु ।
+प्रत्येकम् शब्दाः("राम वनं गच्छति सीता वनं गच्छति") ए श ॥
+    यदि गणना स्य अस्ति(श) तर्हि ॥
+        गणना[श] ← गणना[श] + 1 ।
+    इति । अन्यथा ॥
+        गणना[श] ← 1 ।
+    इति ।
 इति ।
+गणना मुद्र्यताम् ।        # {राम: 1, वनं: 2, गच्छति: 2, सीता: 1}
 ```
 
 ## License

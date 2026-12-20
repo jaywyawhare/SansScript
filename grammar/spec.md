@@ -21,17 +21,34 @@ SansScript is designed with authentic Panini-inspired grammar:
 ### Program Structure
 
 ```ebnf
-program     = { pragma | statement } EOF ;
+program     = { pragma | import_stmt | statement } EOF ;
 pragma      = "#!" IDENT ;
+import_stmt = STRING_LIT ( "आनीयताम्" | "आनीयते" ) "।" ;   (* top level only *)
 statement   = decl_stmt
             | if_stmt
             | while_stmt
             | foreach_stmt
             | func_def
+            | try_stmt
             | break_stmt
             | continue_stmt
             | expr_stmt ;
 ```
+
+### Imports
+
+`"path.sans" आनीयताम् ।` runs another file's top level in place, once: a file
+imported a second time, or in a cycle, is skipped. The path is relative to the
+importing file; a bare name that is not found there comes from the standard
+library in `lib/`:
+
+| File | Gives |
+|---|---|
+| `सूची.sans` | `प्रतिचित्रय` (map), `छानय` (filter), `संक्षिप` (fold), `योगः`, `गुणनफलम्`, `अधिकतमः`, `न्यूनतमः`, `परिधिः` (range), `सर्वे`, `केचित्`, `अद्वितीयम्`, `युग्मय` (zip), `क्रमय_द्वारा` (sort by key) |
+| `पाठ.sans` | `पुनरावर्तय` (repeat), `वामपूरय`, `दक्षिणपूरय` (pad), `पङ्क्तयः` (lines), `शब्दाः` (words) |
+| `गणित.sans` | `निरपेक्षम्` (abs), `अधिकः`, `न्यूनः`, `घातः` (power), `महत्तमापवर्तकः` (gcd), `वर्गमूलम्` (integer square root), `अभाज्यः` (is prime) |
+
+An error inside an imported file names it: `error: सूची.sans: line 12: …`.
 
 ### Declarations
 
@@ -126,6 +143,25 @@ param       = IDENT [ "@" IDENT ] ;
 इति ।
 ```
 
+### Errors: `प्रयत्नः` … `विफले`
+
+```ebnf
+try_stmt    = "प्रयत्नः" "॥" block "इति" "।" "विफले" IDENT "॥" block "इति" "।" ;
+```
+
+If anything in the first block fails, the rest of it is skipped and the second
+block runs with the error bound to the name. A runtime error arrives as its
+message text; `त्रुटि(v)` arrives as `v` itself, so an error can carry a list or
+a map. Errors found before running (unknown names and the like) cannot be caught.
+
+```
+प्रयत्नः ॥
+    १ / ० मुद्र्यताम् ।
+इति । विफले द ॥
+    "दोषः: " + द मुद्र्यताम् ।        # दोषः: division by zero
+इति ।
+```
+
 ### Expression-led Statements
 
 ```ebnf
@@ -137,6 +173,7 @@ expr_stmt   = expr "←" expr "।"                     (* assignment *)
             | expr expr "योजयतु" "।"                 (* append *)
             | expr expr "विभज्यताम्" "।"             (* split *)
             | expr "सञ्चिका" "पठ्यताम्" "।"          (* file read *)
+            | expr expr "अपनयतु" "।"                 (* remove a map key or list index *)
             | expr "।" ;                             (* bare expression *)
 
 break_stmt  = "विरम्यताम्" "।" ;
@@ -168,8 +205,11 @@ primary     = INT_LIT
             | "असत्य"
             | IDENT
             | "(" expr ")"
-            | "[" [ expr { "," expr } ] "]" ;
+            | "[" [ expr { "," expr } ] "]"
+            | "{" [ expr ":" expr { "," expr ":" expr } ] "}" ;   (* map *)
 ```
+
+Write `{ -1: …}` with a space: `{-` opens a comment.
 
 ---
 
@@ -203,6 +243,9 @@ primary     = INT_LIT
 | RPAREN | `)` | Right parenthesis |
 | LBRACKET | `[` | Left bracket |
 | RBRACKET | `]` | Right bracket |
+| LBRACE | `{` | Map start |
+| RBRACE | `}` | Map end |
+| COLON | `:` | Key–value separator |
 | COMMA | `,` | Separator |
 
 #### Infix Operators
@@ -245,6 +288,10 @@ primary     = INT_LIT
 | `सञ्चिका` | SANCHIKA | file | सम् + √चि (to collect) |
 | `पठ्यताम्` | PATHYATAAM | read (let be read) | √पठ् (to read), passive imp. |
 | `स्य` | SYA | of (genitive marker) | 6th vibhakti suffix |
+| `प्रयत्नः` | PRAYATNAH | try (an attempt) | प्र + √यत् (to strive) |
+| `विफले` | VIPHALE | on failure | वि + फल, locative |
+| `अपनयतु` | APANAYATU | remove (let take away) | अप + √नी (to lead), imperative |
+| `आनीयताम्` | ANIYATAAM | import (let be brought) | आ + √नी, passive imp. |
 
 #### Sanskrit Operator Words
 
@@ -323,6 +370,11 @@ Block comments nest: `{- outer {- inner -} still outer -}`.
 | `वर्णाङ्कः` | `स्ट् स्य वर्णाङ्कः` | पूर्णाङ्कः | Code point of the first character |
 | `अक्षराणि` | `स्ट् स्य अक्षराणि` | सूची | Written syllables (aksharas): `"नमस्ते"` → `[न, म, स्ते]` |
 | `पाठरूपम्` | `स्ट् स्य पाठरूपम्` | पाठः | The string itself |
+| `अस्ति` | `स्ट् स्य अस्ति(उप)` | सत्यता | Whether `उप` occurs in it |
+| `आरभते` / `समाप्यते` | `स्ट् स्य आरभते(उप)` | सत्यता | Starts / ends with `उप` |
+| `प्रतिस्थापय` | `स्ट् स्य प्रतिस्थापय(पु, न)` | पाठः | Every `पु` replaced by `न`; `पु` must not be empty |
+| `विभाजय` | `स्ट् स्य विभाजय(वि)` | सूची | Pieces between each `वि`; with `""`, the characters |
+| `रिक्तहीनम्` | `स्ट् स्य रिक्तहीनम्` | पाठः | Without spaces, tabs and line breaks at either end |
 
 An akshara starts at every code point except a combining sign (vowel signs,
 virāma, nukta, anusvāra, visarga, ZWJ/ZWNJ) or a consonant that follows a virāma.
@@ -331,10 +383,19 @@ virāma, nukta, anusvāra, visarga, ZWJ/ZWNJ) or a consonant that follows a vir�
 
 | Property | Types | Returns | Description |
 |---|---|---|---|
-| `दीर्घता` | सूची | पूर्णाङ्कः | Number of elements |
+| `दीर्घता` | सूची, कोशः | पूर्णाङ्कः | Number of elements or keys |
+| `अस्ति(x)` | सूची | सत्यता | Whether some element `== x` |
+| `अन्वेषय(x)` | सूची | पूर्णाङ्कः | Position of the first element `== x`, -1 if none |
+| `उपसूची(आ, अं)` | सूची | सूची | Elements `आ` up to `अं`, as a new list |
+| `क्रमितम्` | सूची | सूची | Sorted copy; all पूर्णाङ्कः or all पाठः |
+| `विपरीतम्` | सूची | सूची | Reversed copy |
+| `संयोजय(वि)` | सूची | पाठः | Elements as text, joined with `वि` |
+| `कुञ्जिकाः` | कोशः | सूची | Keys, in insertion order |
+| `मूल्यानि` | कोशः | सूची | Values, in insertion order |
+| `अस्ति(k)` | कोशः | सत्यता | Whether `k` is a key |
 | `पाठरूपम्` | any | पाठः | The value as `मुद्र्यताम्` prints it |
 
-Any other property is an error: `'पूर्णाङ्कः' इत्यस्य गुणः 'दीर्घता' नास्ति`.
+Any other property is an error: `int has no property 'दीर्घता'`.
 
 ---
 
@@ -353,28 +414,31 @@ says which types it takes, and anything else stops the program with an error.
 | `पाठः` | Unicode text |
 | `सत्यता` | `सत्य`, `असत्य` |
 | `सूची` | Lists (shared when assigned) |
+| `कोशः` | Maps from पूर्णाङ्कः or पाठः keys to any value, in insertion order (shared when assigned) |
 | `क्रिया` | Functions and closures |
 
-There is no truthiness. Conditions (`यदि`, `यावत्`) and the operands of `च`, `वा`, `न` must be a सत्यता; anything else is an error (`सत्यता अपेक्ष्यते, पूर्णाङ्कः प्राप्तम्`). Write `स स्य दीर्घता > 0`, not `स`.
+There is no truthiness. Conditions (`यदि`, `यावत्`) and the operands of `च`, `वा`, `न` must be a सत्यता; anything else is an error (`condition must be a bool, got int`). Write `स स्य दीर्घता > 0`, not `स`.
 
 ### Arithmetic
 
 - `+ - * / %` take two पूर्णाङ्कः; `-x` takes one.
-- A result outside the 64-bit range is an error (`पूर्णाङ्क-सीमा अतिक्रान्ता`), not a wrap or a bignum.
+- A result outside the 64-bit range is an error (`integer overflow`), not a wrap or a bignum.
 - `/` truncates toward zero: `-7 / 2` is `-3`. `%` takes the sign of the dividend: `-7 % 2` is `-1`.
-- Dividing by zero is an error (`शून्येन भागः`).
+- Dividing by zero is an error (`division by zero`).
 - `+` with a पाठः on either side joins the two as text, formatting the other side as `मुद्र्यताम्` would. No other operator accepts text: `"क" * 3` is an error.
 
 ### Comparison and Logic
 
 - `< > <= >=` compare पूर्णाङ्कः with पूर्णाङ्कः, or पाठः with पाठः (by code point). Anything else is an error.
-- `==` and `!=` never fail. Values of different types are unequal (`1 == सत्य` is `असत्य`, `3 == "3"` is `असत्य`); lists compare element by element; functions are equal only to themselves.
+- `==` and `!=` never fail. Values of different types are unequal (`1 == सत्य` is `असत्य`, `3 == "3"` is `असत्य`); lists compare element by element, maps key by key in any order; functions are equal only to themselves.
 - `च`, `वा`, `न` take and give a सत्यता. `च` and `वा` evaluate their right side only when needed, so `असत्य च 5` is `असत्य` without an error.
 
 ### Indexing and Iteration
 
 - `x[i]` takes a पूर्णाङ्कः `i` with `0 <= i < x स्य दीर्घता`, on a सूची or a पाठः (one character). A negative or too-large index is an error; there is no counting from the end.
-- `प्रत्येकम्` goes over a सूची (elements), a पाठः (characters) or a पूर्णाङ्कः `n` (`0` to `n-1`). Anything else is an error.
+- `m[k]` on a कोशः gives the value for key `k`; a missing key is an error (`key 'b' not found`), so check with `m स्य अस्ति(k)`. `m[k] ← v` adds or replaces.
+- `x k अपनयतु ।` removes key `k` from a कोशः, or the element at index `k` from a सूची.
+- `प्रत्येकम्` goes over a सूची (elements), a पाठः (characters), a कोशः (keys) or a पूर्णाङ्कः `n` (`0` to `n-1`). Anything else is an error.
 
 ### Integers in Devanagari
 
@@ -389,7 +453,7 @@ integer the program turns into text (printing, `+` with text, `पाठ_अभ�
 
 - `मान` creates a name in the current block; `←` changes an existing one. Assigning to a name that was never declared is an error.
 - `यदि`, `यावत्`, `प्रत्येकम्` and function bodies are blocks; a name declared inside one is gone after `इति`.
-- At the top level, a name can be used only after its `मान`. Inside a function body, every top-level name can be used, since the body runs later; reading one that has not been set yet is an error (`'x' अद्यापि अनिर्धारितम्`).
+- At the top level, a name can be used only after its `मान`. Inside a function body, every top-level name can be used, since the body runs later; reading one that has not been set yet is an error (`'x' is used before it is set`).
 - A function defined inside another sees the enclosing function's names as they were when it was defined (captured by value). It cannot assign to them. It can call itself by name.
 - `विरम्यताम्` and `अनुवर्त्यताम्` must be inside a loop of the same function.
 - These checks run before the program starts: a program with an unknown name does not run at all.
@@ -398,20 +462,26 @@ integer the program turns into text (printing, `+` with text, `पाठ_अभ�
 
 - Calling with the wrong number of arguments is an error. Builtins are checked before the program runs.
 - A function without `प्रतिददातु` returns `0`.
-- Calls nest at most 1024 deep (`आह्वान-सीमा अतिक्रान्ता`).
+- Calls nest at most 1024 deep (`call depth limit (1024) exceeded`).
 
 ---
 
 ## Errors
 
-Every error stops the program and prints one line to standard error, with exit code 1:
+An error that is not caught stops the program with exit code 1. It names the
+line (and the file, for an imported one) on standard error; the command-line
+tools also show the line itself:
 
 ```
-त्रुटि: पङ्क्ति 4: अज्ञातं नाम 'फलम'        (found before running)
-त्रुटि: सूचकाङ्कः 5 सीमातः बहिः              (found while running)
+error: line 4: unknown name 'फलम'               (found before running)
+     4 | फलम मुद्र्यताम् ।
+error: line 9: index 5 out of range             (found while running)
+error: सूची.sans: line 12: division by zero     (inside an imported file)
 ```
 
-`त्रुटि(सन्देश)` raises an error with your own message.
+The messages are in English; type names in them are `int`, `text`, `bool`,
+`list`, `map`, `function`. `त्रुटि(सन्देश)` raises an error with your own value,
+printed as given (`error: मेरा दोष`), and `प्रयत्नः` … `विफले` catches errors.
 
 ---
 
@@ -476,6 +546,8 @@ This mirrors Sanskrit compound formation where the genitive shows possession/rel
 यावत् ... ॥ ... इति ।    # while
 प्रत्येकम् ... ए ... ॥ ... इति ।  # for-each
 क्रिया ... () ॥ ... इति ।  # function
+प्रयत्नः ॥ ... इति । विफले द ॥ ... इति ।  # try / catch
+"...sans" आनीयताम् ।    # import
 ```
 
 ### Actions (Verbs)
@@ -488,6 +560,7 @@ This mirrors Sanskrit compound formation where the genitive shows possession/rel
 योजयतु ।               # append
 विभज्यताम् ।            # split
 पठ्यताम् ।              # read (with सञ्चिका)
+अपनयतु ।               # remove (map key or list index)
 ```
 
 ### Operators (Sanskrit)
@@ -604,6 +677,8 @@ Present indicative forms are accepted as aliases for their imperative equivalent
 | `योजयति`       | `योजयतु`          | append |
 | `विभज्यते`     | `विभज्यताम्`      | split |
 | `पठ्यते`       | `पठ्यताम्`        | read |
+| `अपनयति`       | `अपनयतु`          | remove |
+| `आनीयते`       | `आनीयताम्`        | import |
 
 ### Grammar Builtins
 

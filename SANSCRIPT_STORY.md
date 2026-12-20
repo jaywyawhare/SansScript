@@ -145,18 +145,23 @@ Before writing any compiler, I designed the bytecode. It had to be:
 
 ```
 .sanb binary layout:
-┌─────────────────────────┐
-│ Magic: "SANB" (4 bytes) │
-│ Version (u16)            │
-│ Strings table            │
-│ Functions table          │
-│ Globals table            │
-│ Entry point index        │
-│ Code blob                │
-└─────────────────────────┘
+┌──────────────────────────────┐
+│ Magic: "सं" (6 bytes, UTF-8)  │
+│ Version (u16) = 3             │
+│ Strings table                 │
+│ Functions table               │
+│ Globals table                 │
+│ Code blob                     │
+│ Entry point index             │
+│ Line table                    │
+└──────────────────────────────┘
 ```
 
-63 opcodes in 10 categories:
+The line table maps code offsets to source lines (and, for imported code, to
+the file's name in the strings table), so the VM can say where a runtime error
+happened.
+
+67 opcodes in 11 categories:
 
 | Category | Opcodes |
 |----------|---------|
@@ -166,7 +171,8 @@ Before writing any compiler, I designed the bytecode. It had to be:
 | Variables | LOAD_LOCAL, STORE_LOCAL, LOAD_GLOBAL, STORE_GLOBAL |
 | Control | JMP, JMP_IF_FALSE, JMP_IF_TRUE, LOOP, CALL, RETURN, HALT |
 | Closures | MAKE_FUNC, LOAD_CAPTURE, LOAD_SELF |
-| Lists and iteration | LIST_NEW, INDEX_GET, INDEX_SET, APPEND, PROP_GET, ITER_LEN, ITER_GET |
+| Lists, maps and iteration | LIST_NEW, MAP_NEW, INDEX_GET, INDEX_SET, APPEND, REMOVE, PROP_GET, ITER_LEN, ITER_GET |
+| Errors | TRY_BEGIN, TRY_END |
 | Text | TO_STR, TO_INT, SPLIT, CHARCODE, FROMCHARCODE, STR_CHAR, STR_BYTE, STR_BYTE_LEN, BYTES_TO_STR |
 | System | PRINT, EXIT, FILE_READ, FILE_WRITE, ARGV, ERROR, TYPE_OF |
 | Panini | VIBHAKTI, SANDHI, VERB_FORM, SAMASA, DEVA_DIGITS |
@@ -405,11 +411,8 @@ The `panini_bridge.py` connects all this to the SansScript toolchain:
    ```
    The compiler validates that vibhakti (case suffix) matches kāraka role.
 
-3. **Compound diagnostics**: Unknown variables get samāsa analysis in error messages:
-   ```
-   अज्ञात चर: 'रामरक्षा'
-   सूचना: समास विश्लेषण: राम + रक्षा (तत्पुरुष)
-   ```
+3. **Compound analysis**: `समास("रामरक्षा")` splits a compound into its parts and names its kind:
+   `[राम, रक्षा, तत्पुरुष]`.
 
 4. **Verb form recognition**: The interpreter recognizes conjugated verb forms through the Panini paradigm engine, returning lemma, lakāra, puruṣa, and vacana.
 
@@ -560,11 +563,11 @@ The full grammar is documented in `grammar/spec.md` (613 lines) with:
 | **Property access** | Function calls `दीर्घता(x)` | Vibhakti dispatch `x स्य दीर्घता` |
 | **Function def** | `कार्यम् name(params):` | `क्रिया name (params) ॥` |
 | **Block closer** | Indentation | Explicit `इति ।` (quotative particle) |
-| **Grammar spec** | None | 613-line EBNF and semantics, with etymology |
+| **Grammar spec** | None | ~700-line EBNF and semantics, with etymology |
 | **Panini engine** | None | Full kāraka/sandhi/samāsa/valency |
 | **Self-hosting** | Native ELF (brittle) | Bytecode `.sanb` (fixed-point verified) |
-| **Examples** | 3 math-only | 12+ covering strings, lists, grammar |
-| **Builtins** | 12 C functions | 19 + property dispatch + Panini bridge |
+| **Examples** | 3 math-only | 15 covering strings, lists, maps, errors, grammar |
+| **Builtins** | 12 C functions | 17 + property dispatch + Panini bridge + a standard library in SansScript |
 
 ## 13. Key Metrics
 
@@ -572,16 +575,16 @@ The full grammar is documented in `grammar/spec.md` (613 lines) with:
 |--------|-------|
 | Total commits | 52 |
 | Time span | Feb 26 → Mar 3, 2026 (5 days active, ~13 hours total) |
-| Lines of Python (bootstrap) | ~3,000 |
-| Lines of C (VM) | ~1,750 |
-| Lines of SansScript | ~2,200 (self-hosted compiler) |
-| Lines of SansScript examples | ~210 |
-| Conformance programs | 66, each checked on all three toolchains |
-| Lines of grammar spec | 613 |
+| Lines of Python (bootstrap) | ~3,700 |
+| Lines of C (VM) | ~2,300 |
+| Lines of SansScript | ~2,550 (self-hosted compiler) |
+| Lines of SansScript examples | ~270 |
+| Conformance programs | 86, each checked on all three toolchains and in the browser build |
+| Lines of grammar spec | ~700 |
 | Lines of Panini engine | ~4,000 |
-| Opcodes | 63 |
+| Opcodes | 67 |
 | Keyword types | 36 |
-| Built-in functions | 17 + 6 properties |
+| Built-in functions | 17 + 22 properties |
 | Test phases (Panini) | 22 |
 | Total code removed in rewrite | ~5,034 lines |
 | Self-hosting fixed point | ✅ Verified (Gen2 == Gen3) |
@@ -610,14 +613,29 @@ The full grammar is documented in `grammar/spec.md` (613 lines) with:
 
 ---
 
-## 15. What's Next?
+## 15. Making It Usable
 
-The foundation is solid. Potential directions:
+A language you cannot recover from errors in, or split across files, is a toy.
+The next round of work went into what a program needs once it is longer than
+a screen:
+
+- **No truthiness.** `यदि 0` is an error; conditions take सत्य or असत्य.
+- **Maps** (`कोशः`): `{"राम": 3}`, `m[k] ← v`, `m k अपनयतु ।`, keys in insertion order.
+- **Errors you can catch**: `प्रयत्नः ॥ … इति । विफले द ॥ … इति ।`, and
+  `त्रुटि(v)` can raise any value, not only text.
+- **Errors that point at the problem**: `error: line 9: index 5 out of range`,
+  in English, with the source line shown, even from the VM (through the line
+  table in `.sanb`).
+- **Modules and a standard library**: `"सूची.sans" आनीयताम् ।` for map, filter,
+  fold, sort-by-key and more; `पाठ.sans` and `गणित.sans` for text and numbers.
+- **Tools**: a REPL (`./sans`), a formatter (`tools/fmt.py`), a VS Code grammar
+  (`editors/vscode/`), and a browser playground (`web/`) running the VM and the
+  self-hosted compiler in WebAssembly.
+
+## 16. What's Next?
 
 - **JIT compilation**: The bytecode is simple enough for a lightweight JIT
-- **Standard library**: File I/O, networking, data structures written in SansScript
 - **Package manager**: `संग्रह` (collection) — install community libraries
-- **Web playground**: WASM build of the VM for browser-based experimentation
 - **Full Panini-in-the-compiler**: Use the Panini engine during parsing, not just as an optional bridge
 - **Type system**: Optional type annotations using vibhakti case markers
 - **Language server**: LSP with Panini-powered autocomplete and diagnostics
