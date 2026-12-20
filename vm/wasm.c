@@ -1,4 +1,4 @@
-/* SansScript VM — browser entry point (built with emscripten, see web/build.sh).
+/* SansScript VM: browser entry point (built with emscripten, see web/build.sh).
  * sans_compile(path) compiles a source file with the embedded self-hosted
  * compiler; sans_run() runs what it made. Each returns the exit status: errors
  * print to stderr and return 1 instead of exiting. */

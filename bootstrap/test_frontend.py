@@ -1,6 +1,6 @@
 """Unit tests for the SansScript bootstrap frontend.
 
-Covers the lexer, parser, bytecode compiler, and tree-walking interpreter —
+Covers the lexer, parser, bytecode compiler, and tree-walking interpreter:
 the ~2,200-line Python toolchain that previously had no unit-level coverage
 (only the end-to-end tools/regression.sh shell harness).
 
@@ -278,7 +278,7 @@ class HelpersTest(unittest.TestCase):
         self.assertEqual(edit_distance('गणना', 'गणन'), 1)
         self.assertEqual(closest('गणन', ['गणना', 'योग', '·१']), 'गणना')
         self.assertIsNone(closest('क', ['खग']))
-        self.assertIsNone(closest('गणन', ['·गणना']))   # hidden names are never suggested
+        self.assertIsNone(closest('गणन', ['·गणना']))
 
     def test_module_alias(self):
         from parser import module_alias

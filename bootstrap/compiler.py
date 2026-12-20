@@ -1,4 +1,4 @@
-"""SansScript Bytecode Compiler — AST to .sanb bytecode."""
+"""SansScript Bytecode Compiler: AST to .sanb bytecode."""
 
 import struct
 from ast_nodes import *
@@ -44,7 +44,7 @@ class FuncState:
         self.scope_depth = 0
         self.loops = []
         self.try_depth = 0    # प्रयत्नः blocks open at this point
-        self.finallies = []   # (सर्वथा body, try_depth outside its प्रयत्नः), innermost last
+        self.finallies = []
         self.captures = []  # (name, kind, index): kind is 'local', 'capture' or 'self'
 
     def resolve_local(self, name):
@@ -249,7 +249,6 @@ class Compiler:
         elif isinstance(stmt, ReturnStmt):
             self.compile_expr(stmt.value)
             if self.fs.finallies:
-                # run the open सर्वथा blocks first, keeping the value in a slot meanwhile
                 fs = self.fs
                 slot = self.add_local(' ret')
                 self.run_finallies(0)
@@ -302,7 +301,7 @@ class Compiler:
             self.compile_funcdef(stmt)
 
         elif isinstance(stmt, TestBlock):
-            pass   # run only by `sans परीक्षा`
+            pass
 
         elif isinstance(stmt, ExprStmt):
             self.compile_expr(stmt.expr)
@@ -387,8 +386,7 @@ class Compiler:
             self.emit(Op.TRY_END)
 
     def run_finallies(self, try_depth):
-        """Before a jump out of प्रयत्नः blocks opened above try_depth: close them, innermost
-        first, running each one's सर्वथा body on the way."""
+        """Close the प्रयत्नः blocks opened above try_depth, running their सर्वथा bodies; return how many."""
         fs = self.fs
         saved_depth, saved = fs.try_depth, fs.finallies
         for body, outside in reversed(saved):
@@ -407,9 +405,6 @@ class Compiler:
         fs = self.fs
         final = stmt.finally_body
         if final is not None:
-            # प्रयत्नः ॥ A इति । [विफले …] सर्वथा ॥ C इति ।  is
-            #   TRY_BEGIN F; (A with its विफले); TRY_END; C; JMP end
-            #   F: C, then the error is thrown again from where it began.
             on_error = self.emit_jump(Op.TRY_BEGIN)
             fs.finallies.append((final, fs.try_depth))
             fs.try_depth += 1
@@ -423,8 +418,6 @@ class Compiler:
             self.emit(Op.TRY_END)
             done = self.emit_jump(Op.JMP)
             self.patch_jump(handler)
-            # The VM unwinds to this statement's stack height and pushes the error value,
-            # which becomes the handler's first local.
             self.begin_scope()
             self.add_local(stmt.var_name)
             for s in stmt.handler.stmts:

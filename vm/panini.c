@@ -1,4 +1,4 @@
-/* SansScript VM — Devanagari text and grammar helpers.
+/* SansScript VM: Devanagari text and grammar helpers.
  *
  * Each table here has an identical twin in bootstrap/sans_builtins.py; the
  * conformance suite runs both and compares their output.

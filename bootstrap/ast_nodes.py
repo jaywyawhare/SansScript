@@ -7,8 +7,8 @@ from typing import List, Optional, Any
 @dataclass
 class Node:
     line: int = 0
-    file: str = ''     # import path as written; '' for the main program
-    module: str = ''   # name the file is imported as; '' for the main program
+    file: str = ''
+    module: str = ''
 
 
 # ── Expressions ──
@@ -20,7 +20,7 @@ class IntLit(Node):
 @dataclass
 class DecLit(Node):
     value: float = 0.0
-    text: str = ''      # the digits as written, ASCII: what the compilers store
+    text: str = ''
 
 @dataclass
 class StrLit(Node):
@@ -33,7 +33,7 @@ class BoolLit(Node):
 @dataclass
 class Ident(Node):
     name: str = ''
-    resolved: bool = False   # set once the checker has given a global its stored name
+    resolved: bool = False
 
 @dataclass
 class ModuleRef(Ident):
@@ -137,7 +137,7 @@ class RemoveStmt(Node):
 
 @dataclass
 class ImportStmt(Node):
-    """"<path>" आनीयताम् ।  — replaced by the file's statements before checking"""
+    """"<path>" आनीयताम् ।  is replaced by the file's statements before checking"""
     path: str = ''
 
 @dataclass
@@ -175,7 +175,7 @@ class TryStmt(Node):
 
 @dataclass
 class TestBlock(Node):
-    """परीक्षा "<name>" ॥ ... इति ।  — run only by the test runner"""
+    """परीक्षा "<name>" ॥ ... इति ।  is run only by the test runner"""
     name: str = ''
     body: Block = None
 
@@ -202,7 +202,7 @@ class FuncDef(Node):
 
 @dataclass
 class SplitStmt(Node):
-    """<str> <delim> विभज्यताम् ।  — evaluates to list"""
+    """<str> <delim> विभज्यताम् ।  evaluates to a list"""
     string: Any = None
     delimiter: Any = None
 

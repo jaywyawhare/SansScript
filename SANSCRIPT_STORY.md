@@ -1,6 +1,6 @@
 # SansScript: Building a Devanagari Programming Language from Scratch
 
-A deep dive into designing, implementing, and self-hosting a Sanskrit-inspired programming language — and the Twitter rage-bait that started it all.
+A deep dive into designing, implementing, and self-hosting a Sanskrit-inspired programming language, and the Twitter rage-bait that started it all.
 
 ---
 
@@ -16,13 +16,13 @@ NDTV covered it. WION tweeted it. The clip went around YouTube Shorts.
 [WION Tweet](https://x.com/WIONews/status/1919384085736350035)
 [YouTube Short](https://www.youtube.com/shorts/qFQGIepz4WA)
 
-(They were referencing a 1985 NASA paper by Rick Briggs — "Knowledge Representation in Sanskrit and Artificial Intelligence" — which argued that Sanskrit's grammatical structure is well-suited for knowledge representation in AI. A legitimate paper, but it doesn't mean Sanskrit is "a programming language" or that NASA uses it for coding.)
+(They were referencing a 1985 NASA paper by Rick Briggs, "Knowledge Representation in Sanskrit and Artificial Intelligence", which argued that Sanskrit's grammatical structure is well-suited for knowledge representation in AI. A legitimate paper, but it doesn't mean Sanskrit is "a programming language" or that NASA uses it for coding.)
 
 And we both know how ridiculous "Sanskrit will be the programming language for AI" sounds when you actually understand compilers. Programming languages aren't determined by ancient heritage; they're determined by lexers, parsers, symbol tables, register allocation, calling conventions, and thousands of engineering trade-offs.
 
 So I thought: let's see what happens if I actually build one.
 
-I threw together a quick prototype — just a Python script that replaced English keywords with Devanagari. No parser, no bytecode, no VM. Just `str.replace()` level stuff. I posted it on Twitter as a "look what I built" thread.
+I threw together a quick prototype: just a Python script that replaced English keywords with Devanagari. No parser, no bytecode, no VM. Just `str.replace()` level stuff. I posted it on Twitter as a "look what I built" thread.
 
 The response was insane.
 
@@ -30,21 +30,21 @@ Most people *completely fell for it*. Retweets, quote posts, people asking when 
 
 But some people actually looked at the code and said the obvious thing: "this is just translated Python." They were right. The criticism was fair. But honestly? Watching them write multi-paragraph takedowns of what was basically a weekend prank was *kind of satisfying*.
 
-A few people, though, suggested something interesting: if I was serious about this, I should look into Pāṇini's grammar — the Aṣṭādhyāyī. They pointed out that Pāṇini's rule system (sūtras, sandhi, kārakas, samāsa) is essentially a formal grammar system, predating Backus-Naur form by 2500 years. Maybe instead of just translating Python keywords, I could build something that actually engaged with Sanskrit linguistic tradition.
+A few people, though, suggested something interesting: if I was serious about this, I should look into Pāṇini's grammar, the Aṣṭādhyāyī. They pointed out that Pāṇini's rule system (sūtras, sandhi, kārakas, samāsa) is essentially a formal grammar system, predating Backus-Naur form by 2500 years. Maybe instead of just translating Python keywords, I could build something that actually engaged with Sanskrit linguistic tradition.
 
 That got me thinking. And coding.
 
-**Full disclosure**: I don't know Sanskrit well. I'm not a linguist or a Sanskrit scholar. I used AI extensively — for keyword translations, for understanding Pāṇinian grammar concepts, for generating the etymological notes in the spec, and for parts of the code. This project is not an scholarly work; it's an exploration of what happens when you take a political meme, add Panini, C, Python, and bytecode design, and shake vigorously.
+**Full disclosure**: I don't know Sanskrit well. I'm not a linguist or a Sanskrit scholar. I used AI extensively: for keyword translations, for understanding Pāṇinian grammar concepts, for generating the etymological notes in the spec, and for parts of the code. This project is not an scholarly work; it's an exploration of what happens when you take a political meme, add Panini, C, Python, and bytecode design, and shake vigorously.
 
 The result is SansScript: a genuinely restructured language that moved beyond "Python with translated keywords" into something with SOV word order, vibhakti-based property dispatch, sandhi preprocessing, and a self-hosting bootstrap chain. It's still imperfect, still incomplete, but it's no longer just a reskin.
 
-And that weird journey — from political tweet rage-bait to self-hosting compiler with a Panini grammar engine — is what this article is about.
+And that weird journey, from political tweet rage-bait to self-hosting compiler with a Panini grammar engine, is what this article is about.
 
 ---
 
-## 2. Phase 1: The Prototype — Translated Python
+## 2. Phase 1: The Prototype: Translated Python
 
-The first iteration was a **line-based C interpreter** — 1878 lines of monolithic C. But the language itself was **literally translated Python**: every Python keyword replaced with a Devanagari word, zero structural changes.
+The first iteration was a **line-based C interpreter**: 1878 lines of monolithic C. But the language itself was **literally translated Python**: every Python keyword replaced with a Devanagari word, zero structural changes.
 
 ### The prototype = Python mapping
 
@@ -75,7 +75,7 @@ The first iteration was a **line-based C interpreter** — 1878 lines of monolit
 मुद्रय(क्रमगुणित(१०))
 ```
 
-Notice: `:` colon blocks, `=` assignment, C-style `मुद्रय(...)` calls with parentheses, infix `+`, `-`, `*`, `<=`. The only thing Devanagari was the keyword names. Everything else — syntax tree, calling convention, operator precedence, scoping rules — was pure Python.
+Notice: `:` colon blocks, `=` assignment, C-style `मुद्रय(...)` calls with parentheses, infix `+`, `-`, `*`, `<=`. The only thing Devanagari was the keyword names. Everything else (syntax tree, calling convention, operator precedence, scoping rules) was pure Python.
 
 ### The interpreter
 
@@ -94,7 +94,7 @@ There was a self-hosted compiler (`native/compiler.san`) written in this same Py
 .san source  →  C interpreter (runs compiler.san)  →  hex text  →  xxd  →  ELF binary
 ```
 
-The compiled binaries linked against `sans_rt.bin` — a minimal C runtime with raw Linux syscalls (no libc). A linker script (`sans_rt.ld`) handled section alignment. It was hacky, fragile, and impressive — but ultimately a dead end.
+The compiled binaries linked against `sans_rt.bin`, a minimal C runtime with raw Linux syscalls (no libc). A linker script (`sans_rt.ld`) handled section alignment. It was hacky, fragile, and impressive, but ultimately a dead end.
 
 ### Problems with the prototype
 
@@ -103,24 +103,24 @@ The compiled binaries linked against `sans_rt.bin` — a minimal C runtime with 
 - **Brittle compilation**: Native ELF pipeline relied on xxd, temp files, lock files, and linker scripts. One wrong offset and the binary segfaulted.
 - **No intermediate representation**: Compiled straight to machine code with no bytecode IR to inspect or optimize.
 - **No grammar specification**: No EBNF, no operator precedence table, no language reference beyond the README.
-- **Only 3 examples**: Factorial, fibonacci, fizzbuzz — all pure math, no string/list demos.
+- **Only 3 examples**: Factorial, fibonacci, fizzbuzz, all pure math, no string/list demos.
 - **ASCII letter ban**: The `sansc` script used `grep -n "[A-Za-z]"` to reject user files containing Latin letters (except `compiler.san` which needed them for hex strings).
 
 **Verdict**: A translated-Python proof of concept. Impressive for what it was, but not a genuine Sanskrit programming language. Time to burn it down and rebuild from scratch with real linguistic design.
 
 ---
 
-## 3. Phase 2: The Rewrite — Architecture Design
+## 3. Phase 2: The Rewrite: Architecture Design
 
 I deleted ~5000 lines of code across 3 commits and started over. The new architecture had to satisfy:
 
-1. **Portable bootstrap** — Python toolchain that can run anywhere
-2. **Bytecode IR** — platform-independent intermediate representation
-3. **Efficient runtime** — C VM for the bytecode
-4. **Self-hosting** — the compiler must compile itself
-5. **Sanskrit-first syntax** — not just translated keywords, but genuine SOV grammar
-6. **Panini integration** — Pāṇinian grammar engine for linguistic computation
-7. **Full specification** — EBNF grammar with etymological annotations
+1. **Portable bootstrap**: Python toolchain that can run anywhere
+2. **Bytecode IR**: platform-independent intermediate representation
+3. **Efficient runtime**: C VM for the bytecode
+4. **Self-hosting**: the compiler must compile itself
+5. **Sanskrit-first syntax**: not just translated keywords, but genuine SOV grammar
+6. **Panini integration**: Pāṇinian grammar engine for linguistic computation
+7. **Full specification**: EBNF grammar with etymological annotations
 
 The resulting architecture:
 
@@ -306,7 +306,7 @@ Key features:
 - **Verified bytecode**: the loader rejects a `.sanb` with bad indices, jump targets or truncated instructions before running it
 - **UTF-8 awareness**: string operations work on Unicode characters, not bytes
 - **Overflow protection**: stack bounds checking on every push
-- **Panini opcodes**: `OP_VIBHAKTI` (0x88), `OP_SANDHI` (0x89), `OP_VERB_FORM` (0x8A), `OP_SAMASA` (0x8B) — grammar tables in `panini.c`, mirrored exactly by the Python toolchain
+- **Panini opcodes**: `OP_VIBHAKTI` (0x88), `OP_SANDHI` (0x89), `OP_VERB_FORM` (0x8A), `OP_SAMASA` (0x8B), with grammar tables in `panini.c`, mirrored exactly by the Python toolchain
 
 ### 6c. Loader (`loader.c`, 210 lines)
 
@@ -371,7 +371,7 @@ vm/sansvm /tmp/gen2.sanb compiler/compiler.sans /tmp/gen3.sanb
 cmp /tmp/gen2.sanb /tmp/gen3.sanb   # must succeed!
 ```
 
-This proves the compiler can reproduce itself — a genuine self-hosting language.
+This proves the compiler can reproduce itself: a genuine self-hosting language.
 
 ---
 
@@ -403,7 +403,7 @@ While building the language, I also implemented a **Panini-style declarative rul
 
 The `panini_bridge.py` connects all this to the SansScript toolchain:
 
-1. **Sandhi pragma**: `#!सन्धिः` at the top of a `.sans` file activates reverse sandhi preprocessing — fused Devanagari tokens get split before tokenization. `रामोऽत्र` → `रामः अत्र`, `तच्च` → `तत् च`
+1. **Sandhi pragma**: `#!सन्धिः` at the top of a `.sans` file activates reverse sandhi preprocessing: fused Devanagari tokens get split before tokenization. `रामोऽत्र` → `रामः अत्र`, `तच्च` → `तत् च`
 
 2. **Kāraka validation**: Function params can annotate their kāraka role:
    ```sanskrit
@@ -428,12 +428,12 @@ The full grammar is documented in `grammar/spec.md` (613 lines) with:
 - **Operator precedence table** with 8 levels
 - **Lexical grammar** with all token types
 - **Keyword reference** with Sanskrit etymology for every keyword:
-  - `मान` ← √मन् (to think) — "let it be considered"
-  - `भवतु` ← √भू (to be), imperative — "let it be"
-  - `मुद्र्यताम्` ← √मुद्र् (to print), passive imperative — "let it be printed"
-  - `योजयतु` ← √युज् (to join), causative imperative — "let it join" (append)
-  - `विरम्यताम्` ← √रम् (to stop), passive imperative — "let it be stopped" (break)
-  - `स्य` — genitive case marker (6th vibhakti) for property access
+  - `मान` ← √मन् (to think): "let it be considered"
+  - `भवतु` ← √भू (to be), imperative: "let it be"
+  - `मुद्र्यताम्` ← √मुद्र् (to print), passive imperative: "let it be printed"
+  - `योजयतु` ← √युज् (to join), causative imperative: "let it join" (append)
+  - `विरम्यताम्` ← √रम् (to stop), passive imperative: "let it be stopped" (break)
+  - `स्य`: genitive case marker (6th vibhakti) for property access
 - **Full example programs** demonstrating every construct
 
 ### Design principles documented:
@@ -558,7 +558,7 @@ The full grammar is documented in `grammar/spec.md` (613 lines) with:
 | **Block structure** | `:` + indentation (Python copy) | `॥` ... `इति ।` (authentic Sanskrit) |
 | **Variable declaration** | `x = 1` (Python copy) | `मान x 1 भवतु` (SOV, verb-final) |
 | **Assignment** | `=` | `←` (arrow, distinct from comparison) |
-| **Print** | `मुद्रय(x)` — C function call style | `x मुद्र्यताम्` — SOV, postfix verb |
+| **Print** | `मुद्रय(x)`, C function call style | `x मुद्र्यताम्`, SOV, postfix verb |
 | **Operators** | ASCII only (`+`, `-`, `*`) | Sanskrit words (`योजितम्`, `ऊनितम्`, `गुणितम्`) + ASCII |
 | **Property access** | Function calls `दीर्घता(x)` | Vibhakti dispatch `x स्य दीर्घता` |
 | **Function def** | `कार्यम् name(params):` | `क्रिया name (params) ॥` |
@@ -595,7 +595,7 @@ The full grammar is documented in `grammar/spec.md` (613 lines) with:
 
 1. **Bytecode IR is worth the complexity**. The `.sanb` format decouples frontend from backend, enables multiple compilation paths (Python + self-hosted), and makes the VM simpler than a native code generator.
 
-2. **Self-hosting isn't just a party trick**. The fixed-point bootstrap test catches real bugs — if Gen2 ≠ Gen3, something is non-deterministic or stateful in the compiler, which is a real correctness issue.
+2. **Self-hosting isn't just a party trick**. The fixed-point bootstrap test catches real bugs: if Gen2 ≠ Gen3, something is non-deterministic or stateful in the compiler, which is a real correctness issue.
 
 3. **Devanagari keywords + ASCII operators is the right balance**. Users can write `+` for speed or `योजितम्` for authenticity. Both work. This lowers the barrier without sacrificing the Sanskrit aesthetic.
 
@@ -603,11 +603,11 @@ The full grammar is documented in `grammar/spec.md` (613 lines) with:
 
 5. **The Panini integration opens unexpected doors**. The `panini_bridge.py` enables features most languages don't have: kāraka-checked parameters, arguments passed by role, sandhi preprocessing, akshara-aware text. It makes the language genuinely different, not just a reskinned JavaScript.
 
-6. **The prototype was translated Python, and that was the problem**. The original language just swapped English keywords for Devanagari ones — the syntax tree, calling conventions, block structure, and semantics were 1:1 copies of Python. A genuine Indian-language programming language needs to think in SOV word order, use Sanskrit grammatical concepts (kārakas, vibhaktis, sandhi), and feel natural to someone who thinks in Sanskrit or Hindi. SansScript achieves this; the prototype did not.
+6. **The prototype was translated Python, and that was the problem**. The original language just swapped English keywords for Devanagari ones; the syntax tree, calling conventions, block structure, and semantics were 1:1 copies of Python. A genuine Indian-language programming language needs to think in SOV word order, use Sanskrit grammatical concepts (kārakas, vibhaktis, sandhi), and feel natural to someone who thinks in Sanskrit or Hindi. SansScript achieves this; the prototype did not.
 
 7. **Burning the prototype was the right call**. The C interpreter was too coupled to its ELF-native pipeline and its Python-translated syntax. Starting fresh with a bytecode design and a genuine Sanskrit syntax gave cleaner separation of concerns and enabled the Python bootstrap + C VM dual implementation.
 
-8. **Critics who called out "translated Python" were right — and that feedback made SansScript better**. The Twitter comments pointing out that the prototype was just a reskin could have been ignored. Instead, they pushed the project from "rage-bait prank" to something with actual linguistic depth. Sometimes the best contributions are the critical ones.
+8. **Critics who called out "translated Python" were right, and that feedback made SansScript better**. The Twitter comments pointing out that the prototype was just a reskin could have been ignored. Instead, they pushed the project from "rage-bait prank" to something with actual linguistic depth. Sometimes the best contributions are the critical ones.
 
 9. **Using AI for a domain you don't master requires honesty**. I don't know Sanskrit. I used AI for translations, grammar concepts, and etymological research. That means the project has blind spots that a genuine scholar would catch. But it also means the barrier to explore cross-disciplinary ideas (programming languages + historical linguistics) is lower than ever. The key is being upfront about it, not pretending the AI work is your own scholarship.
 
@@ -660,7 +660,7 @@ and `सर्वथा` needed new VM instructions.
 ## 16. What's Next?
 
 - **JIT compilation**: The bytecode is simple enough for a lightweight JIT
-- **Package manager**: `संग्रह` (collection) — install community libraries
+- **Package manager**: `संग्रह` (collection): install community libraries
 - **Full Panini-in-the-compiler**: Use the Panini engine during parsing, not just as an optional bridge
 - **Type system**: Optional type annotations using vibhakti case markers
 - **Language server**: LSP with Panini-powered autocomplete and diagnostics

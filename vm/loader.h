@@ -1,4 +1,4 @@
-/* SansScript VM — .sanb file loader */
+/* SansScript VM: .sanb file loader */
 #ifndef LOADER_H
 #define LOADER_H
 

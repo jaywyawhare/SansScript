@@ -1,4 +1,4 @@
-# SansScript — Full Panini Grammar Specification
+# SansScript: Full Panini Grammar Specification
 
 ## Design Philosophy
 
@@ -678,7 +678,7 @@ Sanskrit is canonically SOV (Subject–Object–Verb). In SansScript:
  Object        Verb (passive imperative)
 ```
 
-This reads: "Let 'namaste' be printed" — a passive imperative construction, natural in Sanskrit.
+This reads: "Let 'namaste' be printed": a passive imperative construction, natural in Sanskrit.
 
 ### Why Passive Imperative?
 

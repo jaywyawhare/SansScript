@@ -80,7 +80,7 @@ class _Func:
         self.name = name
         self.is_main = is_main
         self.is_local = is_local
-        self.blocks = []    # each a dict: name -> is it a constant
+        self.blocks = []
         self.loops = 0
 
     def local(self, name):

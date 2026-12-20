@@ -1,4 +1,4 @@
-/* SansScript VM — Virtual machine */
+/* SansScript VM: Virtual machine */
 #ifndef VM_H
 #define VM_H
 

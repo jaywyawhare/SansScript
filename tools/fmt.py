@@ -142,7 +142,7 @@ def bracket_change(pieces):
 def format_source(text):
     out = []
     depth = 0
-    open_brackets = 0   # a line that starts inside ( [ { continues the one before: one level more
+    open_brackets = 0
     in_comment = 0
     blank = 0
     for raw in text.split('\n'):

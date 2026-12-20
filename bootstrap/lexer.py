@@ -1,4 +1,4 @@
-"""SansScript Lexer — UTF-8 tokenizer with Devanagari keyword/operator recognition."""
+"""SansScript Lexer: UTF-8 tokenizer with Devanagari keyword/operator recognition."""
 
 from enum import Enum, auto
 from dataclasses import dataclass
@@ -39,14 +39,14 @@ class TT(Enum):
     VIBHAJYATAAM = auto()  # विभज्यताम् (split)
     SANCHIKA = auto()      # सञ्चिका (file)
     PATHYATAAM = auto()    # पठ्यताम् (read)
-    NITYA = auto()         # नित्य (constant declaration)
-    ANUSARAM = auto()      # अनुसारम् (match)
-    CHET = auto()          # चेत् (a match case)
-    VAARAM = auto()        # वारम् (repeat N times)
-    APEKSHYATAAM = auto()  # अपेक्ष्यताम् (expect / assert)
-    ANTE = auto()          # अन्ते (run at the end of the block)
-    SARVATHA = auto()      # सर्वथा (finally)
-    PARIKSHA = auto()      # परीक्षा (test block)
+    NITYA = auto()
+    ANUSARAM = auto()
+    CHET = auto()
+    VAARAM = auto()
+    APEKSHYATAAM = auto()
+    ANTE = auto()
+    SARVATHA = auto()
+    PARIKSHA = auto()
     SYA = auto()           # स्य (genitive, "of")
     PRAYATNAH = auto()     # प्रयत्नः (try)
     VIPHALE = auto()       # विफले (on failure)
@@ -181,7 +181,7 @@ VERB_FORM_ALIASES = {
     'पठ्यते': TT.PATHYATAAM,         # present indicative → read
     'अपनयति': TT.APANAYATU,          # present indicative → remove
     'आनीयते': TT.ANIYATAAM,          # present indicative → import
-    'अपेक्ष्यते': TT.APEKSHYATAAM,    # present indicative → expect
+    'अपेक्ष्यते': TT.APEKSHYATAAM,
 }
 # Merge into KEYWORDS for lookup
 KEYWORDS.update(VERB_FORM_ALIASES)
@@ -360,7 +360,7 @@ def tokenize(source: str, first_line: int = 1) -> List[Token]:
             i += 1
             col += 1
             s = []
-            parts = []     # for "…{expr}…": text pieces and the tokens of each {expr}
+            parts = []
             while i < len(source) and source[i] != '"':
                 if source[i] == '\\' and i + 1 < len(source):
                     nxt = source[i + 1]
@@ -398,7 +398,6 @@ def tokenize(source: str, first_line: int = 1) -> List[Token]:
             if not parts:
                 tokens.append(Token(TT.STRING, ''.join(s), line, start_col))
                 continue
-            # "a{x}b" is ("a" + (x) + "b"): + with text on the left writes x as text.
             parts.append(''.join(s))
             tokens.append(Token(TT.LPAREN, '(', line, start_col))
             for k, part in enumerate(parts):
@@ -426,7 +425,6 @@ def tokenize(source: str, first_line: int = 1) -> List[Token]:
                 num.append(str(ord(source[i]) - 0x0966))
                 i += 1
                 col += 1
-            # ३.१४ — a decimal: digits on both sides of the point
             if (i + 1 < len(source) and source[i] == '.' and '\u0966' <= source[i + 1] <= '\u096F'):
                 num.append('.')
                 i += 1

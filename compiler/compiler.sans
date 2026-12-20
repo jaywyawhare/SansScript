@@ -118,7 +118,6 @@
 मान अ_अपनयन ३६ भवतु ।
 मान अ_आयात ३७ भवतु ।
 मान अ_परीक्षा ३८ भवतु ।
-# Several statements one desugaring made; only ever passed from पा_कथन to its caller.
 मान अ_बहु ३९ भवतु ।
 
 # ═══════════════════════════════════════════
@@ -568,7 +567,6 @@
         ले_स्थान ← ले_स्थान + १ ।
         व ← ले_वर्ण() ।
     इति ।
-    # ३.१४ — a decimal: digits on both sides of the point
     यदि व समम् "." च ले_देव_अंक(वर्ण(स्रोत, ले_स्थान + १)) तर्हि ॥
         अंक ← अंक + "." ।
         ले_स्थान ← ले_स्थान + १ ।
@@ -633,7 +631,6 @@
     # Skip opening quote
     ले_स्थान ← ले_स्थान + १ ।
     मान पाठ "" भवतु ।
-    # "a{x}b": the text pieces and, between them, the tokens of each {x}
     मान भाग [] भवतु ।
     मान व ले_वर्ण() भवतु ।
     यावत् व != "\"" च व != "" ॥
@@ -682,7 +679,6 @@
         ले_टोकन_जोड़(ट_पाठ, पाठ) ।
         ० प्रतिददातु ।
     इति ।
-    # "a{x}b" is ("a" + (x) + "b"): + with text on the left writes x as text.
     भाग पाठ योजयतु ।
     ले_टोकन_जोड़(ट_वामकोष्ठ, "(") ।
     मान क ० भवतु ।
@@ -887,8 +883,6 @@
 # PARSER
 # ═══════════════════════════════════════════
 मान पा_स्थान ० भवतु ।
-# The name the file being parsed is imported as ("" for the main program), the files it
-# imports, and the count behind its hidden names (·१, ·२, …: names no program can write).
 मान पा_मॉड्यूल "" भवतु ।
 मान पा_उपनाम [] भवतु ।
 मान पा_गुप्त ० भवतु ।
@@ -992,7 +986,7 @@
     पाठ_अभि(सं) प्रतिददातु ।
 इति ।
 
-# परीक्षा "<name>" ॥ … इति ।  — run only by `sans परीक्षा`; the compilers skip it.
+# परीक्षा "<name>" ॥ … इति ।, run only by `sans परीक्षा`.
 क्रिया पा_परीक्षा () ॥
     मान पं पा_पंक्ति() भवतु ।
     पा_आगे() ।
@@ -1084,8 +1078,6 @@
     मान कथन [] भवतु ।
     यावत् पा_प्रकार() != ट_इति च पा_प्रकार() != ट_समाप्ति ॥
         यदि पा_प्रकार() समम् ट_अन्ते तर्हि ॥
-            # अन्ते ॥ D इति । runs D when the block ends: the rest of the block
-            # becomes प्रयत्नः ॥ rest इति । सर्वथा ॥ D इति ।
             मान पं पा_पंक्ति() भवतु ।
             पा_आगे() ।
             मान टाला पा_लूप_शरीर() भवतु ।
@@ -1146,30 +1138,32 @@
     पा_अपेक्षा(ट_प्रत्येकम्) ।
     मान सूची पा_अभिव्यक्ति() भवतु ।
     पा_अपेक्षा(ट_ए) ।
+    मान स्थान "" भवतु ।
+    यदि पा_प्रकार() != ट_वामवर्गकोष्ठ च पा_प्रकार() != ट_वामपुष्पकोष्ठ तर्हि ॥
+        मान नाम पा_अपेक्षा(ट_नाम)[१] भवतु ।
+        यदि पा_प्रकार() != ट_अल्पविराम तर्हि ॥
+            [अ_प्रत्येक, सूची, नाम, पा_लूप_शरीर()] प्रतिददातु ।
+        इति ।
+        पा_आगे() ।
+        स्थान ← नाम ।
+    इति ।
+    मान चर "" भवतु ।
+    मान शरीर [] भवतु ।
     यदि पा_प्रकार() समम् ट_वामवर्गकोष्ठ वा पा_प्रकार() समम् ट_वामपुष्पकोष्ठ तर्हि ॥
         मान प्र पा_प्रतिरूप() भवतु ।
-        मान शरीर पा_लूप_शरीर() भवतु ।
-        मान चर पा_गुप्त_नाम() भवतु ।
+        शरीर ← पा_लूप_शरीर() ।
+        चर ← पा_गुप्त_नाम() ।
         मान भाग पा_प्रतिरूप_कथन(प्र, चर, [], पं, "cannot unpack ", असत्य, असत्य) भवतु ।
-        [अ_प्रत्येक, सूची, चर, सूची_जोड़(सूची_जोड़(भाग[०], भाग[१]), शरीर)] प्रतिददातु ।
+        शरीर ← सूची_जोड़(सूची_जोड़(भाग[०], भाग[१]), शरीर) ।
     इति ।
-    मान चर पा_अपेक्षा(ट_नाम)[१] भवतु ।
-    यदि पा_प्रकार() != ट_अल्पविराम तर्हि ॥
-        [अ_प्रत्येक, सूची, चर, पा_लूप_शरीर()] प्रतिददातु ।
+    अन्यथा ॥
+        चर ← पा_अपेक्षा(ट_नाम)[१] ।
+        शरीर ← पा_लूप_शरीर() ।
     इति ।
-    # प्रत्येकम् X ए क्र, व: the position (a map's key) and the element (its value).
-    पा_आगे() ।
-    यदि पा_प्रकार() != ट_वामवर्गकोष्ठ च पा_प्रकार() != ट_वामपुष्पकोष्ठ तर्हि ॥
-        मान मू_चर पा_अपेक्षा(ट_नाम)[१] भवतु ।
-        मान शरीर पा_लूप_शरीर() भवतु ।
-        पा_प्रत्येक_युग्म(सूची, चर, मू_चर, शरीर, पं) प्रतिददातु ।
+    यदि स्थान समम् "" तर्हि ॥
+        [अ_प्रत्येक, सूची, चर, शरीर] प्रतिददातु ।
     इति ।
-    मान प्र पा_प्रतिरूप() भवतु ।
-    मान शरीर पा_लूप_शरीर() भवतु ।
-    मान मू_चर पा_गुप्त_नाम() भवतु ।
-    मान भाग पा_प्रतिरूप_कथन(प्र, मू_चर, [], पं, "cannot unpack ", असत्य, असत्य) भवतु ।
-    शरीर ← सूची_जोड़(सूची_जोड़(भाग[०], भाग[१]), शरीर) ।
-    पा_प्रत्येक_युग्म(सूची, चर, मू_चर, शरीर, पं) प्रतिददातु ।
+    पा_प्रत्येक_युग्म(सूची, स्थान, चर, शरीर, पं) प्रतिददातु ।
 इति ।
 
 क्रिया पा_प्रत्येक_युग्म (सूची, स्था_नाम, मू_नाम, शरीर, पं) ॥
@@ -1283,7 +1277,6 @@
     मान पं पा_पंक्ति() भवतु ।
     मान अभि पा_अभिव्यक्ति() भवतु ।
 
-    # Assignment; [क, ख] ← … unpacks
     यदि पा_प्रकार() समम् ट_वामबाण तर्हि ॥
         मान बाण_पं पा_पंक्ति() भवतु ।
         पा_आगे() ।
@@ -1295,13 +1288,11 @@
         [अ_निर्धारण, अभि, मूल्य, पं] प्रतिददातु ।
     इति ।
 
-    # <expr> अनुसारम् ॥ <pattern> चेत् ॥ … इति । … इति ।
     यदि पा_प्रकार() समम् ट_अनुसारम् तर्हि ॥
         पा_आगे() ।
         पा_अनुसार(अभि, पं) प्रतिददातु ।
     इति ।
 
-    # <expr> वारम् ॥ … इति ।
     यदि पा_प्रकार() समम् ट_वारम् तर्हि ॥
         पा_आगे() ।
         मान शरीर पा_लूप_शरीर() भवतु ।
@@ -1309,7 +1300,6 @@
         [अ_प्रत्येक, गिनती, पा_गुप्त_नाम(), शरीर] प्रतिददातु ।
     इति ।
 
-    # <expr> अपेक्ष्यताम् ।  is  यदि <expr> तर्हि ॥ इति । अन्यथा ॥ त्रुटि(…) । इति ।
     यदि पा_प्रकार() समम् ट_अपेक्ष्यताम् तर्हि ॥
         पा_आगे() ।
         पा_अपेक्षा(ट_दण्ड) ।
@@ -1569,7 +1559,6 @@
     इति ।
     यदि प समम् ट_नाम तर्हि ॥
         मान टो पा_आगे() भवतु ।
-        # <module> स्य <name>: a top-level name of an imported file
         यदि सूची_में(पा_उपनाम, टो[१]) च पा_प्रकार() समम् ट_स्य तर्हि ॥
             पा_आगे() ।
             [अ_मॉड्यूल_नाम, टो[१], पा_अपेक्षा(ट_नाम)[१], टो[२]] प्रतिददातु ।
@@ -1612,12 +1601,6 @@
     इति ।
     पा_त्रुटि("unexpected " + मिला_वर्णन()) ।
 इति ।
-
-# ── Patterns: अनुसारम् cases, मान [क, ख] …, प्रत्येकम् … ए [क, ख] ──
-# Mirrors the pattern code in bootstrap/parser.py. A pattern is ["lit", node], ["any"],
-# ["name", name, line], ["list", patterns], ["map", [[key node, pattern], …]],
-# ["or", literal patterns] or ["place", index node]. It becomes a condition on the
-# value and the names it binds, built from ordinary nodes.
 
 क्रिया पा_प्रतिरूप () ॥
     मान प पा_प्रकार() भवतु ।
@@ -1864,7 +1847,6 @@
 # up in the standard library directory (the compiler's third argument). Mirrors
 # bootstrap/source.py.
 मान पुस्तकालय "" भवतु ।
-# Files read so far (normalized paths) and the module name each is known by.
 मान आयातित [] भवतु ।
 मान आयात_मॉड्यूल [] भवतु ।
 
@@ -1996,10 +1978,6 @@
 # STATIC CHECKS
 # ═══════════════════════════════════════════
 # Run over the whole program before any code is emitted; mirrors bootstrap/resolver.py.
-# A scope context is [enclosing, name, is_main, is_local, blocks, block_count, loop_count];
-# blocks is a stack of name lists, where "=<name>" marks <name> as a constant.
-# Every top-level name of an imported file is renamed to its stored name, "<module>·<name>";
-# a resolved name node is [अ_नाम, stored name, line, १].
 मान र_बाहरी ० भवतु ।
 मान र_नाम १ भवतु ।
 मान र_मुख्य २ भवतु ।
@@ -2219,8 +2197,7 @@
     र_त्रुटि(पं, "unknown name '" + नाम + "'" + संकेत) ।
 इति ।
 
-# Checks a name node and gives a top-level name its stored name; returns [kind, is constant].
-# पं is the line an unknown name is reported at.
+# Checks a name node at line पं and gives a top-level name its stored name; returns [kind, is constant].
 क्रिया र_नाम_हल (नोड, फन, पं) ॥
     यदि नोड[०] समम् अ_मॉड्यूल_नाम तर्हि ॥
         मान कुं भण्डार_नाम(नोड[१], नोड[२]) भवतु ।
@@ -2548,12 +2525,6 @@
 मान कार्य_सूची [] भवतु ।
 मान वैश्विक_नाम [] भवतु ।
 
-# State of the function being compiled (the main program too), mirroring FuncState in
-# bootstrap/compiler.py: [enclosing, name, is_local, local names, local depths,
-# local count, max local count, scope depth, loops, loop count, capture names,
-# capture kinds, capture indices, open प्रयत्नः blocks, open सर्वथा blocks]. A loop is
-# [start or -1, depth, breaks, continues, प्रयत्नः blocks open when it started]; an open
-# सर्वथा block is [its body, the प्रयत्नः blocks open outside its प्रयत्नः].
 मान फ_बाहरी ० भवतु ।
 मान फ_नाम १ भवतु ।
 मान फ_स्थानीय २ भवतु ।
@@ -2795,8 +2766,7 @@
     इति ।
 इति ।
 
-# Before a jump out of प्रयत्नः blocks opened above लक्ष्य: close them, innermost first,
-# running each one's सर्वथा body on the way. Returns how many were closed.
+# Closes the प्रयत्नः blocks opened above लक्ष्य, running their सर्वथा bodies; returns how many.
 क्रिया सर्वथा_चलाओ (लक्ष्य) ॥
     मान सहेजा_गहराई फ[फ_प्रयत्न] भवतु ।
     मान सहेजा फ[फ_सर्वथा] भवतु ।
@@ -2908,7 +2878,6 @@
     अथवा यदि प्र समम् अ_प्रत्यर्पण तर्हि ॥
         सं_अभि(नोड[१]) ।
         यदि फ[फ_सर्वथा] स्य दीर्घता > ० तर्हि ॥
-            # run the open सर्वथा blocks first, keeping the value in a slot meanwhile
             मान स्लॉट स्थानीय_जोड़(" ret") भवतु ।
             सर्वथा_चलाओ(०) ।
             फ[फ_गिनती] ← फ[फ_गिनती] - १ ।
@@ -2970,8 +2939,6 @@
     अथवा यदि प्र समम् अ_क्रियापरिभाषा तर्हि ॥
         सं_क्रिया(नोड) ।
     इति ।
-
-    # अ_परीक्षा: run only by `sans परीक्षा`
 
     अथवा यदि प्र समम् अ_व्यञ्जककथन तर्हि ॥
         सं_अभि(नोड[१]) ।
@@ -3044,9 +3011,7 @@
     स्कोप_अंत() ।
 इति ।
 
-# प्रयत्नः ॥ A इति । [विफले …] सर्वथा ॥ C इति ।  is
-#   TRY_BEGIN F; (A with its विफले); TRY_END; C; JMP end
-#   F: C, then the error is thrown again from where it began.
+# Compiles प्रयत्नः with its optional विफले and सर्वथा.
 क्रिया सं_प्रयत्न (नोड) ॥
     मान अन्तिम नोड[४] भवतु ।
     मान त्रुटि_पर ० भवतु ।
@@ -3066,8 +3031,6 @@
         उत्सर्ज(ओ_प्रयत्न_अन्त) ।
         मान पूर्ण उत्सर्ज_छलांग(ओ_कूद) भवतु ।
         पैच_छलांग(हस्तक) ।
-        # The VM unwinds to this statement's stack height and pushes the error value,
-        # which becomes the handler's first local.
         स्कोप_शुरू() ।
         स्थानीय_जोड़(नोड[२]) ।
         प्रत्येकम् नोड[३] ए क ॥ सं_कथन(क) । इति ।

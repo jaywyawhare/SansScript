@@ -1,4 +1,4 @@
-/* SansScript VM — .sanb file loader and bytecode verifier */
+/* SansScript VM: .sanb file loader and bytecode verifier */
 #include "loader.h"
 #include "opcodes.h"
 #include <stdio.h>

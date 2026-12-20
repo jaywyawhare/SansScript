@@ -65,7 +65,7 @@ def apply_sandhi_to_source(source: str) -> str:
 #   * iko yaṇ aci     (i/u/ṛ + dissimilar vowel → य्/व्/र् + vowel)
 #
 # Everything outside this subset (visarga, anusvāra, consonant junctions,
-# bare-consonant endings) is left space-joined — honestly declined rather
+# bare-consonant endings) is left space-joined, honestly declined rather
 # than guessed. The exact same algorithm is mirrored in vm/panini.c (OP_SANDHI)
 # so the interpreter and the compiled VM produce byte-identical output.
 
@@ -145,7 +145,7 @@ def forward_sandhi(word1: str, word2: str) -> str:
             return base + _MATRA[vres] + rest2
         return base + vres + rest2
 
-    # iko yaṇ aci — only meaningful when a consonant carries the i/u/ṛ vowel.
+    # iko yaṇ aci, only meaningful when a consonant carries the i/u/ṛ vowel.
     if carrier == 'cons' and v1 in _SEMIVOWEL:
         return base + '्' + _SEMIVOWEL[v1] + _MATRA[v2] + rest2
 

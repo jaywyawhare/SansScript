@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SansScript Interpreter — entry point."""
+"""SansScript Interpreter entry point."""
 
 import os
 import sys

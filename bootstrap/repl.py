@@ -15,7 +15,7 @@ from resolver import StaticError, resolve
 from sans_builtins import Output, SansError
 from source import SourceError, error_report, expand_imports, parse_text
 
-BANNER = ("SansScript — type a statement, or an expression to see its value.\n"
+BANNER = ("SansScript: type a statement, or an expression to see its value.\n"
           "A block continues until its इति ।  Ctrl-D leaves.")
 ERRORS = (SourceError, LexerError, ParseError, StaticError, SansError)
 
@@ -29,9 +29,9 @@ class Session:
     def __init__(self):
         self.interp = Interpreter()
         self.functions = {}
-        self.globals = {}        # stored name -> is it a constant
-        self.imported = {}       # normalized path -> module name
-        self.aliases = set()     # modules imported so far
+        self.globals = {}
+        self.imported = {}
+        self.aliases = set()
 
     def parse(self, text):
         """The program for text, trying it as an expression to print first."""

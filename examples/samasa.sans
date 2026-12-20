@@ -1,7 +1,7 @@
 # Samāsa (compound analysis) demo
 # The समास() builtin analyzes compound words
 
-# Analyze a compound word — returns [left, right, type]
+# Analyze a compound word, returning [left, right, type]
 मान विश्लेषण समास("राजपुत्रः") भवतु ।
 यदि विश्लेषण स्य दीर्घता > ० तर्हि ॥
     विश्लेषण[०] मुद्र्यताम् ।

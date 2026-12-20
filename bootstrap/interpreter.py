@@ -200,7 +200,6 @@ class Interpreter:
                     handler_env.define(stmt.var_name, e.value)
                     self.exec_block(stmt.handler.stmts, handler_env)
             except (SansError, ReturnSignal, BreakSignal, ContinueSignal):
-                # सर्वथा runs however the block is left, except by निर्गम्यताम्
                 if stmt.finally_body is not None:
                     self.exec_block(stmt.finally_body.stmts, Environment(env))
                 raise
@@ -208,7 +207,7 @@ class Interpreter:
                 self.exec_block(stmt.finally_body.stmts, Environment(env))
 
         elif isinstance(stmt, TestBlock):
-            pass   # run only by `sans परीक्षा`
+            pass
 
         elif isinstance(stmt, FuncDef):
             params = [p.binding for p in stmt.params]

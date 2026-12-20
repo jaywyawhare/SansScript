@@ -1,4 +1,4 @@
-"""SansScript Parser — recursive descent, SOV word order."""
+"""SansScript Parser: recursive descent, SOV word order."""
 
 from typing import List, Optional
 from lexer import KEYWORDS, SYMBOLS, Token, TT
@@ -52,7 +52,7 @@ def module_alias(path):
     return name.removesuffix('.sans')
 
 
-HIDDEN = '·'   # starts the names of values the desugarings keep; no program can write it
+HIDDEN = '·'
 
 
 class Parser:
@@ -61,8 +61,8 @@ class Parser:
         self.pos = 0
         self.strict = False
         self.file = file      # import path of this file, '' for the main program
-        self.module = module  # name this file is imported as, '' for the main program
-        self.aliases = aliases if aliases is not None else set()   # files this one imports
+        self.module = module
+        self.aliases = aliases if aliases is not None else set()
         self.depth = 0        # blocks open around the statement being parsed
         self.hidden_count = 0
 
@@ -230,28 +230,24 @@ class Parser:
         tok = self.expect(TT.PRATYEKAM)
         iterable = self.parse_expr()
         self.expect(TT.E)
+        pos = None
+        if not self.at(TT.LBRACKET, TT.LBRACE):
+            name = self.expect(TT.IDENT).value
+            if not self.match(TT.COMMA):
+                return ForEachStmt(iterable=iterable, var_name=name, body=self.parse_loop_body(), line=tok.line)
+            pos = name
         if self.at(TT.LBRACKET, TT.LBRACE):
             pattern = self.parse_pattern()
             body = self.parse_loop_body()
             var = self.hidden()
             check, binds = self.pattern_stmts(pattern, var, [], tok.line, "cannot unpack ")
             body.stmts = check + binds + body.stmts
+        else:
+            var = self.expect(TT.IDENT).value
+            body = self.parse_loop_body()
+        if pos is None:
             return ForEachStmt(iterable=iterable, var_name=var, body=body, line=tok.line)
-        var_tok = self.expect(TT.IDENT)
-        if not self.match(TT.COMMA):
-            body = self.parse_loop_body()
-            return ForEachStmt(iterable=iterable, var_name=var_tok.value, body=body, line=tok.line)
-        # प्रत्येकम् X ए क्र, व: the position (a map's key) and the element (its value).
-        if not self.at(TT.LBRACKET, TT.LBRACE):
-            val_tok = self.expect(TT.IDENT)
-            body = self.parse_loop_body()
-            return self.foreach_pair(iterable, var_tok.value, val_tok.value, body, tok.line)
-        pattern = self.parse_pattern()
-        body = self.parse_loop_body()
-        var = self.hidden()
-        check, binds = self.pattern_stmts(pattern, var, [], tok.line, "cannot unpack ")
-        body.stmts = check + binds + body.stmts
-        return self.foreach_pair(iterable, var_tok.value, var, body, tok.line)
+        return self.foreach_pair(iterable, pos, var, body, tok.line)
 
     def parse_loop_body(self):
         self.expect(TT.DOUBLE_DANDA)
@@ -357,8 +353,6 @@ class Parser:
         stmts = []
         while not self.at(TT.ITI, TT.EOF):
             if self.at(TT.ANTE):
-                # अन्ते ॥ D इति । runs D when the block ends: the rest of the block
-                # becomes प्रयत्नः ॥ rest इति । सर्वथा ॥ D इति ।
                 tok = self.advance()
                 deferred = self.parse_loop_body()
                 rest = self.parse_block_stmts()
@@ -381,7 +375,6 @@ class Parser:
         line = self.peek().line
         expr = self.parse_expr()
 
-        # <expr> ← <expr> ।  (assignment; [क, ख] ← … unpacks)
         if self.at(TT.LARROW):
             arrow = self.advance()
             val = self.parse_expr()
@@ -390,19 +383,16 @@ class Parser:
                 return self.unpack(self.target_pattern(expr, arrow), val, line, False, assign=True)
             return AssignStmt(target=expr, value=val, line=line)
 
-        # <expr> अनुसारम् ॥ <pattern> चेत् ॥ … इति । … इति ।
         if self.at(TT.ANUSARAM):
             self.advance()
             return self.parse_match(expr, line)
 
-        # <expr> वारम् ॥ … इति ।
         if self.at(TT.VAARAM):
             self.advance()
             body = self.parse_loop_body()
             times = CallExpr(func=Ident(name='__वारम्__', line=line), args=[expr], karakas=[''], line=line)
             return ForEachStmt(iterable=times, var_name=self.hidden(), body=body, line=line)
 
-        # <expr> अपेक्ष्यताम् ।  is  यदि <expr> तर्हि ॥ इति । अन्यथा ॥ त्रुटि(…) । इति ।
         if self.at(TT.APEKSHYATAAM):
             self.advance()
             self.expect(TT.DANDA)
@@ -659,11 +649,6 @@ class Parser:
         return ListExpr(elements=elements, line=tok.line)
 
 
-    # ── Patterns: अनुसारम् cases, मान [क, ख] …, प्रत्येकम् … ए [क, ख] ──
-    #
-    # A pattern is ('lit', node), ('any',), ('name', name), ('list', [patterns]),
-    # ('map', [(key node, pattern)]) or ('or', [literal patterns]). It becomes a
-    # condition on the value and the names it binds, built from ordinary nodes.
 
     def parse_pattern(self):
         tok = self.peek()

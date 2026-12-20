@@ -1,4 +1,4 @@
-/* SansScript VM — Devanagari text and grammar helpers */
+/* SansScript VM: Devanagari text and grammar helpers */
 #ifndef PANINI_H
 #define PANINI_H
 
