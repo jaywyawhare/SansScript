@@ -37,9 +37,9 @@ statement   = decl_stmt
 
 ### Imports
 
-`"path.sans" आनीयताम् ।` runs another file's top level in place, once: a file
-imported a second time, or in a cycle, is skipped. The path is relative to the
-importing file; a bare name that is not found there comes from the standard
+`"पथ" आनीयताम् ।` runs another file's top level in place, once: a file
+imported a second time, or in a cycle, is skipped. The `.sans` ending may be
+left off (`"सूची"` finds `सूची.sans`). The path is relative to the importing file; a bare name that is not found there comes from the standard
 library in `lib/`:
 
 | File | Gives |
@@ -547,7 +547,7 @@ This mirrors Sanskrit compound formation where the genitive shows possession/rel
 प्रत्येकम् ... ए ... ॥ ... इति ।  # for-each
 क्रिया ... () ॥ ... इति ।  # function
 प्रयत्नः ॥ ... इति । विफले द ॥ ... इति ।  # try / catch
-"...sans" आनीयताम् ।    # import
+"पथ" आनीयताम् ।          # import
 ```
 
 ### Actions (Verbs)

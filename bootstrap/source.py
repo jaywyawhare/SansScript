@@ -86,11 +86,14 @@ def parse_file(path, display=''):
 
 
 def find_import(importer, rel, lib_dir):
-    joined = rel if rel.startswith('/') else directory(importer) + rel
-    if os.path.isfile(joined):
-        return joined
-    if '/' not in rel and lib_dir and os.path.isfile(os.path.join(lib_dir, rel)):
-        return lib_dir + '/' + rel
+    """The file `rel` names, as written or with .sans added: next to the importer,
+    or for a bare name in the library."""
+    for name in (rel,) if rel.endswith('.sans') else (rel, rel + '.sans'):
+        joined = name if name.startswith('/') else directory(importer) + name
+        if os.path.isfile(joined):
+            return joined
+        if '/' not in name and lib_dir and os.path.isfile(os.path.join(lib_dir, name)):
+            return lib_dir + '/' + name
     return None
 
 

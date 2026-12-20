@@ -11,4 +11,4 @@ be stopped.
 
 What is different from the command line: there are no files or program
 arguments, and `पठ्यताम्` (read a line) asks with the browser's prompt.
-The standard library imports as usual: `"सूची.sans" आनीयताम् ।`.
+The standard library imports as usual: `"सूची" आनीयताम् ।`.

@@ -626,7 +626,7 @@ a screen:
 - **Errors that point at the problem**: `error: line 9: index 5 out of range`,
   in English, with the source line shown, even from the VM (through the line
   table in `.sanb`).
-- **Modules and a standard library**: `"सूची.sans" आनीयताम् ।` for map, filter,
+- **Modules and a standard library**: `"सूची" आनीयताम् ।` for map, filter,
   fold, sort-by-key and more; `पाठ.sans` and `गणित.sans` for text and numbers.
 - **Tools**: a REPL (`./sans`), a formatter (`tools/fmt.py`), a VS Code grammar
   (`editors/vscode/`), and a browser playground (`web/`) running the VM and the

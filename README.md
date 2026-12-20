@@ -77,7 +77,7 @@ What sets it apart:
 - **Strict values.** 64-bit integers that error on overflow, no implicit conversions (`"क" * 3` and `1 < "2"` are errors, `1 == सत्य` is `असत्य`), no negative indexing, no truthiness (`यदि 0` and `न ""` are errors; conditions must be सत्य/असत्य).
 - **Checked before running.** Unknown names, loop exits outside loops and wrong builtin arity are reported before anything runs.
 - **Errors that say where.** `error: line 9: index 5 out of range`, with the source line shown, from the interpreter and the VM alike. Catch them with `प्रयत्नः ॥ … इति । विफले द ॥ … इति ।`; raise any value with `त्रुटि(v)`.
-- **Maps and modules.** `{"राम": 3}` maps keep insertion order; `"सूची.sans" आनीयताम् ।` brings in the standard library (map, filter, fold, sort by key, padding, gcd …) or your own files.
+- **Maps and modules.** `{"राम": 3}` maps keep insertion order; `"सूची" आनीयताम् ।` brings in the standard library (map, filter, fold, sort by key, padding, gcd …) or your own files.
 - **Script-aware text.** `स्य अक्षराणि` splits text into written syllables; `#!देवाङ्काः` prints numbers as `१२३`; `#!sandhi` reads fused words like `रामश्च`.
 
 See full grammar and semantics: [grammar/spec.md](grammar/spec.md).
@@ -85,18 +85,23 @@ See full grammar and semantics: [grammar/spec.md](grammar/spec.md).
 ## Example: counting words
 
 ```sans
-"पाठ.sans" आनीयताम् ।
+#!देवाङ्काः
+"पाठ" आनीयताम् ।
 
 मान गणना {} भवतु ।
 प्रत्येकम् शब्दाः("राम वनं गच्छति सीता वनं गच्छति") ए श ॥
     यदि गणना स्य अस्ति(श) तर्हि ॥
-        गणना[श] ← गणना[श] + 1 ।
+        गणना[श] ← गणना[श] योजितम् १ ।
     इति । अन्यथा ॥
-        गणना[श] ← 1 ।
+        गणना[श] ← १ ।
     इति ।
 इति ।
-गणना मुद्र्यताम् ।        # {राम: 1, वनं: 2, गच्छति: 2, सीता: 1}
+गणना मुद्र्यताम् ।        # {राम: १, वनं: २, गच्छति: २, सीता: १}
 ```
+
+Every keyword, operator and number has a Devanagari form: `योजितम्` for `+`,
+`न्यूनसमम्` for `<=`, `१०` for `10`, and `#!देवाङ्काः` prints numbers as `१०`.
+A program can be written with no Latin letters or digits at all.
 
 ## License
 
