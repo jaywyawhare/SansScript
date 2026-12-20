@@ -63,3 +63,21 @@ jobs:
 
       - name: Fuzz the .sanb loader and verifier
         run: python3 tools/fuzz_sanb.py --vm vm/sansvm_asan --runs 1000
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: mymindstorm/setup-emsdk@v14
+
+      - name: Build the WebAssembly playground
+        run: ./web/build.sh
+
+      - name: Conformance suite through the playground
+        run: node tools/test_web.mjs

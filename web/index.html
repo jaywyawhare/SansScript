@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SansScript playground</title>
+<style>
+  :root {
+    --paper: #f6f1e7;
+    --panel: #fffdf8;
+    --ink: #2a2118;
+    --muted: #7a6c5c;
+    --rule: #e3d9c8;
+    --accent: #b5541b;
+    --accent-ink: #fff8f0;
+    --error: #a32020;
+    --error-bg: #fbeaea;
+    --code: "SF Mono", ui-monospace, "Kohinoor Devanagari", "Noto Sans Devanagari", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #1b1712;
+      --panel: #221d17;
+      --ink: #eee3d2;
+      --muted: #a39480;
+      --rule: #3a3128;
+      --accent: #e07a3a;
+      --accent-ink: #1b1712;
+      --error: #ff8a80;
+      --error-bg: #3a1f1d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.5 -apple-system, "Segoe UI", "Kohinoor Devanagari", "Noto Sans Devanagari", sans-serif;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+  header {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 12px 20px; border-bottom: 1px solid var(--rule);
+  }
+  h1 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
+  h1 span { color: var(--accent); }
+  .spacer { flex: 1; }
+  select, button {
+    font: inherit; font-size: 14px; color: var(--ink);
+    background: var(--panel); border: 1px solid var(--rule); border-radius: 7px;
+    padding: 6px 12px; cursor: pointer;
+  }
+  button.run { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  kbd { font: 12px var(--code); color: var(--muted); }
+  main { display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } }
+  .pane { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  .pane + .pane { border-left: 1px solid var(--rule); }
+  .label {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+    padding: 8px 20px; border-bottom: 1px solid var(--rule); display: flex; gap: 12px;
+  }
+  .editor { flex: 1; display: flex; min-height: 0; background: var(--panel); overflow: hidden; }
+  .gutter, textarea, pre { font: 14px/1.7 var(--code); }
+  .gutter {
+    padding: 14px 10px 14px 16px; text-align: right; color: var(--muted); user-select: none;
+    overflow: hidden; white-space: pre; min-width: 3.2em;
+  }
+  .gutter .bad { color: var(--error); font-weight: 700; }
+  textarea {
+    flex: 1; border: 0; outline: 0; resize: none; padding: 14px 16px 14px 6px;
+    background: transparent; color: var(--ink); tab-size: 4; white-space: pre; overflow: auto;
+  }
+  .output { flex: 1; overflow: auto; background: var(--panel); }
+  pre { margin: 0; padding: 14px 20px; white-space: pre-wrap; word-break: break-word; }
+  pre.err { color: var(--error); background: var(--error-bg); border-top: 1px solid var(--rule); }
+  pre.err:empty, pre.out:empty { display: none; }
+  .status { color: var(--muted); }
+  footer { padding: 8px 20px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); }
+  footer code { font-family: var(--code); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sans<span>Script</span></h1>
+  <select id="examples" aria-label="Example program"></select>
+  <div class="spacer"></div>
+  <kbd>⌘/Ctrl + Enter</kbd>
+  <button id="stop" disabled>Stop</button>
+  <button id="run" class="run" disabled>Run</button>
+</header>
+<main>
+  <section class="pane">
+    <div class="label">Program</div>
+    <div class="editor">
+      <div class="gutter" id="gutter">1</div>
+      <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program source"></textarea>
+    </div>
+  </section>
+  <section class="pane">
+    <div class="label"><span>Output</span><span class="spacer"></span><span class="status" id="status">loading…</span></div>
+    <div class="output">
+      <pre class="out" id="out"></pre>
+      <pre class="err" id="err"></pre>
+    </div>
+  </section>
+</main>
+<footer>
+  Compiled by the self-hosted compiler and run on the VM, in WebAssembly. The standard library is
+  available: <code>"सूची.sans" आनीयताम् ।</code> · <code>"पाठ.sans"</code> · <code>"गणित.sans"</code>
+</footer>
+<script src="sources.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const source = $('source'), gutter = $('gutter');
+  let worker, running = false, badLine = 0;
+
+  function drawGutter() {
+    const n = source.value.split('\n').length;
+    let html = '';
+    for (let i = 1; i <= n; i++) html += i === badLine ? `<span class="bad">${i}</span>\n` : i + '\n';
+    gutter.innerHTML = html;
+    gutter.scrollTop = source.scrollTop;
+  }
+
+  function startWorker() {
+    worker = new Worker('worker.js');
+    $('status').textContent = 'loading…';
+    worker.onmessage = (e) => {
+      if (e.data.ready) { $('run').disabled = false; $('status').textContent = 'ready'; return; }
+      const r = e.data;
+      running = false;
+      $('run').disabled = false; $('stop').disabled = true;
+      $('out').textContent = r.out;
+      $('err').textContent = r.err;
+      const m = /^error: line (\d+):/.exec(r.err);   // errors in imported files name the file
+      badLine = m ? Number(m[1]) : 0;
+      drawGutter();
+      $('status').textContent = (r.code === 0 ? 'done' : `exit ${r.code}`) + ` · ${r.ms} ms`;
+    };
+  }
+
+  function run() {
+    if (running || $('run').disabled) return;
+    running = true; badLine = 0; drawGutter();
+    $('run').disabled = true; $('stop').disabled = false;
+    $('out').textContent = ''; $('err').textContent = '';
+    $('status').textContent = 'running…';
+    worker.postMessage({ source: source.value });
+  }
+
+  function stop() {
+    worker.terminate();
+    running = false;
+    $('stop').disabled = true; $('run').disabled = true;
+    $('err').textContent = 'stopped';
+    startWorker();
+  }
+
+  for (const name of Object.keys(SANS_EXAMPLES)) {
+    const opt = document.createElement('option');
+    opt.value = opt.textContent = name;
+    $('examples').append(opt);
+  }
+  $('examples').onchange = () => {
+    source.value = SANS_EXAMPLES[$('examples').value];
+    badLine = 0; drawGutter();
+    history.replaceState(null, '', '#' + $('examples').value);
+  };
+  const start = location.hash.slice(1);
+  if (SANS_EXAMPLES[start]) $('examples').value = start;
+  source.value = SANS_EXAMPLES[$('examples').value];
+  drawGutter();
+
+  source.addEventListener('input', drawGutter);
+  source.addEventListener('scroll', () => { gutter.scrollTop = source.scrollTop; });
+  source.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); run(); return; }
+    if (e.key === 'Tab') { e.preventDefault(); document.execCommand('insertText', false, '    '); return; }
+    if (e.key === 'Enter') {
+      // Keep the indentation, and indent one more level after ॥.
+      const before = source.value.slice(0, source.selectionStart);
+      const line = before.slice(before.lastIndexOf('\n') + 1);
+      let indent = /^\s*/.exec(line)[0];
+      if (/॥\s*$/.test(line)) indent += '    ';
+      e.preventDefault();
+      document.execCommand('insertText', false, '\n' + indent);
+    }
+  });
+  $('run').onclick = run;
+  $('stop').onclick = stop;
+  startWorker();
+</script>
+</body>
+</html>

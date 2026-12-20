@@ -9,3 +9,6 @@ __pycache__/
 vm/sansvm
 vm/sansvm_asan
 *.dSYM/
+web/sansvm.js
+web/sansvm.wasm
+web/sources.js
