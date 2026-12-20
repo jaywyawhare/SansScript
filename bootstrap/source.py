@@ -137,8 +137,9 @@ def expand_imports(program, file_path, seen, lib_dir=LIB_DIR):
     return stmts
 
 
-def load_program(path, lib_dir=LIB_DIR):
-    """The main file's program with every import replaced by the imported statements."""
-    main = parse_file(path)
+def load_program(path, lib_dir=LIB_DIR, text=None):
+    """The main file's program with every import replaced by the imported statements.
+    @param text (str | None) the main file's text, when it differs from what is on disk"""
+    main = parse_file(path) if text is None else parse_text(text)
     stmts = expand_imports(main, path, {normalize(path): ''}, lib_dir)
     return Program(stmts=stmts, pragmas=main.pragmas, line=1)
