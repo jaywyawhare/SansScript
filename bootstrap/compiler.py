@@ -269,6 +269,11 @@ class Compiler:
             self.compile_expr(stmt.value)
             self.emit(Op.APPEND)
 
+        elif isinstance(stmt, RemoveStmt):
+            self.compile_expr(stmt.target)
+            self.compile_expr(stmt.key)
+            self.emit(Op.REMOVE)
+
         elif isinstance(stmt, IfStmt):
             self.compile_if(stmt)
 
@@ -453,6 +458,13 @@ class Compiler:
                 self.compile_expr(e)
             self.emit(Op.LIST_NEW)
             self.emit_u16(len(expr.elements))
+
+        elif isinstance(expr, MapExpr):
+            for k, v in zip(expr.keys, expr.values):
+                self.compile_expr(k)
+                self.compile_expr(v)
+            self.emit(Op.MAP_NEW)
+            self.emit_u16(len(expr.keys))
 
         elif isinstance(expr, BinOp):
             self.compile_binop(expr)

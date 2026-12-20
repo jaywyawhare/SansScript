@@ -137,6 +137,17 @@ static void format_value(VM *vm, Buf *b, Value *v, int depth) {
         }
         buf_str(b, "]");
         break;
+    case VAL_MAP:
+        if (depth > 64) { buf_str(b, "{...}"); break; }
+        buf_str(b, "{");
+        for (size_t i = 0; i < v->as.map->count; i++) {
+            if (i) buf_str(b, ", ");
+            format_value(vm, b, &v->as.map->keys[i], depth + 1);
+            buf_str(b, ": ");
+            format_value(vm, b, &v->as.map->vals[i], depth + 1);
+        }
+        buf_str(b, "}");
+        break;
     case VAL_FUNC: {
         FuncInfo *f = &vm->module->functions[v->as.fn->func_idx];
         buf_str(b, "<क्रिया ");
@@ -283,6 +294,47 @@ static SansStr *need_str(const char *op, Value *v) {
     return v->as.str;
 }
 
+static void need_key(Value *v) {
+    if (v->type != VAL_INT && v->type != VAL_STR) die("कोशस्य कुञ्जिका पूर्णाङ्कः पाठः वा भवेत्");
+}
+
+/* "कुञ्जिका 'k' नास्ति", built before the caller lets go of the key. */
+static void missing_key_msg(VM *vm, Value *key, char *out, size_t n) {
+    Value s = value_to_str(vm, key);
+    snprintf(out, n, "कुञ्जिका '%s' नास्ति", s.as.str->data);
+    val_decref(&s);
+}
+
+/* Position of key in m, or a runtime error (after releasing obj and key). */
+static size_t map_lookup(VM *vm, Value *obj, Value *key) {
+    need_key(key);
+    long pos = sans_map_find(obj->as.map, key);
+    if (pos < 0) {
+        char msg[512];
+        missing_key_msg(vm, key, msg, sizeof msg);
+        val_decref(obj);
+        val_decref(key);
+        die("%s", msg);
+    }
+    return (size_t)pos;
+}
+
+static bool bytes_contain(const char *h, size_t hn, const char *n, size_t nn) {
+    if (nn == 0) return true;
+    for (size_t i = 0; i + nn <= hn; i++)
+        if (memcmp(h + i, n, nn) == 0) return true;
+    return false;
+}
+
+static int sort_cmp(const void *x, const void *y) {
+    const Value *a = x, *b = y;
+    if (a->type == VAL_INT) return (a->as.i > b->as.i) - (a->as.i < b->as.i);
+    size_t n = a->as.str->len < b->as.str->len ? a->as.str->len : b->as.str->len;
+    int c = memcmp(a->as.str->data, b->as.str->data, n);
+    if (c) return c;
+    return (a->as.str->len > b->as.str->len) - (a->as.str->len < b->as.str->len);
+}
+
 static Value *slot_at(VM *vm, CallFrame *frame, uint16_t slot) {
     if ((frame->slots - vm->stack) + slot >= STACK_MAX) die("अयोग्यं bytecode");
     return &frame->slots[slot];
@@ -311,17 +363,122 @@ static Value list_of_strs(const char *a, const char *b, const char *c) {
 
 /* ── Properties (obj स्य name) ── */
 
+#define IS(name) (strcmp(prop, name) == 0)
+#define ARITY(n) do { if (argc != (n)) arity_error(prop, (n), argc); } while (0)
+
 static Value prop_get(VM *vm, Value *obj, const char *prop, Value *args, int argc) {
-    if (strcmp(prop, "पाठरूपम्") == 0) {
-        if (argc != 0) arity_error(prop, 0, argc);
+    if (IS("पाठरूपम्")) {
+        ARITY(0);
         return value_to_str(vm, obj);
     }
-    if (strcmp(prop, "दीर्घता") == 0 && (obj->type == VAL_STR || obj->type == VAL_LIST)) {
-        if (argc != 0) arity_error(prop, 0, argc);
-        return val_int(obj->type == VAL_STR ? (int64_t)obj->as.str->char_len : (int64_t)obj->as.list->count);
+    if (IS("दीर्घता") && (obj->type == VAL_STR || obj->type == VAL_LIST || obj->type == VAL_MAP)) {
+        ARITY(0);
+        return val_int(obj->type == VAL_STR ? (int64_t)obj->as.str->char_len
+                       : obj->type == VAL_LIST ? (int64_t)obj->as.list->count : (int64_t)obj->as.map->count);
+    }
+    if (obj->type == VAL_MAP) {
+        SansMap *m = obj->as.map;
+        if (IS("कुञ्जिकाः") || IS("मूल्यानि")) {
+            ARITY(0);
+            Value *src = IS("कुञ्जिकाः") ? m->keys : m->vals;
+            SansList *l = sans_list_new();
+            for (size_t i = 0; i < m->count; i++) sans_list_append(l, src[i]);
+            return val_list_take(l);
+        }
+        if (IS("अस्ति")) {
+            ARITY(1);
+            need_key(&args[0]);
+            return val_bool(sans_map_find(m, &args[0]) >= 0);
+        }
+    }
+    if (obj->type == VAL_LIST) {
+        SansList *l = obj->as.list;
+        if (IS("अस्ति") || IS("अन्वेषय")) {
+            ARITY(1);
+            int64_t at = -1;
+            for (size_t i = 0; i < l->count && at < 0; i++)
+                if (val_equal(&l->items[i], &args[0])) at = (int64_t)i;
+            return IS("अस्ति") ? val_bool(at >= 0) : val_int(at);
+        }
+        if (IS("संयोजय")) {
+            ARITY(1);
+            SansStr *sep = need_str(prop, &args[0]);
+            Buf b = {0};
+            buf_add(&b, "", 0);
+            for (size_t i = 0; i < l->count; i++) {
+                if (i) buf_add(&b, sep->data, sep->len);
+                format_value(vm, &b, &l->items[i], 0);
+            }
+            Value r = val_str(b.data, b.len);
+            free(b.data);
+            return r;
+        }
+        if (IS("क्रमितम्")) {
+            ARITY(0);
+            if (l->count) {
+                ValType t = l->items[0].type;
+                for (size_t i = 0; i < l->count; i++)
+                    if ((t != VAL_INT && t != VAL_STR) || l->items[i].type != t) type_error1(prop, &l->items[i]);
+            }
+            SansList *r = sans_list_new();
+            for (size_t i = 0; i < l->count; i++) sans_list_append(r, l->items[i]);
+            qsort(r->items, r->count, sizeof(Value), sort_cmp);
+            return val_list_take(r);
+        }
+        if (IS("विपरीतम्")) {
+            ARITY(0);
+            SansList *r = sans_list_new();
+            for (size_t i = l->count; i > 0; i--) sans_list_append(r, l->items[i - 1]);
+            return val_list_take(r);
+        }
+        if (IS("उपसूची")) {
+            ARITY(2);
+            int64_t a = need_index(&args[0]), b = need_index(&args[1]);
+            if (a < 0 || (size_t)a > l->count) range_error(a);
+            if (b < a || (size_t)b > l->count) range_error(b);
+            SansList *r = sans_list_new();
+            for (int64_t i = a; i < b; i++) sans_list_append(r, l->items[i]);
+            return val_list_take(r);
+        }
     }
     if (obj->type == VAL_STR) {
         SansStr *s = obj->as.str;
+        if (IS("अस्ति")) {
+            ARITY(1);
+            SansStr *n = need_str(prop, &args[0]);
+            return val_bool(bytes_contain(s->data, s->len, n->data, n->len));
+        }
+        if (IS("आरभते") || IS("समाप्यते")) {
+            ARITY(1);
+            SansStr *n = need_str(prop, &args[0]);
+            if (n->len > s->len) return val_bool(false);
+            size_t at = IS("आरभते") ? 0 : s->len - n->len;
+            return val_bool(memcmp(s->data + at, n->data, n->len) == 0);
+        }
+        if (IS("रिक्तहीनम्")) {
+            ARITY(0);
+            size_t a = 0, b = s->len;
+            while (a < b && strchr(" \t\n\r", s->data[a])) a++;
+            while (b > a && strchr(" \t\n\r", s->data[b - 1])) b--;
+            return val_str(s->data + a, b - a);
+        }
+        if (IS("प्रतिस्थापय")) {
+            ARITY(2);
+            SansStr *o = need_str(prop, &args[0]), *n = need_str(prop, &args[1]);
+            if (o->len == 0) die("'प्रतिस्थापय' रिक्तं पाठं न स्वीकरोति");
+            Buf b = {0};
+            buf_add(&b, "", 0);
+            size_t i = 0;
+            while (i < s->len) {
+                if (i + o->len <= s->len && memcmp(s->data + i, o->data, o->len) == 0) {
+                    buf_add(&b, n->data, n->len);
+                    i += o->len;
+                } else buf_add(&b, s->data + i++, 1);
+            }
+            Value r = val_str(b.data, b.len);
+            free(b.data);
+            return r;
+        }
         if (strcmp(prop, "उपपाठः") == 0) {
             if (argc != 2) arity_error(prop, 2, argc);
             int64_t a = need_index(&args[0]), b = need_index(&args[1]);
@@ -627,6 +784,13 @@ int vm_run(VM *vm) {
 
         case OP_INDEX_GET: {
             Value idx = POP(), obj = POP();
+            if (obj.type == VAL_MAP) {
+                Value r = obj.as.map->vals[map_lookup(vm, &obj, &idx)];
+                val_incref(&r);
+                val_decref(&obj); val_decref(&idx);
+                PUSH(r);
+                break;
+            }
             if (obj.type != VAL_LIST && obj.type != VAL_STR) die("'%s' इत्यस्य सूचकाङ्कनं न शक्यम्", TN(obj));
             int64_t i = need_index(&idx);
             size_t n = obj.type == VAL_LIST ? obj.as.list->count : obj.as.str->char_len;
@@ -641,6 +805,12 @@ int vm_run(VM *vm) {
 
         case OP_INDEX_SET: {
             Value idx = POP(), obj = POP(), val = POP();
+            if (obj.type == VAL_MAP) {
+                need_key(&idx);
+                sans_map_set(obj.as.map, idx, val);
+                val_decref(&obj);
+                break;
+            }
             if (obj.type != VAL_LIST) die("'%s' इत्यस्य सूचकाङ्कनं न शक्यम्", TN(obj));
             int64_t i = need_index(&idx);
             if (i < 0 || (size_t)i >= obj.as.list->count) range_error(i);
@@ -664,10 +834,49 @@ int vm_run(VM *vm) {
             break;
         }
 
+        case OP_MAP_NEW: {
+            uint16_t count = READ_U16();
+            if (vm->sp < 2 * count) die("अयोग्यं bytecode");
+            int base = vm->sp - 2 * count;
+            SansMap *m = sans_map_new();
+            Value mv = val_map_take(m);
+            for (int i = 0; i < count; i++) {
+                Value *k = &vm->stack[base + 2 * i], *v = &vm->stack[base + 2 * i + 1];
+                if (k->type != VAL_INT && k->type != VAL_STR) { val_decref(&mv); need_key(k); }
+                sans_map_set(m, *k, *v);
+                *k = val_none();
+                *v = val_none();
+            }
+            vm->sp = base;
+            PUSH(mv);
+            break;
+        }
+
+        case OP_REMOVE: {
+            Value key = POP(), obj = POP();
+            if (obj.type == VAL_MAP) {
+                sans_map_remove(obj.as.map, map_lookup(vm, &obj, &key));
+                val_decref(&key);
+            } else if (obj.type == VAL_LIST) {
+                SansList *l = obj.as.list;
+                int64_t i = need_index(&key);
+                if (i < 0 || (size_t)i >= l->count) { val_decref(&obj); range_error(i); }
+                val_decref(&l->items[i]);
+                memmove(&l->items[i], &l->items[i + 1], sizeof(Value) * (l->count - (size_t)i - 1));
+                l->count--;
+            } else {
+                val_decref(&key); val_decref(&obj);
+                die("'अपनयतु' सूचीं कोशं वा अपेक्षते");
+            }
+            val_decref(&obj);
+            break;
+        }
+
         case OP_ITER_LEN: {
             Value v = POP();
             int64_t n;
             if (v.type == VAL_LIST) n = (int64_t)v.as.list->count;
+            else if (v.type == VAL_MAP) n = (int64_t)v.as.map->count;
             else if (v.type == VAL_STR) n = (int64_t)v.as.str->char_len;
             else if (v.type == VAL_INT) n = v.as.i > 0 ? v.as.i : 0;
             else die("'%s' इत्यस्य पुनरावृत्तिः न शक्या", TN(v));
@@ -682,8 +891,10 @@ int vm_run(VM *vm) {
             if (idx.type != VAL_INT || idx.as.i < 0) die("अयोग्यं bytecode");
             if (obj.type == VAL_LIST && (size_t)idx.as.i >= obj.as.list->count) die("अयोग्यं bytecode");
             if (obj.type == VAL_STR && (size_t)idx.as.i >= obj.as.str->char_len) die("अयोग्यं bytecode");
-            if (obj.type != VAL_INT && obj.type != VAL_LIST && obj.type != VAL_STR) die("अयोग्यं bytecode");
+            if (obj.type == VAL_MAP && (size_t)idx.as.i >= obj.as.map->count) die("अयोग्यं bytecode");
+            if (obj.type != VAL_INT && obj.type != VAL_LIST && obj.type != VAL_STR && obj.type != VAL_MAP) die("अयोग्यं bytecode");
             if (obj.type == VAL_INT) r = idx;
+            else if (obj.type == VAL_MAP) { r = obj.as.map->keys[idx.as.i]; val_incref(&r); }
             else if (obj.type == VAL_LIST) { r = obj.as.list->items[idx.as.i]; val_incref(&r); }
             else r = str_char_at(obj.as.str, (size_t)idx.as.i);
             val_decref(&obj);

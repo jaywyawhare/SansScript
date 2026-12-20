@@ -37,6 +37,44 @@ class SansList:
         self.elements = list(elements) if elements else []
 
 
+class SansMap:
+    """Keys are पूर्णाङ्कः or पाठः, kept in insertion order."""
+
+    def __init__(self, entries=None):
+        self.entries = dict(entries) if entries else {}
+        self._keys = None   # key order, rebuilt after a key is added or removed
+
+    def get(self, k):
+        if need_key(k) not in self.entries:
+            raise missing_key(k)
+        return self.entries[k]
+
+    def set(self, k, v):
+        if need_key(k) not in self.entries:
+            self._keys = None
+        self.entries[k] = v
+
+    def remove(self, k):
+        self.get(k)
+        del self.entries[k]
+        self._keys = None
+
+    def key_at(self, i):
+        if self._keys is None:
+            self._keys = list(self.entries)
+        return self._keys[i]
+
+
+def need_key(v):
+    if not (is_int(v) or isinstance(v, str)):
+        raise SansError("कोशस्य कुञ्जिका पूर्णाङ्कः पाठः वा भवेत्")
+    return v
+
+
+def missing_key(k):
+    return SansError(f"कुञ्जिका '{format_value(k)}' नास्ति")
+
+
 class SansFunction:
     def __init__(self, name, params, body, env):
         self.name = name
@@ -54,6 +92,8 @@ def type_name(v):
         return 'पाठः'
     if isinstance(v, SansList):
         return 'सूची'
+    if isinstance(v, SansMap):
+        return 'कोशः'
     if isinstance(v, SansFunction):
         return 'क्रिया'
     return 'शून्यम्'
@@ -123,6 +163,11 @@ def format_value(v, depth=0):
         if depth > 64:
             return '[...]'
         return '[' + ', '.join(format_value(e, depth + 1) for e in v.elements) + ']'
+    if isinstance(v, SansMap):
+        if depth > 64:
+            return '{...}'
+        return '{' + ', '.join(f'{format_value(k, depth + 1)}: {format_value(x, depth + 1)}'
+                               for k, x in v.entries.items()) + '}'
     if isinstance(v, SansFunction):
         return f'<क्रिया {v.name}>'
     return 'शून्यम्'
@@ -134,6 +179,9 @@ def values_equal(a, b):
     if isinstance(a, SansList):
         return a is b or (len(a.elements) == len(b.elements) and
                           all(values_equal(x, y) for x, y in zip(a.elements, b.elements)))
+    if isinstance(a, SansMap):
+        return a is b or (len(a.entries) == len(b.entries) and
+                          all(k in b.entries and values_equal(x, b.entries[k]) for k, x in a.entries.items()))
     if isinstance(a, SansFunction):
         return a is b
     return a == b
@@ -211,17 +259,87 @@ def aksharas(s):
 
 # ── Properties (obj स्य name) ──
 
+def _sorted(prop, items):
+    """Ascending copy of a list of all पूर्णाङ्कः or all पाठः."""
+    if items:
+        first = items[0]
+        kind = is_int if is_int(first) else (lambda v: isinstance(v, str)) if isinstance(first, str) else None
+        for v in items:
+            if kind is None or not kind(v):
+                raise type_error1(prop, v)
+    return sorted(items)
+
+
+WHITESPACE = ' \t\n\r'
+
+
 def prop_get(obj, prop, args):
     argc = len(args)
+
+    def arity(n):
+        if argc != n:
+            raise arity_error(prop, n, argc)
+
     if prop == 'पाठरूपम्':
-        if argc != 0:
-            raise arity_error(prop, 0, argc)
+        arity(0)
         return format_value(obj)
-    if prop == 'दीर्घता' and isinstance(obj, (str, SansList)):
-        if argc != 0:
-            raise arity_error(prop, 0, argc)
-        return len(obj) if isinstance(obj, str) else len(obj.elements)
+    if prop == 'दीर्घता' and isinstance(obj, (str, SansList, SansMap)):
+        arity(0)
+        return len(obj.entries) if isinstance(obj, SansMap) else len(obj) if isinstance(obj, str) else len(obj.elements)
+    if isinstance(obj, SansMap):
+        if prop == 'कुञ्जिकाः':
+            arity(0)
+            return SansList(obj.entries.keys())
+        if prop == 'मूल्यानि':
+            arity(0)
+            return SansList(obj.entries.values())
+        if prop == 'अस्ति':
+            arity(1)
+            return need_key(args[0]) in obj.entries
+    if isinstance(obj, SansList):
+        items = obj.elements
+        if prop == 'अस्ति':
+            arity(1)
+            return any(values_equal(v, args[0]) for v in items)
+        if prop == 'अन्वेषय':
+            arity(1)
+            return next((i for i, v in enumerate(items) if values_equal(v, args[0])), -1)
+        if prop == 'संयोजय':
+            arity(1)
+            return need_str(prop, args[0]).join(format_value(v) for v in items)
+        if prop == 'क्रमितम्':
+            arity(0)
+            return SansList(_sorted(prop, items))
+        if prop == 'विपरीतम्':
+            arity(0)
+            return SansList(reversed(items))
+        if prop == 'उपसूची':
+            arity(2)
+            a, b = need_index(args[0]), need_index(args[1])
+            if a < 0 or a > len(items):
+                raise range_error(a)
+            if b < a or b > len(items):
+                raise range_error(b)
+            return SansList(items[a:b])
     if isinstance(obj, str):
+        if prop == 'अस्ति':
+            arity(1)
+            return need_str(prop, args[0]) in obj
+        if prop == 'प्रतिस्थापय':
+            arity(2)
+            old, new = need_str(prop, args[0]), need_str(prop, args[1])
+            if not old:
+                raise SansError("'प्रतिस्थापय' रिक्तं पाठं न स्वीकरोति")
+            return obj.replace(old, new)
+        if prop == 'रिक्तहीनम्':
+            arity(0)
+            return obj.strip(WHITESPACE)
+        if prop == 'आरभते':
+            arity(1)
+            return obj.startswith(need_str(prop, args[0]))
+        if prop == 'समाप्यते':
+            arity(1)
+            return obj.endswith(need_str(prop, args[0]))
         if prop == 'उपपाठः':
             if argc != 2:
                 raise arity_error(prop, 2, argc)

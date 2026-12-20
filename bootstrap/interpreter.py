@@ -3,7 +3,7 @@
 import sys
 from ast_nodes import *
 from resolver import resolve
-from sans_builtins import (BUILTINS, INT_MIN, Output, SansError, SansFunction, SansList,
+from sans_builtins import (BUILTINS, INT_MIN, Output, SansError, SansFunction, SansList, SansMap,
                            arity_error, checked, format_value, is_int, need_index, prop_get,
                            range_error, type_error1, type_error2, type_name, values_equal)
 
@@ -93,6 +93,9 @@ class Interpreter:
             else:
                 obj = self.eval(stmt.target.obj, env)
                 idx = self.eval(stmt.target.index, env)
+                if isinstance(obj, SansMap):
+                    obj.set(idx, val)
+                    return
                 if not isinstance(obj, SansList):
                     raise SansError(f"'{type_name(obj)}' इत्यस्य सूचकाङ्कनं न शक्यम्")
                 i = need_index(idx)
@@ -125,6 +128,19 @@ class Interpreter:
                 raise SansError("'योजयतु' सूचीम् अपेक्षते")
             lst.elements.append(val)
 
+        elif isinstance(stmt, RemoveStmt):
+            obj = self.eval(stmt.target, env)
+            key = self.eval(stmt.key, env)
+            if isinstance(obj, SansMap):
+                obj.remove(key)
+            elif isinstance(obj, SansList):
+                i = need_index(key)
+                if not 0 <= i < len(obj.elements):
+                    raise range_error(i)
+                del obj.elements[i]
+            else:
+                raise SansError("'अपनयतु' सूचीं कोशं वा अपेक्षते")
+
         elif isinstance(stmt, IfStmt):
             for k, (cond, body) in enumerate([(stmt.condition, stmt.body)] + list(stmt.elif_clauses)):
                 try:
@@ -154,6 +170,8 @@ class Interpreter:
             while i < iter_len(iterable):
                 if isinstance(iterable, SansList):
                     item = iterable.elements[i]
+                elif isinstance(iterable, SansMap):
+                    item = iterable.key_at(i)
                 elif isinstance(iterable, str):
                     item = iterable[i]
                 else:
@@ -207,6 +225,13 @@ class Interpreter:
         if isinstance(expr, ListExpr):
             return SansList([self.eval(e, env) for e in expr.elements])
 
+        if isinstance(expr, MapExpr):
+            m = SansMap()
+            for k, v in zip(expr.keys, expr.values):
+                key = self.eval(k, env)
+                m.set(key, self.eval(v, env))
+            return m
+
         if isinstance(expr, BinOp):
             return self.eval_binop(expr, env)
 
@@ -224,6 +249,8 @@ class Interpreter:
         if isinstance(expr, IndexExpr):
             obj = self.eval(expr.obj, env)
             idx = self.eval(expr.index, env)
+            if isinstance(obj, SansMap):
+                return obj.get(idx)
             if not isinstance(obj, (SansList, str)):
                 raise SansError(f"'{type_name(obj)}' इत्यस्य सूचकाङ्कनं न शक्यम्")
             i = need_index(idx)
@@ -312,6 +339,8 @@ def truthy(val):
 def iter_len(v):
     if isinstance(v, SansList):
         return len(v.elements)
+    if isinstance(v, SansMap):
+        return len(v.entries)
     if isinstance(v, str):
         return len(v)
     if is_int(v):

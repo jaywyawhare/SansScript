@@ -57,6 +57,7 @@ class Op(IntEnum):
     PRINT = 0x60
     EXIT = 0x61
     APPEND = 0x63
+    REMOVE = 0x64
     CHARCODE = 0x66
     FROMCHARCODE = 0x67
     TO_STR = 0x68
@@ -70,6 +71,7 @@ class Op(IntEnum):
     PROP_GET = 0x73
     ITER_LEN = 0x74
     ITER_GET = 0x75
+    MAP_NEW = 0x76
 
     FILE_WRITE = 0x80
     TYPE_OF = 0x81

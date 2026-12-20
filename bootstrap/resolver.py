@@ -120,6 +120,9 @@ class Resolver:
         elif isinstance(s, AppendStmt):
             self.expr(s.lst, fn)
             self.expr(s.value, fn)
+        elif isinstance(s, RemoveStmt):
+            self.expr(s.target, fn)
+            self.expr(s.key, fn)
         elif isinstance(s, IfStmt):
             self.expr(s.condition, fn)
             self.block(s.body.stmts, fn)
@@ -163,6 +166,10 @@ class Resolver:
         elif isinstance(e, ListExpr):
             for x in e.elements:
                 self.expr(x, fn)
+        elif isinstance(e, MapExpr):
+            for k, v in zip(e.keys, e.values):
+                self.expr(k, fn)
+                self.expr(v, fn)
         elif isinstance(e, BinOp):
             self.expr(e.left, fn)
             self.expr(e.right, fn)

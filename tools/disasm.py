@@ -87,7 +87,7 @@ def disasm_code(code, start, end, strings, skip=None):
             slot = struct.unpack_from('<H', code, i)[0]
             i += 2
             print(f"  {offset:04x}: {op.name} slot={slot}")
-        elif op in (Op.JMP, Op.JMP_IF_FALSE, Op.JMP_IF_TRUE, Op.LOOP):
+        elif op in (Op.JMP, Op.JMP_IF_FALSE, Op.JMP_IF_TRUE, Op.LOOP, Op.TRY_BEGIN):
             off = struct.unpack_from('<i', code, i)[0]
             i += 4
             target = i + off
@@ -104,7 +104,7 @@ def disasm_code(code, start, end, strings, skip=None):
         elif op == Op.LOAD_CAPTURE:
             print(f"  {offset:04x}: {op.name} {code[i]}")
             i += 1
-        elif op == Op.LIST_NEW:
+        elif op in (Op.LIST_NEW, Op.MAP_NEW):
             count = struct.unpack_from('<H', code, i)[0]
             i += 2
             print(f"  {offset:04x}: {op.name} count={count}")

@@ -39,7 +39,7 @@ static int operand_size(uint8_t op) {
     switch (op) {
     case OP_PUSH_INT: return 8;
     case OP_PUSH_STR: case OP_LOAD_LOCAL: case OP_STORE_LOCAL:
-    case OP_LOAD_GLOBAL: case OP_STORE_GLOBAL: case OP_LIST_NEW: return 2;
+    case OP_LOAD_GLOBAL: case OP_STORE_GLOBAL: case OP_LIST_NEW: case OP_MAP_NEW: return 2;
     case OP_PUSH_SMALL: case OP_CALL: case OP_LOAD_CAPTURE: return 1;
     case OP_JMP: case OP_JMP_IF_FALSE: case OP_JMP_IF_TRUE: case OP_LOOP: case OP_TRY_BEGIN: return 4;
     case OP_MAKE_FUNC: case OP_PROP_GET: return 3;
@@ -47,7 +47,7 @@ static int operand_size(uint8_t op) {
     case OP_ADD: case OP_SUB: case OP_MUL: case OP_DIV: case OP_MOD: case OP_NEG:
     case OP_EQ: case OP_NEQ: case OP_LT: case OP_GT: case OP_LTE: case OP_GTE: case OP_NOT:
     case OP_RETURN: case OP_LOAD_SELF: case OP_TRY_END:
-    case OP_PRINT: case OP_EXIT: case OP_APPEND: case OP_CHARCODE: case OP_FROMCHARCODE:
+    case OP_PRINT: case OP_EXIT: case OP_APPEND: case OP_REMOVE: case OP_CHARCODE: case OP_FROMCHARCODE:
     case OP_TO_STR: case OP_TO_INT: case OP_SPLIT: case OP_FILE_READ:
     case OP_INDEX_GET: case OP_INDEX_SET: case OP_ITER_LEN: case OP_ITER_GET:
     case OP_FILE_WRITE: case OP_TYPE_OF: case OP_STR_BYTE: case OP_STR_BYTE_LEN:

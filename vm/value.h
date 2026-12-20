@@ -12,6 +12,7 @@ typedef enum {
     VAL_STR,
     VAL_LIST,
     VAL_FUNC,
+    VAL_MAP,
     VAL_NONE,   /* only ever an unset global slot */
 } ValType;
 
@@ -30,6 +31,7 @@ typedef struct SansList {
 } SansList;
 
 typedef struct SansFunc SansFunc;
+typedef struct SansMap SansMap;
 
 typedef struct Value {
     ValType type;
@@ -39,8 +41,19 @@ typedef struct Value {
         SansStr *str;
         SansList *list;
         SansFunc *fn;
+        SansMap *map;
     } as;
 } Value;
+
+/* Keys (VAL_INT or VAL_STR) and values in insertion order, plus an
+ * open-addressing index of entry positions (-1 for an empty bucket). */
+struct SansMap {
+    int refcount;
+    size_t count, capacity;
+    Value *keys, *vals;
+    int32_t *index;
+    size_t index_cap;     /* a power of two, more than twice count */
+};
 
 /* A function value: a function-table entry plus the values it captured. */
 struct SansFunc {
@@ -67,6 +80,12 @@ size_t sans_str_charlen(const char *data, size_t byte_len);
 SansList *sans_list_new(void);
 void sans_list_append(SansList *list, Value v);
 void sans_list_append_owned(SansList *list, Value v);
+
+SansMap *sans_map_new(void);
+Value val_map_take(SansMap *m);
+long sans_map_find(SansMap *m, Value *key);           /* entry position, or -1 */
+void sans_map_set(SansMap *m, Value key, Value val);  /* takes ownership of both */
+void sans_map_remove(SansMap *m, size_t pos);
 
 bool val_equal(Value *a, Value *b);
 const char *val_type_name(ValType t);

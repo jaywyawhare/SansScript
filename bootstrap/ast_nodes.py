@@ -61,6 +61,12 @@ class PropExpr(Node):
 class ListExpr(Node):
     elements: List[Any] = field(default_factory=list)
 
+@dataclass
+class MapExpr(Node):
+    """{<key>: <value>, ...}"""
+    keys: List[Any] = field(default_factory=list)
+    values: List[Any] = field(default_factory=list)
+
 
 # ── Statements ──
 
@@ -109,6 +115,12 @@ class AppendStmt(Node):
     """<list> <val> योजयतु ।"""
     lst: Any = None
     value: Any = None
+
+@dataclass
+class RemoveStmt(Node):
+    """<map or list> <key or index> अपनयतु ।"""
+    target: Any = None
+    key: Any = None
 
 @dataclass
 class Block(Node):

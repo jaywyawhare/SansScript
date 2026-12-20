@@ -39,6 +39,7 @@ class TT(Enum):
     SYA = auto()           # स्य (genitive, "of")
     PRAYATNAH = auto()     # प्रयत्नः (try)
     VIPHALE = auto()       # विफले (on failure)
+    APANAYATU = auto()     # अपनयतु (remove)
 
     # Sanskrit operator words
     YOJITAM = auto()       # योजितम् (+)
@@ -64,6 +65,9 @@ class TT(Enum):
     RPAREN = auto()
     LBRACKET = auto()
     RBRACKET = auto()
+    LBRACE = auto()
+    RBRACE = auto()
+    COLON = auto()
     COMMA = auto()
     PLUS = auto()
     MINUS = auto()
@@ -121,6 +125,7 @@ KEYWORDS = {
     'स्य': TT.SYA,
     'प्रयत्नः': TT.PRAYATNAH,
     'विफले': TT.VIPHALE,
+    'अपनयतु': TT.APANAYATU,
     # Sanskrit operator words
     'योजितम्': TT.YOJITAM,
     'ऊनितम्': TT.UNITAM,
@@ -153,6 +158,7 @@ VERB_FORM_ALIASES = {
     'अनुवर्त्यते': TT.ANUVARTYATAAM,  # present indicative → continue
     'योजयति': TT.YOJAYATU,           # present indicative → append
     'पठ्यते': TT.PATHYATAAM,         # present indicative → read
+    'अपनयति': TT.APANAYATU,          # present indicative → remove
 }
 # Merge into KEYWORDS for lookup
 KEYWORDS.update(VERB_FORM_ALIASES)
@@ -370,6 +376,7 @@ def tokenize(source: str) -> List[Token]:
         simple = {
             '(': TT.LPAREN, ')': TT.RPAREN,
             '[': TT.LBRACKET, ']': TT.RBRACKET,
+            '{': TT.LBRACE, '}': TT.RBRACE, ':': TT.COLON,
             ',': TT.COMMA,
             '+': TT.PLUS, '-': TT.MINUS,
             '*': TT.STAR, '/': TT.SLASH, '%': TT.PERCENT,

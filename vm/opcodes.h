@@ -48,6 +48,7 @@ typedef enum {
     OP_PRINT         = 0x60,
     OP_EXIT          = 0x61,
     OP_APPEND        = 0x63,
+    OP_REMOVE        = 0x64,
     OP_CHARCODE      = 0x66,
     OP_FROMCHARCODE  = 0x67,
     OP_TO_STR        = 0x68,
@@ -61,6 +62,7 @@ typedef enum {
     OP_PROP_GET      = 0x73,
     OP_ITER_LEN      = 0x74,
     OP_ITER_GET      = 0x75,
+    OP_MAP_NEW       = 0x76,  /* u16 entry count; pops key, value pairs */
 
     OP_FILE_WRITE    = 0x80,
     OP_TYPE_OF       = 0x81,

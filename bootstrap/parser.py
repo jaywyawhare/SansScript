@@ -279,6 +279,10 @@ class Parser:
                 self.advance()
                 self.expect(TT.DANDA)
                 return AppendStmt(lst=expr, value=val2, line=line)
+            if self.at(TT.APANAYATU):
+                self.advance()
+                self.expect(TT.DANDA)
+                return RemoveStmt(target=expr, key=val2, line=line)
             if self.at(TT.VIBHAJYATAAM):
                 self.advance()
                 self.expect(TT.DANDA)
@@ -302,7 +306,7 @@ class Parser:
         """Check if the current token could start an expression (but is NOT a verb keyword)."""
         t = self.peek().type
         return t in (TT.INT, TT.STRING, TT.TRUE, TT.FALSE, TT.IDENT,
-                     TT.LPAREN, TT.LBRACKET, TT.MINUS, TT.NA)
+                     TT.LPAREN, TT.LBRACKET, TT.LBRACE, TT.MINUS, TT.NA)
 
     # ── Expressions ──
 
@@ -454,6 +458,9 @@ class Parser:
         if tok.type == TT.LBRACKET:
             return self.parse_list_literal()
 
+        if tok.type == TT.LBRACE:
+            return self.parse_map_literal()
+
         raise ParseError(f"Unexpected token: {tok.type.name} ({tok.value!r})", tok)
 
     def parse_list_literal(self):
@@ -465,6 +472,20 @@ class Parser:
                 elements.append(self.parse_expr())
         self.expect(TT.RBRACKET)
         return ListExpr(elements=elements, line=tok.line)
+
+
+    def parse_map_literal(self):
+        tok = self.expect(TT.LBRACE)
+        keys, values = [], []
+        if not self.at(TT.RBRACE):
+            while True:
+                keys.append(self.parse_expr())
+                self.expect(TT.COLON, "Expected : after map key")
+                values.append(self.parse_expr())
+                if not self.match(TT.COMMA):
+                    break
+        self.expect(TT.RBRACE)
+        return MapExpr(keys=keys, values=values, line=tok.line)
 
 
 def parse(tokens: List[Token]) -> Program:
