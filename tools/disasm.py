@@ -33,16 +33,28 @@ def disasm(path):
     print(f"Entry point: function #{sf.entry_point}")
     print()
 
+    # A function body sits inside its enclosing function behind a JMP (the entry
+    # function spans the whole code section), so each body is shown once, under
+    # its own heading.
+    bodies = {fn.code_offset: fn for k, fn in enumerate(sf.functions) if k != sf.entry_point}
     for fn in sf.functions:
         name = sf.strings[fn.name_idx] if fn.name_idx < len(sf.strings) else '?'
         print(f"--- {name} ---")
-        disasm_code(sf.code, fn.code_offset, fn.code_offset + fn.code_length, sf.strings)
+        skip = {off: b for off, b in bodies.items() if b is not fn}
+        disasm_code(sf.code, fn.code_offset, fn.code_offset + fn.code_length, sf.strings, skip)
         print()
 
 
-def disasm_code(code, start, end, strings):
+def disasm_code(code, start, end, strings, skip=None):
+    skip = skip or {}
     i = start
     while i < end:
+        if i in skip:
+            fn = skip[i]
+            name = strings[fn.name_idx] if fn.name_idx < len(strings) else '?'
+            print(f"  {i:04x}: ... body of {name} ({fn.code_length} bytes)")
+            i += fn.code_length
+            continue
         offset = i
         op_byte = code[i]
         i += 1
@@ -79,6 +91,14 @@ def disasm_code(code, start, end, strings):
             argc = code[i]
             i += 1
             print(f"  {offset:04x}: {op.name} argc={argc}")
+        elif op == Op.MAKE_FUNC:
+            fn_idx = struct.unpack_from('<H', code, i)[0]
+            ncap = code[i + 2]
+            i += 3
+            print(f"  {offset:04x}: {op.name} fn={fn_idx} captures={ncap}")
+        elif op == Op.LOAD_CAPTURE:
+            print(f"  {offset:04x}: {op.name} {code[i]}")
+            i += 1
         elif op == Op.LIST_NEW:
             count = struct.unpack_from('<H', code, i)[0]
             i += 2

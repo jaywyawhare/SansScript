@@ -1,20 +1,27 @@
-# Valency (verb frame) demo
-# With #!strict pragma, kāraka annotations are validated against verb frames
+#!strict
+# कारक-आह्वानम्: an argument is bound by its role, not by its position.
+#
+# Under #!strict a function named after a verb root must declare the roles of
+# that root's frame: दा (to give) needs कर्म (what is given) and सम्प्रदान (to whom).
+# Each parameter's case ending must agree with its role: फलम् is द्वितीया for
+# कर्म, मित्राय is चतुर्थी for सम्प्रदान. The body sees the stems फल and मित्र.
 
-# Function with proper kāraka annotations
-# दा (give) requires: कर्तृ (agent), कर्म (object), सम्प्रदान (recipient)
-क्रिया प्रेषय(प्रेषकः@कर्तृ, सन्देशम्@कर्म) ॥
-    प्रेषक + " sends: " + सन्देश मुद्र्यताम् ।
+क्रिया दा (दाता@कर्तृ, फलम्@कर्म, मित्राय@सम्प्रदान) ॥
+    दाता + " " + मित्र + " " + फल + " ददाति" मुद्र्यताम् ।
 इति ।
 
-प्रेषय("राम", "नमस्ते") ।
+दा("रामः"@कर्तृ, "फलम्"@कर्म, "सीतायै"@सम्प्रदान) ।
+# The same sentence in another order: roles, not positions, decide the binding.
+दा("सीतायै"@सम्प्रदान, "फलम्"@कर्म, "रामः"@कर्तृ) ।
+# Unlabelled arguments fill the remaining roles in order.
+दा("गुरुः", "पुस्तकम्"@कर्म, "शिष्याय"@सम्प्रदान) ।
 
-# Vibhakti builtin — analyze a word's case suffix
+# विभक्ति() reads a word's case ending.
 मान विभ विभक्ति("रामस्य") भवतु ।
-विभ[0] + " (" + विभ[1] + ")" मुद्र्यताम् ।
+विभ[0] + " — " + विभ[1] मुद्र्यताम् ।
 
-# Verb form recognition
-मान क्रिया_जानकारी क्रियारूप("भवति") भवतु ।
-यदि क्रिया_जानकारी स्य दीर्घता > 0 तर्हि ॥
-    "lemma: " + क्रिया_जानकारी[0] + ", lakara: " + क्रिया_जानकारी[1] मुद्र्यताम् ।
+# क्रियारूप() finds the root and tense of a verb form.
+मान रूप क्रियारूप("भवति") भवतु ।
+यदि रूप स्य दीर्घता > 0 तर्हि ॥
+    "धातुः " + रूप[0] + ", लकारः " + रूप[1] मुद्र्यताम् ।
 इति ।

@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TESTS = ROOT / "tests" / "conformance"
-VM = ROOT / "vm" / "sansvm"
+VM = Path(os.environ["SANSVM"]).resolve() if os.environ.get("SANSVM") else ROOT / "vm" / "sansvm"
 
 
 def run(cmd, timeout=30):
