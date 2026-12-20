@@ -1,8 +1,8 @@
-<h1 align="center">SansScript</h1>
-
 <p align="center">
-  <b>A programming language that reads as Sanskrit.</b><br/>
-  Verbs come last, arguments carry their case, and the code is Devanagari only.
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/sansscript-banner-dark.png">
+    <img alt="SansScript, a programming language written in Devanagari, with Sanskrit grammar" src="assets/brand/sansscript-banner-light.png" width="100%">
+  </picture>
 </p>
 
 <p align="center">

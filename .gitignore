@@ -12,3 +12,6 @@ vm/sansvm_asan
 web/sansvm.js
 web/sansvm.wasm
 web/sources.js
+web/favicon.ico
+web/sansscript-favicon-32.png
+web/sansscript-apple-touch-icon-180.png

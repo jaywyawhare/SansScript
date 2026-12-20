@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the browser playground: the VM as WebAssembly, with the self-hosted
 # compiler and the standard library embedded. Needs emcc (emscripten).
-# Output: web/sansvm.js, web/sansvm.wasm and web/sources.js, next to web/index.html.
+# Output: web/sansvm.js, web/sansvm.wasm, web/sources.js and the favicons, next to web/index.html.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/web"
@@ -34,4 +34,5 @@ emcc -O2 -std=c11 -D_GNU_SOURCE -Wall -Wextra \
     -sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=8MB \
     -sEXPORTED_FUNCTIONS=_sans_compile,_sans_run -sEXPORTED_RUNTIME_METHODS=ccall,FS \
     --embed-file "$WORK/compiler.sanb@/compiler.sanb"
-echo "built $OUT/sansvm.js, sansvm.wasm and sources.js"
+cp "$ROOT"/assets/brand/{favicon.ico,sansscript-favicon-32.png,sansscript-apple-touch-icon-180.png} "$OUT/"
+echo "built $OUT/sansvm.js, sansvm.wasm, sources.js and the favicons"
