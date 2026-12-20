@@ -1,0 +1,27 @@
+{
+  "name": "sansscript",
+  "displayName": "SansScript",
+  "description": "Syntax highlighting, brackets and comments for SansScript (.sans)",
+  "version": "0.1.0",
+  "publisher": "sansscript",
+  "license": "MIT",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "sansscript",
+        "aliases": ["SansScript", "sans"],
+        "extensions": [".sans"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "sansscript",
+        "scopeName": "source.sans",
+        "path": "./syntaxes/sansscript.tmLanguage.json"
+      }
+    ]
+  }
+}

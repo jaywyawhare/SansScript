@@ -1,0 +1,29 @@
+{
+  "comments": {
+    "lineComment": "#",
+    "blockComment": ["{-", "-}"]
+  },
+  "brackets": [
+    ["॥", "इति"],
+    ["(", ")"],
+    ["[", "]"],
+    ["{", "}"]
+  ],
+  "autoClosingPairs": [
+    { "open": "(", "close": ")" },
+    { "open": "[", "close": "]" },
+    { "open": "{", "close": "}" },
+    { "open": "\"", "close": "\"", "notIn": ["string", "comment"] }
+  ],
+  "surroundingPairs": [
+    ["(", ")"],
+    ["[", "]"],
+    ["{", "}"],
+    ["\"", "\""]
+  ],
+  "indentationRules": {
+    "increaseIndentPattern": "॥\\s*(#.*)?$",
+    "decreaseIndentPattern": "^\\s*इति\\s*।"
+  },
+  "wordPattern": "[\\p{L}\\p{M}\\p{N}_\\u200d]+"
+}
