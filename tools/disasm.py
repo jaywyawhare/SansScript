@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SansScript v2 Bytecode Disassembler."""
+"""SansScript Bytecode Disassembler."""
 
 import sys
 import os

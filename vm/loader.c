@@ -1,4 +1,4 @@
-/* SansScript v2 VM — .sanb file loader */
+/* SansScript VM — .sanb file loader */
 #include "loader.h"
 #include <stdio.h>
 #include <stdlib.h>

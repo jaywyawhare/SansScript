@@ -1,20 +1,18 @@
-# SansScript (v2)
+# SansScript
 
-SansScript v2 is a Devanagari-first programming language with:
+SansScript is a Devanagari-first programming language with:
 
 - A Python bootstrap toolchain (`bootstrap/`)
 - A bytecode VM in C (`vm/`)
 - A self-hosted compiler written in SansScript (`compiler/compiler.sans`)
 
-This repository now treats **`.sans` + v2 grammar** as the active syntax.
-
 ## Repo Layout
 
 - `bootstrap/`: lexer, parser, interpreter, and bootstrap compiler (`.sans -> .sanb`)
 - `vm/`: `sansvm` runtime for `.sanb` bytecode
-- `compiler/compiler.sans`: self-hosted compiler source (v2 syntax)
-- `examples/*.sans`: runnable v2 examples
-- `grammar/spec.md`: v2 grammar and language reference
+- `compiler/compiler.sans`: self-hosted compiler source
+- `examples/*.sans`: runnable examples
+- `grammar/spec.md`: grammar and language reference
 - `panini/`: Phase 1 Panini-style declarative rule engine
 
 ## Quick Start
@@ -85,9 +83,9 @@ python3 -m unittest \
   panini.test_phase22_scholarly_audit
 ```
 
-## Active Syntax
+## Syntax
 
-SansScript v2 uses:
+SansScript uses:
 
 - `।` and `॥` delimiters
 - block closure with `इति ।`
@@ -96,7 +94,7 @@ SansScript v2 uses:
 
 See full grammar: [grammar/spec.md](grammar/spec.md).
 
-## Fibonacci Example (v2)
+## Fibonacci Example
 
 ```sans
 मान n 20 भवतु ।

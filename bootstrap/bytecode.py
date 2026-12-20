@@ -1,4 +1,4 @@
-"""SansScript v2 Bytecode definitions, reader, and writer."""
+"""SansScript Bytecode definitions, reader, and writer."""
 
 import struct
 from enum import IntEnum

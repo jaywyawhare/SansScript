@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SansScript v2 Bytecode Compiler — entry point."""
+"""SansScript Bytecode Compiler — entry point."""
 
 import sys
 import os

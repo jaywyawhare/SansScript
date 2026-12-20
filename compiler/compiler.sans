@@ -1,5 +1,5 @@
-# SansScript v2 Self-Hosting Compiler
-# Compiles SansScript v2 source → .sanb bytecode
+# SansScript Self-Hosting Compiler
+# Compiles SansScript source → .sanb bytecode
 # Usage: sansvm compiler.sanb <input.sans> <output.sanb>
 
 # ═══════════════════════════════════════════

@@ -1,4 +1,4 @@
-# FizzBuzz in SansScript v2
+# FizzBuzz in SansScript
 मान अ १ भवतु ।
 यावत् अ <= 100 ॥
     यदि (अ % 15) == 0 तर्हि ॥

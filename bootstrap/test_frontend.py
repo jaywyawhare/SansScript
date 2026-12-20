@@ -1,4 +1,4 @@
-"""Unit tests for the SansScript v2 bootstrap frontend.
+"""Unit tests for the SansScript bootstrap frontend.
 
 Covers the lexer, parser, bytecode compiler, and tree-walking interpreter —
 the ~2,200-line Python toolchain that previously had no unit-level coverage

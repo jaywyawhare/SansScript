@@ -1,4 +1,4 @@
-"""SansScript v2 Lexer — UTF-8 tokenizer with Devanagari keyword/operator recognition."""
+"""SansScript Lexer — UTF-8 tokenizer with Devanagari keyword/operator recognition."""
 
 from enum import Enum, auto
 from dataclasses import dataclass

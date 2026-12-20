@@ -1,4 +1,4 @@
-# SansScript v2: Building a Devanagari Programming Language from Scratch
+# SansScript: Building a Devanagari Programming Language from Scratch
 
 A deep dive into designing, implementing, and self-hosting a Sanskrit-inspired programming language — and the Twitter rage-bait that started it all.
 
@@ -22,7 +22,7 @@ And we both know how ridiculous "Sanskrit will be the programming language for A
 
 So I thought: let's see what happens if I actually build one.
 
-I threw together a quick prototype — **v0** — just a Python script that replaced English keywords with Devanagari. No parser, no bytecode, no VM. Just `str.replace()` level stuff. I posted it on Twitter as a "look what I built" thread.
+I threw together a quick prototype — just a Python script that replaced English keywords with Devanagari. No parser, no bytecode, no VM. Just `str.replace()` level stuff. I posted it on Twitter as a "look what I built" thread.
 
 The response was insane.
 
@@ -36,19 +36,19 @@ That got me thinking. And coding.
 
 **Full disclosure**: I don't know Sanskrit well. I'm not a linguist or a Sanskrit scholar. I used AI extensively — for keyword translations, for understanding Pāṇinian grammar concepts, for generating the etymological notes in the spec, and for parts of the code. This project is not an scholarly work; it's an exploration of what happens when you take a political meme, add Panini, C, Python, and bytecode design, and shake vigorously.
 
-The result is SansScript v2: a genuinely restructured language that moved beyond "Python with translated keywords" into something with SOV word order, vibhakti-based property dispatch, sandhi preprocessing, and a self-hosting bootstrap chain. It's still imperfect, still incomplete, but it's no longer just a reskin.
+The result is SansScript: a genuinely restructured language that moved beyond "Python with translated keywords" into something with SOV word order, vibhakti-based property dispatch, sandhi preprocessing, and a self-hosting bootstrap chain. It's still imperfect, still incomplete, but it's no longer just a reskin.
 
 And that weird journey — from political tweet rage-bait to self-hosting compiler with a Panini grammar engine — is what this article is about.
 
 ---
 
-## 2. Phase 1: The Prototype (v1) — Translated Python
+## 2. Phase 1: The Prototype — Translated Python
 
 The first iteration was a **line-based C interpreter** — 1878 lines of monolithic C. But the language itself was **literally translated Python**: every Python keyword replaced with a Devanagari word, zero structural changes.
 
-### The v1 = Python mapping
+### The prototype = Python mapping
 
-| Python | v1 `.san` | Same? |
+| Python | Prototype `.san` | Same? |
 |--------|-----------|-------|
 | `def name(params):` | `कार्यम् name(params):` | ✅ same structure |
 | `if cond:` | `यदि cond:` | ✅ |
@@ -96,7 +96,7 @@ There was a self-hosted compiler (`native/compiler.san`) written in this same Py
 
 The compiled binaries linked against `sans_rt.bin` — a minimal C runtime with raw Linux syscalls (no libc). A linker script (`sans_rt.ld`) handled section alignment. It was hacky, fragile, and impressive — but ultimately a dead end.
 
-### Problems with v1
+### Problems with the prototype
 
 - **Just translated keywords**: The language design was Python with a Devanagari skin. No SOV word order, no Sanskrit grammar concepts, no structural innovation.
 - **Monolithic C interpreter**: 1878 lines of intertwined lexing, parsing, evaluation, and built-in functions.
@@ -110,7 +110,7 @@ The compiled binaries linked against `sans_rt.bin` — a minimal C runtime with 
 
 ---
 
-## 3. Phase 2: The Rewrite — Architecture Design (v2)
+## 3. Phase 2: The Rewrite — Architecture Design
 
 I deleted ~5000 lines of code across 3 commits and started over. The new architecture had to satisfy:
 
@@ -502,7 +502,7 @@ The full grammar is documented in `grammar/spec.md` (570 lines) with:
 
 ```
                      ┌──────────────────────────────────────┐
-                     │          SansScript v2                │
+                     │             SansScript               │
                      └──────────────────────────────────────┘
                                      │
             ┌────────────────────────┼────────────────────────┐
@@ -546,9 +546,9 @@ The full grammar is documented in `grammar/spec.md` (570 lines) with:
 
 ---
 
-## 12. V1 vs V2: The Real Difference
+## 12. Prototype vs SansScript: The Real Difference
 
-| Aspect | v1 (Translated Python) | v2 (Genuine Sanskrit PL) |
+| Aspect | Prototype (Translated Python) | SansScript (Genuine Sanskrit PL) |
 |--------|------------------------|--------------------------|
 | **Block structure** | `:` + indentation (Python copy) | `॥` ... `इति ।` (authentic Sanskrit) |
 | **Variable declaration** | `x = 1` (Python copy) | `मान x 1 भवतु` (SOV, verb-final) |
@@ -597,11 +597,11 @@ The full grammar is documented in `grammar/spec.md` (570 lines) with:
 
 5. **The Panini integration opens unexpected doors**. The `panini_bridge.py` enables features most languages don't have: kāraka validation on function params, sandhi preprocessing, compound analysis in error messages. It makes the language genuinely different, not just a reskinned JavaScript.
 
-6. **v1 was translated Python, and that was the problem**. The original language just swapped English keywords for Devanagari ones — the syntax tree, calling conventions, block structure, and semantics were 1:1 copies of Python. A genuine Indian-language programming language needs to think in SOV word order, use Sanskrit grammatical concepts (kārakas, vibhaktis, sandhi), and feel natural to someone who thinks in Sanskrit or Hindi. v2 achieved this; v1 did not.
+6. **The prototype was translated Python, and that was the problem**. The original language just swapped English keywords for Devanagari ones — the syntax tree, calling conventions, block structure, and semantics were 1:1 copies of Python. A genuine Indian-language programming language needs to think in SOV word order, use Sanskrit grammatical concepts (kārakas, vibhaktis, sandhi), and feel natural to someone who thinks in Sanskrit or Hindi. SansScript achieves this; the prototype did not.
 
-7. **Burning v1 was the right call**. The C interpreter was too coupled to its ELF-native pipeline and its Python-translated syntax. Starting fresh with a bytecode design and a genuine Sanskrit syntax gave cleaner separation of concerns and enabled the Python bootstrap + C VM dual implementation.
+7. **Burning the prototype was the right call**. The C interpreter was too coupled to its ELF-native pipeline and its Python-translated syntax. Starting fresh with a bytecode design and a genuine Sanskrit syntax gave cleaner separation of concerns and enabled the Python bootstrap + C VM dual implementation.
 
-8. **Critics who called out "translated Python" were right — and that feedback made v2 better**. The Twitter comments pointing out that v0/v1 was just a reskin could have been ignored. Instead, they pushed the project from "rage-bait prank" to something with actual linguistic depth. Sometimes the best contributions are the critical ones.
+8. **Critics who called out "translated Python" were right — and that feedback made SansScript better**. The Twitter comments pointing out that the prototype was just a reskin could have been ignored. Instead, they pushed the project from "rage-bait prank" to something with actual linguistic depth. Sometimes the best contributions are the critical ones.
 
 9. **Using AI for a domain you don't master requires honesty**. I don't know Sanskrit. I used AI for translations, grammar concepts, and etymological research. That means the project has blind spots that a genuine scholar would catch. But it also means the barrier to explore cross-disciplinary ideas (programming languages + historical linguistics) is lower than ever. The key is being upfront about it, not pretending the AI work is your own scholarship.
 
@@ -621,7 +621,7 @@ The foundation is solid. Potential directions:
 
 ---
 
-*SansScript v2 is open source under the DBaJ-GPL (Don't Be a Jerk General Public License).*
+*SansScript is open source under the DBaJ-GPL (Don't Be a Jerk General Public License).*
 
 *Repository: github.com/jaywyawhare/SansScript*
 *Inspired by: [NDTV: Delhi CM calls Sanskrit "most scientific" language](https://www.ndtv.com/india-news/delhi-cm-rekha-gupta-calls-sanskrit-the-most-scientific-language-nasa-has-written-papers-8335169) | [WION Tweet](https://x.com/WIONews/status/1919384085736350035) | [YouTube Short](https://www.youtube.com/shorts/qFQGIepz4WA)*

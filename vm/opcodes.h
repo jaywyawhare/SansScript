@@ -1,4 +1,4 @@
-/* SansScript v2 VM — Opcode definitions */
+/* SansScript VM — Opcode definitions */
 #ifndef OPCODES_H
 #define OPCODES_H
 

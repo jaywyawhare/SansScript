@@ -1,4 +1,4 @@
-/* SansScript v2 VM — Entry point */
+/* SansScript VM — Entry point */
 #include "vm.h"
 #include "loader.h"
 #include <stdio.h>

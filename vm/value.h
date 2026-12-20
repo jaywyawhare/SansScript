@@ -1,4 +1,4 @@
-/* SansScript v2 VM — Value type system with refcounting */
+/* SansScript VM — Value type system with refcounting */
 #ifndef VALUE_H
 #define VALUE_H
 

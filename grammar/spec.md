@@ -1,8 +1,8 @@
-# SansScript v2 — Full Panini Grammar Specification
+# SansScript — Full Panini Grammar Specification
 
 ## Design Philosophy
 
-SansScript v2 is designed with authentic Panini-inspired grammar:
+SansScript is designed with authentic Panini-inspired grammar:
 
 - **SOV Word Order** (Subject–Object–Verb): The verb comes last, as in Sanskrit
 - **Danda Terminators**: `।` (danda) terminates statements; `॥` (double danda) opens blocks
@@ -450,8 +450,8 @@ This mirrors Sanskrit compound formation where the genitive shows possession/rel
 
 ## Panini Grammar Integration
 
-SansScript v2 integrates the Panini grammar engine (`panini/`) at the syntax level,
-providing authentic Pāṇinian features. All features are **opt-in and backward-compatible**.
+SansScript integrates the Panini grammar engine (`panini/`) at the syntax level,
+providing authentic Pāṇinian features. All features are **opt-in**.
 
 ### Pragmas
 

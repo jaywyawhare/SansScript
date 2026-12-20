@@ -1,4 +1,4 @@
-/* SansScript v2 VM — Stack-based virtual machine */
+/* SansScript VM — Stack-based virtual machine */
 #include "vm.h"
 #include "opcodes.h"
 #include <stdio.h>

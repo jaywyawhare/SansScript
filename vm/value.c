@@ -1,4 +1,4 @@
-/* SansScript v2 VM — Value implementation */
+/* SansScript VM — Value implementation */
 #include "value.h"
 #include <stdio.h>
 #include <stdlib.h>

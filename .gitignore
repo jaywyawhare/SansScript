@@ -8,3 +8,4 @@ __pycache__/
 .claude/
 vm/sansvm
 vm/sansvm_asan
+*.dSYM/

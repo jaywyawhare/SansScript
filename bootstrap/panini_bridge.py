@@ -1,4 +1,4 @@
-"""SansScript v2 Panini Bridge — connects compiler/interpreter to panini/ grammar engine.
+"""SansScript Panini Bridge — connects compiler/interpreter to panini/ grammar engine.
 
 Provides vibhakti extraction, kāraka validation, sandhi processing,
 verb form recognition, and samāsa compound analysis.
