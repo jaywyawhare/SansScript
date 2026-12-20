@@ -5,6 +5,7 @@
   "version": "0.1.0",
   "publisher": "sansscript",
   "license": "MIT",
+  "icon": "icon.png",
   "engines": { "vscode": "^1.75.0" },
   "categories": ["Programming Languages"],
   "contributes": {
@@ -13,7 +14,8 @@
         "id": "sansscript",
         "aliases": ["SansScript", "sans"],
         "extensions": [".sans"],
-        "configuration": "./language-configuration.json"
+        "configuration": "./language-configuration.json",
+        "icon": { "light": "./file-icon.png", "dark": "./file-icon.png" }
       }
     ],
     "grammars": [
