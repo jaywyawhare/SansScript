@@ -1,4 +1,4 @@
-"""SansScript v2 Tree-walking Interpreter."""
+"""SansScript Tree-walking Interpreter."""
 
 import sys
 from ast_nodes import *
@@ -181,9 +181,8 @@ class Interpreter:
         elif isinstance(stmt, FuncDef):
             # Validate kāraka-vibhakti consistency
             if validate_params_karaka and PANINI_AVAILABLE:
-                param_nodes = [p for p in stmt.params if isinstance(p, Param)]
-                if param_nodes:
-                    warnings = validate_params_karaka(param_nodes)
+                if stmt.params:
+                    warnings = validate_params_karaka(stmt.params)
                     is_strict = 'strict' in self.pragmas
                     for w in warnings:
                         if is_strict:
@@ -192,18 +191,11 @@ class Interpreter:
                             print(f"चेतावनी: {w}", file=sys.stderr)
             # Valency frame validation (Phase 5)
             if validate_call_frame and PANINI_AVAILABLE and 'strict' in self.pragmas:
-                param_nodes = [p for p in stmt.params if isinstance(p, Param)]
-                if param_nodes:
-                    valency_warnings = validate_call_frame(stmt.name, param_nodes)
+                if stmt.params:
+                    valency_warnings = validate_call_frame(stmt.name, stmt.params)
                     for w in valency_warnings:
                         print(f"वैधता चेतावनी: {w}", file=sys.stderr)
-            # Extract param names for binding (use stem for Param nodes)
-            param_names = []
-            for p in stmt.params:
-                if isinstance(p, Param):
-                    param_names.append(p.stem if p.stem else p.name)
-                else:
-                    param_names.append(p)
+            param_names = [p.stem for p in stmt.params]
             fn = SansFunction(stmt.name, param_names, stmt.body, env)
             env.define(stmt.name, fn)
 

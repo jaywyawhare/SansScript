@@ -1,4 +1,4 @@
-"""SansScript v2 Parser — recursive descent, SOV word order."""
+"""SansScript Parser — recursive descent, SOV word order."""
 
 from typing import List, Optional, Tuple
 from lexer import Token, TT, LexerError
@@ -182,7 +182,7 @@ class Parser:
         vibhakti = ''
         if extract_vibhakti is not None:
             result = extract_vibhakti(name)
-            stem = result.stem
+            stem = result.stem or name
             vibhakti = result.vibhakti
 
         # Check for @karaka annotation

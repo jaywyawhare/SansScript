@@ -1,4 +1,4 @@
-"""SansScript v2 AST node definitions."""
+"""SansScript AST node definitions."""
 
 from dataclasses import dataclass, field
 from typing import List, Optional, Any
@@ -146,7 +146,7 @@ class Param(Node):
 class FuncDef(Node):
     """क्रिया <name> (<params>) ॥ ... इति ।"""
     name: str = ''
-    params: List[Any] = field(default_factory=list)  # List[str] or List[Param]
+    params: List[Param] = field(default_factory=list)
     body: Block = None
 
 @dataclass

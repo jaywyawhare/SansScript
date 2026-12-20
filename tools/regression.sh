@@ -1,5 +1,5 @@
 #!/bin/bash
-# SansScript v2 Regression Tests
+# SansScript Regression Tests
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -35,7 +35,7 @@ check_cmd() {
     fi
 }
 
-echo "=== SansScript v2 Regression Tests ==="
+echo "=== SansScript Regression Tests ==="
 
 check "Hello World" "examples/namaste.sans" "नमस्ते संसार!"
 check "Factorial(10)" "examples/kramaguNitam.sans" "3628800"
@@ -69,6 +69,13 @@ if [ -x "$ROOT/vm/sansvm" ]; then
 
     check_cmd "Gen2 compiler builds Gen3 compiler" "$ROOT/vm/sansvm $GEN2 $ROOT/compiler/compiler.sans $GEN3"
     check_cmd "Gen2 and Gen3 compiler bytecode is identical" "cmp -s $GEN2 $GEN3"
+
+    echo ""
+    echo "=== Interpreter / VM Parity ==="
+    for src in "$ROOT"/examples/*.sans; do
+        base="$(basename "$src" .sans)"
+        check_cmd "$base" "diff <($SANS $src 2>&1) <(python3 $ROOT/bootstrap/sansc.py $src -o /tmp/sans_parity_$base.sanb >/dev/null && $ROOT/vm/sansvm /tmp/sans_parity_$base.sanb 2>&1)"
+    done
 fi
 
 echo ""

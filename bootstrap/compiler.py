@@ -1,4 +1,4 @@
-"""SansScript v2 Bytecode Compiler — AST to .sanb bytecode."""
+"""SansScript Bytecode Compiler — AST to .sanb bytecode."""
 
 import sys
 import struct
@@ -359,9 +359,8 @@ class Compiler:
 
         # Validate kāraka-vibhakti consistency
         if validate_params_karaka and PANINI_AVAILABLE:
-            param_nodes = [p for p in stmt.params if isinstance(p, Param)]
-            if param_nodes:
-                warnings = validate_params_karaka(param_nodes)
+            if stmt.params:
+                warnings = validate_params_karaka(stmt.params)
                 is_strict = 'strict' in self.pragmas
                 for w in warnings:
                     if is_strict:
@@ -371,17 +370,14 @@ class Compiler:
 
         # Valency frame validation (Phase 5)
         if validate_call_frame and PANINI_AVAILABLE and 'strict' in self.pragmas:
-            param_nodes = [p for p in stmt.params if isinstance(p, Param)]
-            if param_nodes:
-                valency_warnings = validate_call_frame(stmt.name, param_nodes)
+            if stmt.params:
+                valency_warnings = validate_call_frame(stmt.name, stmt.params)
                 for w in valency_warnings:
                     print(f"वैधता चेतावनी: {w}", file=sys.stderr)
 
         # Parameters become locals
         for p in stmt.params:
-            # Support both str params (backward compat) and Param nodes
-            param_name = p.stem if isinstance(p, Param) else p
-            self.add_local(param_name)
+            self.add_local(p.stem)
 
         # Body
         for s in stmt.body.stmts:

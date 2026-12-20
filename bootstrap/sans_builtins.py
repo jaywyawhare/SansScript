@@ -1,4 +1,4 @@
-"""SansScript v2 built-in functions and property dispatch."""
+"""SansScript built-in functions and property dispatch."""
 
 
 class SansList:
@@ -199,7 +199,7 @@ def _builtin_str_char(s, i):
 try:
     from panini_bridge import (
         extract_vibhakti, forward_sandhi, recognize_verb_form,
-        analyze_compound, PANINI_AVAILABLE as _panini_ok
+        PANINI_AVAILABLE as _panini_ok
     )
 except ImportError:
     _panini_ok = False
@@ -226,15 +226,19 @@ def _builtin_verb_form(word):
         return SansList([])
     return SansList([result.get('lemma', ''), result.get('lakara', '')])
 
+_COMPOUNDS = {
+    'राजपुत्रः': ('राज', 'पुत्र', 'तत्पुरुष'),
+    'महात्मा': ('महा', 'आत्मा', 'कर्मधारय'),
+    'विद्यालयः': ('विद्या', 'आलय', 'तत्पुरुष'),
+    'देवालयः': ('देव', 'आलय', 'तत्पुरुष'),
+    'सूर्योदयः': ('सूर्य', 'उदय', 'तत्पुरुष'),
+    'नीलकमलम्': ('नील', 'कमल', 'कर्मधारय'),
+}
+
 def _builtin_samasa(word):
-    """Analyze a word as a potential compound. Returns [left, right, type] or empty."""
-    if not _panini_ok:
-        return SansList([])
-    analyses = analyze_compound(str(word), top_k=1)
-    if not analyses:
-        return SansList([])
-    left, right, stype = analyses[0]
-    return SansList([left, right, stype])
+    """Look up a known compound; mirrors the VM's OP_SAMASA table. Returns [left, right, type] or empty."""
+    parts = _COMPOUNDS.get(word) if isinstance(word, str) else None
+    return SansList(list(parts) if parts else [])
 
 
 # ── Builtin dispatch table ──
